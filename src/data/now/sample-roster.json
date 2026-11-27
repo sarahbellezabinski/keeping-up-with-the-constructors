@@ -1,0 +1,298 @@
+{
+  "_readme": "FICTIONAL roster used only by the sample weekend in now/weekend.json (isSample: true). Once Sarah enters a real, verified weekend using real driver slugs from people.json and sets isSample to false, this file is no longer used.",
+  "season": 2026,
+  "updated": "2026-11-27",
+  "isSample": true,
+  "teams": [
+    {
+      "slug": "ivory",
+      "name": "Ivory Racing",
+      "accent": "#B5B1AC",
+      "base": "[Placeholder base]",
+      "background": "[Placeholder.] The reigning benchmark: calm, methodical and very hard to beat over a full season.",
+      "identity": "Ivory build cars that are gentle on their tyres, which makes them strong on long stints and awkward to undercut.",
+      "sarah": "[Placeholder: Sarah's take on this team.]",
+      "watch": "Watch Ivory's pit-stop timing. They often stop later than everyone else and still come out ahead.",
+      "drivers": [
+        "alex-placeholder",
+        "sam-example"
+      ]
+    },
+    {
+      "slug": "noir",
+      "name": "Team Noir",
+      "accent": "#242424",
+      "base": "[Placeholder base]",
+      "background": "[Placeholder.] Aggressive, quick in qualifying, and occasionally too clever for their own good on strategy.",
+      "identity": "Their car is quick over one lap but harder on tyres, so Sunday can be a different story from Saturday.",
+      "sarah": "[Placeholder: Sarah's take on this team.]",
+      "watch": "Compare their qualifying position with their race result. That gap tells you about tyre wear.",
+      "drivers": [
+        "jo-sample",
+        "robin-draft"
+      ]
+    },
+    {
+      "slug": "rose",
+      "name": "Rosé GP",
+      "accent": "#E7A6B2",
+      "base": "[Placeholder base]",
+      "background": "[Placeholder.] A midfield team on the rise, with a reputation for brilliant pit crews.",
+      "identity": "Strong in slow corners, weaker on long straights. Street circuits are their happy place.",
+      "sarah": "[Placeholder: Sarah's take on this team.]",
+      "watch": "Watch their stationary pit-stop times. They often win races of a few tenths in the pit lane.",
+      "drivers": [
+        "charlie-standin",
+        "max-template"
+      ]
+    },
+    {
+      "slug": "azure",
+      "name": "Azure Motorsport",
+      "accent": "#3D6E8F",
+      "base": "[Placeholder base]",
+      "background": "[Placeholder.] Engineering-led, data-obsessed and famously reluctant to take risks.",
+      "identity": "Usually consistent, rarely spectacular. They tend to pick up points when faster teams make mistakes.",
+      "sarah": "[Placeholder: Sarah's take on this team.]",
+      "watch": "Watch what they do when a Safety Car comes out. Do they gamble, or play it safe?",
+      "drivers": [
+        "riley-mockup",
+        "noor-dummy"
+      ]
+    },
+    {
+      "slug": "amber",
+      "name": "Amber F1",
+      "accent": "#C98A3A",
+      "base": "[Placeholder base]",
+      "background": "[Placeholder.] The plucky underdogs, built on a smaller budget, with big ambitions and a loyal fan base.",
+      "identity": "Often out-qualified, but strong at tracks where tyre management matters more than raw speed.",
+      "sarah": "[Placeholder: Sarah's take on this team.]",
+      "watch": "Watch the fight for the last points positions. That's where Amber's season is decided.",
+      "drivers": [
+        "ellis-proxy",
+        "kit-fillin"
+      ]
+    },
+    {
+      "slug": "cerise",
+      "name": "Cerise Racing",
+      "accent": "#C2456A",
+      "base": "[Placeholder base]",
+      "background": "[Placeholder.] The newest team on the grid, still learning and occasionally surprising everyone.",
+      "identity": "The car is unpredictable from track to track while the team gathers data.",
+      "sarah": "[Placeholder: Sarah's take on this team.]",
+      "watch": "Watch their two drivers against each other. That's the fairest benchmark a new team has.",
+      "drivers": [
+        "rowan-tempest",
+        "dani-specimen"
+      ]
+    }
+  ],
+  "drivers": [
+    {
+      "slug": "alex-placeholder",
+      "name": "Alex Placeholder",
+      "number": 1,
+      "team": "ivory",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Placeholder background.] Alex came up through junior single-seaters and joined Ivory Racing after impressing in testing. Replace this with real, verified biography.",
+      "driving": "Smooth and tidy. Rarely makes a mistake and is excellent at looking after tyres.",
+      "sarah": "[Placeholder: Sarah's personal commentary. Opinions, favourite moments, what makes this driver fun to follow.]",
+      "watch": "How little they seem to be trying, while lapping just as fast.",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "sam-example",
+      "name": "Sam Example",
+      "number": 4,
+      "team": "ivory",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Placeholder background.] Sam came up through junior single-seaters and joined Ivory Racing after impressing in testing. Replace this with real, verified biography.",
+      "driving": "Explosive over one lap. Brave on the brakes, which makes them dangerous in qualifying.",
+      "sarah": "[Placeholder: Sarah's personal commentary. Opinions, favourite moments, what makes this driver fun to follow.]",
+      "watch": "Late braking into the slowest corners, where they gain most of their time.",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "jo-sample",
+      "name": "Jo Sample",
+      "number": 7,
+      "team": "noir",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Placeholder background.] Jo came up through junior single-seaters and joined Team Noir after impressing in testing. Replace this with real, verified biography.",
+      "driving": "A racer's racer, at their best in wheel-to-wheel battles.",
+      "sarah": "[Placeholder: Sarah's personal commentary. Opinions, favourite moments, what makes this driver fun to follow.]",
+      "watch": "Their first lap. They gain positions on the opening lap more often than most.",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "robin-draft",
+      "name": "Robin Draft",
+      "number": 11,
+      "team": "noir",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Placeholder background.] Robin came up through junior single-seaters and joined Team Noir after impressing in testing. Replace this with real, verified biography.",
+      "driving": "A thoughtful, technical driver who gives the engineers great feedback.",
+      "sarah": "[Placeholder: Sarah's personal commentary. Opinions, favourite moments, what makes this driver fun to follow.]",
+      "watch": "Their radio messages about tyres. They often call the strategy before the pit wall does.",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "charlie-standin",
+      "name": "Charlie Standin",
+      "number": 16,
+      "team": "rose",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Placeholder background.] Charlie came up through junior single-seaters and joined Rosé GP after impressing in testing. Replace this with real, verified biography.",
+      "driving": "Fast but still a little raw. Brilliant days, and some messy ones.",
+      "sarah": "[Placeholder: Sarah's personal commentary. Opinions, favourite moments, what makes this driver fun to follow.]",
+      "watch": "Consistency. Can they string together a clean weekend?",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "max-template",
+      "name": "Max Template",
+      "number": 22,
+      "team": "rose",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Placeholder background.] Max came up through junior single-seaters and joined Rosé GP after impressing in testing. Replace this with real, verified biography.",
+      "driving": "A rookie learning fast, and already a match for their experienced teammate on some Saturdays.",
+      "sarah": "[Placeholder: Sarah's personal commentary. Opinions, favourite moments, what makes this driver fun to follow.]",
+      "watch": "Qualifying head-to-heads against their teammate.",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "riley-mockup",
+      "name": "Riley Mockup",
+      "number": 27,
+      "team": "azure",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Placeholder background.] Riley came up through junior single-seaters and joined Azure Motorsport after impressing in testing. Replace this with real, verified biography.",
+      "driving": "Smooth and tidy. Rarely makes a mistake and is excellent at looking after tyres.",
+      "sarah": "[Placeholder: Sarah's personal commentary. Opinions, favourite moments, what makes this driver fun to follow.]",
+      "watch": "How little they seem to be trying, while lapping just as fast.",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "noor-dummy",
+      "name": "Noor Dummy",
+      "number": 31,
+      "team": "azure",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Placeholder background.] Noor came up through junior single-seaters and joined Azure Motorsport after impressing in testing. Replace this with real, verified biography.",
+      "driving": "Explosive over one lap. Brave on the brakes, which makes them dangerous in qualifying.",
+      "sarah": "[Placeholder: Sarah's personal commentary. Opinions, favourite moments, what makes this driver fun to follow.]",
+      "watch": "Late braking into the slowest corners, where they gain most of their time.",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "ellis-proxy",
+      "name": "Ellis Proxy",
+      "number": 44,
+      "team": "amber",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Placeholder background.] Ellis came up through junior single-seaters and joined Amber F1 after impressing in testing. Replace this with real, verified biography.",
+      "driving": "A racer's racer, at their best in wheel-to-wheel battles.",
+      "sarah": "[Placeholder: Sarah's personal commentary. Opinions, favourite moments, what makes this driver fun to follow.]",
+      "watch": "Their first lap. They gain positions on the opening lap more often than most.",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "kit-fillin",
+      "name": "Kit Fillin",
+      "number": 55,
+      "team": "amber",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Placeholder background.] Kit came up through junior single-seaters and joined Amber F1 after impressing in testing. Replace this with real, verified biography.",
+      "driving": "A thoughtful, technical driver who gives the engineers great feedback.",
+      "sarah": "[Placeholder: Sarah's personal commentary. Opinions, favourite moments, what makes this driver fun to follow.]",
+      "watch": "Their radio messages about tyres. They often call the strategy before the pit wall does.",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "rowan-tempest",
+      "name": "Rowan Tempest",
+      "number": 63,
+      "team": "cerise",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Placeholder background.] Rowan came up through junior single-seaters and joined Cerise Racing after impressing in testing. Replace this with real, verified biography.",
+      "driving": "Fast but still a little raw. Brilliant days, and some messy ones.",
+      "sarah": "[Placeholder: Sarah's personal commentary. Opinions, favourite moments, what makes this driver fun to follow.]",
+      "watch": "Consistency. Can they string together a clean weekend?",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "dani-specimen",
+      "name": "Dani Specimen",
+      "number": 81,
+      "team": "cerise",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Placeholder background.] Dani came up through junior single-seaters and joined Cerise Racing after impressing in testing. Replace this with real, verified biography.",
+      "driving": "A rookie learning fast, and already a match for their experienced teammate on some Saturdays.",
+      "sarah": "[Placeholder: Sarah's personal commentary. Opinions, favourite moments, what makes this driver fun to follow.]",
+      "watch": "Qualifying head-to-heads against their teammate.",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    }
+  ]
+}

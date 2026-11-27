@@ -1,0 +1,188 @@
+---
+import Base from '../layouts/Base.astro';
+import g from '../data/glossary.json';
+const terms = [...g.terms].sort((a, b) => a.term.localeCompare(b.term));
+const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const has = new Set(terms.map((t) => t.term[0].toUpperCase()));
+const byLetter = letters.filter((l) => has.has(l)).map((l) => ({ l, items: terms.filter((t) => t.term[0].toUpperCase() === l) }));
+const termName = Object.fromEntries(g.terms.map((t) => [t.slug, t.term]));
+---
+<Base page="glossary" title="Glossary" description="Every F1 word you've heard and nodded along to, explained.">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">Glossary · {terms.length} terms and counting</p>
+      <h1>Words you've been <em>nodding along</em> to.</h1>
+      <p class="lede">Tap any pit board for a short definition, a plain-language example, and the deeper story if you want it.</p>
+    </div>
+  </header>
+
+  <div class="gl-tools-wrap">
+    <div class="wrap gl-tools">
+      <label class="gl-search">
+        <span class="visually-hidden">Search the glossary</span>
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.5 12.5L17 17" stroke="currentColor" stroke-width="1.6"/></svg>
+        <input type="search" placeholder="Search: undercut, safety car, 'why is he slow'…" data-gl-search autocomplete="off" />
+      </label>
+      <nav class="az" aria-label="Alphabetical index">
+        {letters.map((l) => has.has(l) ? <a href={`#letter-${l}`} class="mono">{l}</a> : <span class="mono" aria-hidden="true">{l}</span>)}
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p class="mono small muted" data-gl-count aria-live="polite"></p>
+    {byLetter.map(({ l, items }) => (
+      <section class="gl-letter" id={`letter-${l}`} data-gl-letter>
+        <h2 class="gl-letter__h mono">{l}</h2>
+        <ul class="gl-grid" role="list">
+          {items.map((t) => (
+            <li data-gl-item data-search={`${t.term} ${t.short} ${t.example} ${(t.tags || []).join(' ')}`.toLowerCase()}>
+              <button class="gl-card pitboard" data-gl-open={t.slug} id={t.slug} aria-haspopup="dialog">
+                <span class="pitboard__row"><span>{(t.tags || [])[0] ?? 'term'}</span><span>{t.startHere ? 'START' : '·'}</span></span>
+                <span class="gl-card__term">{t.term}</span>
+                <span class="gl-card__short">{t.short}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="gl-empty" data-gl-empty hidden>No matching term. Try a simpler word, or ask <button class="text-btn" data-open-pitwall>Pit Wall</button>.</p>
+  </div>
+
+  <section class="section commentators" id="commentators">
+    <div class="wrap">
+      <p class="kicker">For newcomers</p>
+      <h2>Things commentators say <em>constantly</em></h2>
+      <p class="muted" style="max-width:56ch">Translated from commentator into human. Tap one to jump to the full term.</p>
+      <ul class="phrases" role="list">
+        {g.phrases.map((p) => (
+          <li class="phrase">
+            <p class="phrase__said">{p.phrase}</p>
+            <p class="phrase__means"><span class="mono">Translation:</span> {p.meaning}</p>
+            <button class="text-btn small" data-gl-open={p.term}>See “{termName[p.term]}” →</button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <dialog class="gl-dialog" data-gl-dialog aria-labelledby="gl-d-title">
+    <div class="gl-dialog__board">
+      <div class="pitboard__row"><span data-gl-d-tag></span><button class="gl-dialog__close" data-gl-close aria-label="Close">×</button></div>
+      <h2 id="gl-d-title" data-gl-d-term></h2>
+    </div>
+    <div class="gl-dialog__body">
+      <p class="gl-dialog__short" data-gl-d-short></p>
+      <div class="gl-dialog__ex"><span class="mono">In plain language</span><p data-gl-d-ex></p></div>
+      <details class="gl-dialog__deeper" data-gl-d-deeper-wrap>
+        <summary>Go deeper</summary>
+        <p data-gl-d-deeper></p>
+      </details>
+      <div class="gl-dialog__foot">
+        <button class="btn btn--ghost btn--small" data-gl-copy>Copy link</button>
+        <button class="btn btn--pink btn--small" data-gl-ask>Ask Pit Wall about this</button>
+      </div>
+    </div>
+  </dialog>
+  <script type="application/json" data-gl-full set:html={JSON.stringify(g.terms)} />
+</Base>
+
+<style>
+  .gl-tools-wrap { position: sticky; top: var(--header-h, 64px); z-index: 20; background: rgba(250, 247, 242, .95); backdrop-filter: blur(8px); border-top: 1px solid var(--silver-light); border-bottom: 1px solid var(--silver-light); }
+  .gl-tools { display: flex; gap: 20px; align-items: center; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+  .gl-search { flex: 1 1 320px; display: flex; align-items: center; gap: 10px; background: var(--white); border: 1px solid var(--silver); border-radius: 999px; padding: 0 16px; color: var(--ink-soft); }
+  .gl-search:focus-within { border-color: var(--cherry); }
+  .gl-search input { flex: 1; border: 0; background: none; padding: 12px 0; font: inherit; color: var(--ink); outline: none; min-width: 0; }
+  .az { display: flex; flex-wrap: wrap; gap: 2px; }
+  .az a, .az span { display: inline-grid; place-items: center; width: 24px; height: 28px; border-radius: 4px; font-size: .78rem; text-decoration: none; }
+  .az a { color: var(--ink); background: var(--white); border: 1px solid var(--silver-light); }
+  .az a:hover { background: var(--ink); color: var(--ivory); }
+  .az span { color: var(--silver); }
+  [data-gl-count] { margin: 20px 0 0; min-height: 1.4em; }
+  .gl-letter { padding-top: 28px; scroll-margin-top: 150px; }
+  .gl-letter__h { font-size: 1rem; color: var(--cherry); border-bottom: 1px solid var(--ink); padding-bottom: 6px; }
+  .gl-grid { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .gl-card { display: flex; flex-direction: column; gap: 6px; width: 100%; height: 100%; text-align: left; border: 0; cursor: pointer; scroll-margin-top: 170px; transition: transform .2s var(--ease); }
+  .gl-card:hover { transform: rotate(-1deg) translateY(-2px); }
+  .gl-card__term { font-size: 1.15rem; font-weight: 600; color: var(--pink); margin-top: 4px; }
+  .gl-card__short { font-family: var(--font-sans); font-size: .88rem; line-height: 1.45; color: rgba(250, 247, 242, .82); }
+  .gl-empty { padding: 40px 0; }
+  .commentators { background: var(--pink-soft); margin-top: 64px; scroll-margin-top: 80px; }
+  .phrases { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .phrase { background: var(--white); border-radius: var(--radius); padding: 20px 22px; border: 1px solid var(--pink); }
+  .phrase__said { font-family: var(--font-serif); font-size: 1.25rem; font-style: italic; margin-bottom: .5em; }
+  .phrase__means { font-size: .95rem; }
+  .phrase__means .mono { color: var(--cherry); text-transform: uppercase; font-size: .68rem; letter-spacing: .12em; }
+
+  .gl-dialog { border: 0; padding: 0; border-radius: 12px; width: min(520px, calc(100vw - 32px)); background: var(--ivory); color: var(--ink); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .5); }
+  .gl-dialog::backdrop { background: rgba(36, 36, 36, .45); }
+  .gl-dialog[open] { animation: boardIn .4s var(--ease); }
+  @keyframes boardIn { from { transform: translateY(16px) rotate(-1.5deg); opacity: 0; } }
+  .gl-dialog__board { background: var(--ink); color: var(--ivory); padding: 16px 20px 18px; font-family: var(--font-mono); }
+  .gl-dialog__board h2 { font-family: var(--font-mono); font-weight: 600; color: var(--pink); font-size: 1.7rem; margin: .3em 0 0; letter-spacing: 0; }
+  .gl-dialog__close { background: none; border: 0; color: var(--ivory); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+  .gl-dialog__body { padding: 20px 22px 22px; }
+  .gl-dialog__short { font-size: 1.1rem; }
+  .gl-dialog__ex { background: var(--white); border: 1px solid var(--silver-light); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
+  .gl-dialog__ex .mono { color: var(--cherry); text-transform: uppercase; font-size: .66rem; letter-spacing: .12em; }
+  .gl-dialog__ex p { margin: .3em 0 0; }
+  .gl-dialog__deeper summary { cursor: pointer; font-weight: 500; color: var(--cherry); }
+  .gl-dialog__deeper p { margin-top: .6em; }
+  .gl-dialog__foot { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+</style>
+
+<script>
+  import { pitBoard } from '../scripts/motion';
+  type T = { slug: string; term: string; short: string; example: string; deeper?: string; tags?: string[] };
+  const all: T[] = JSON.parse(document.querySelector('[data-gl-full]')!.textContent!);
+  const map = Object.fromEntries(all.map((t) => [t.slug, t]));
+  const dlg = document.querySelector<HTMLDialogElement>('[data-gl-dialog]')!;
+  const $ = (s: string) => dlg.querySelector<HTMLElement>(s)!;
+  let current: T | null = null;
+
+  function open(slug: string, push = true) {
+    const t = map[slug];
+    if (!t) return;
+    current = t;
+    $('[data-gl-d-tag]').textContent = `Glossary · ${(t.tags || ['term']).join(' · ')}`;
+    $('[data-gl-d-term]').textContent = t.term;
+    $('[data-gl-d-short]').textContent = t.short;
+    $('[data-gl-d-ex]').textContent = t.example;
+    const dw = $('[data-gl-d-deeper-wrap]') as HTMLDetailsElement;
+    dw.hidden = !t.deeper; dw.open = false;
+    $('[data-gl-d-deeper]').textContent = t.deeper || '';
+    if (!dlg.open) dlg.showModal();
+    if (push) history.replaceState(null, '', '#' + slug);
+  }
+  document.querySelectorAll<HTMLElement>('[data-gl-open]').forEach((b) => b.addEventListener('click', () => open(b.dataset.glOpen!)));
+  $('[data-gl-close]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => history.replaceState(null, '', location.pathname));
+  $('[data-gl-copy]').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.origin + '/glossary#' + current!.slug); pitBoard('LINK COPIED', 'GLOSSARY'); } catch {}
+  });
+  $('[data-gl-ask]').addEventListener('click', () => {
+    dlg.close();
+    window.dispatchEvent(new CustomEvent('pitwall:ask', { detail: { question: `Explain "${current!.term}" like I'm new`, term: current!.slug } }));
+  });
+  document.querySelectorAll('[data-open-pitwall]').forEach((b) => b.addEventListener('click', () => window.dispatchEvent(new CustomEvent('pitwall:open'))));
+
+  const hash = location.hash.slice(1);
+  if (hash && map[hash]) setTimeout(() => open(hash, false), 150);
+
+  /* Search */
+  const input = document.querySelector<HTMLInputElement>('[data-gl-search]')!;
+  const items = [...document.querySelectorAll<HTMLElement>('[data-gl-item]')];
+  const letters = [...document.querySelectorAll<HTMLElement>('[data-gl-letter]')];
+  const count = document.querySelector('[data-gl-count]')!;
+  const empty = document.querySelector<HTMLElement>('[data-gl-empty]')!;
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let n = 0;
+    items.forEach((li) => { const on = !q || q.split(/\s+/).every((w) => li.dataset.search!.includes(w)); li.hidden = !on; if (on) n++; });
+    letters.forEach((s) => (s.hidden = !s.querySelector('[data-gl-item]:not([hidden])')));
+    count.textContent = q ? `${n} ${n === 1 ? 'term' : 'terms'} matching “${input.value.trim()}”` : '';
+    empty.hidden = n > 0;
+  });
+</script>

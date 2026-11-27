@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro';
+import Portrait from '../../components/Portrait.astro';
+import SeasonTag from '../../components/SeasonTag.astro';
+import data from '../../data/people.json';
+const team = Object.fromEntries(data.teams.map((t) => [t.slug, t]));
+---
+<Base page="people" title="People of the Paddock" description="Drivers and teams, with what to actually watch for during a race.">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">People of the Paddock</p>
+      <h1>Who's who, and <em>what to watch</em>.</h1>
+      <p class="lede">Not just biographies. Each profile tells you something to notice during the next race.</p>
+      <SeasonTag season={data.season} updated={data.updated} sample={data.isSample} />
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="Drivers or teams">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p-drivers" id="t-drivers" data-ptab="drivers"><span class="tab-num">{data.drivers.length}</span>Drivers</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p-teams" id="t-teams" data-ptab="teams"><span class="tab-num">{data.teams.length}</span>Teams</button>
+    </div>
+    <section id="p-drivers" role="tabpanel" aria-labelledby="t-drivers" data-ppanel="drivers">
+      <ul class="people-grid" role="list">
+        {data.drivers.map((d) => (
+          <li><a class="person" href={`/people/${d.slug}`} style={`--accent:${team[d.team].accent}`}>
+            <Portrait src={d.portrait} name={d.name} accent={team[d.team].accent} number={d.number} />
+            <span class="person__num mono">#{d.number}</span>
+            <span class="person__name">{d.name}</span>
+            <span class="person__team mono">{team[d.team].name}</span>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+    <section id="p-teams" role="tabpanel" aria-labelledby="t-teams" data-ppanel="teams" hidden>
+      <ul class="team-grid" role="list">
+        {data.teams.map((t) => (
+          <li><a class="team-card" href={`/people/teams/${t.slug}`} style={`--accent:${t.accent}`}>
+            <span class="team-card__stripe" aria-hidden="true"></span>
+            <span class="team-card__name">{t.name}</span>
+            <span class="small muted">{t.identity}</span>
+            <span class="mono small team-card__drivers">{t.drivers.map((s) => data.drivers.find((d) => d.slug === s)!.name).join(' · ')}</span>
+          </a></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Base>
+<style>
+  .tabs { margin-bottom: 24px; }
+  .people-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; }
+  .person { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink); }
+  .person :global(.portrait) { border-bottom: 3px solid var(--accent); transition: transform .25s var(--ease); }
+  .person:hover :global(.portrait) { transform: translateY(-3px); }
+  .person__num { color: var(--cherry); margin-top: 8px; font-size: .75rem; }
+  .person__name { font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.2; }
+  .person__team { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); }
+  .team-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .team-card { position: relative; display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 24px 22px 22px 28px; background: var(--white); border: 1px solid var(--silver-light); border-radius: var(--radius); text-decoration: none; color: var(--ink); overflow: hidden; }
+  .team-card:hover { box-shadow: var(--shadow); color: var(--ink); }
+  .team-card__stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 8px; border-left: 3px solid var(--accent); border-right: 1px solid var(--accent); }
+  .team-card__name { font-family: var(--font-serif); font-size: 1.5rem; }
+  .team-card__drivers { color: var(--cherry); margin-top: auto; }
+</style>
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-ptab]')];
+  const show = (id: string) => {
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.ptab === id)));
+    document.querySelectorAll<HTMLElement>('[data-ppanel]').forEach((p) => (p.hidden = p.dataset.ppanel !== id));
+  };
+  tabs.forEach((t) => t.addEventListener('click', () => { show(t.dataset.ptab!); history.replaceState(null, '', '#' + t.dataset.ptab); }));
+  if (location.hash === '#teams') show('teams');
+</script>

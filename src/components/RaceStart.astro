@@ -1,0 +1,293 @@
+---
+import data from '../data/race-start.json';
+const slots = Array.from({ length: 10 }, (_, i) => ({ x: 560 - i * 48, y: i % 2 === 0 ? 166 : 234, p: i + 1 }));
+const colours = ['#A52D39', '#242424', '#8E8A86', '#E7A6B2', '#5A5655', '#C98A3A', '#3D6E8F', '#A52D39', '#B5B1AC', '#242424'];
+---
+<div class="rs" data-race-start>
+  <div class="rs__stage">
+    <svg viewBox="0 0 820 380" role="img" aria-labelledby="rs-title" class="rs__svg">
+      <title id="rs-title">A simplified starting grid with ten cars, five start lights and the first corner.</title>
+      <rect width="820" height="380" fill="#F3EEE6" />
+      <path d="M0 200 H640" stroke="#E6E3DF" stroke-width="170" />
+      <path d="M600 200 C730 200 768 150 776 60 L780 -20" fill="none" stroke="#E6E3DF" stroke-width="100" />
+      <path d="M0 200 H640" stroke="#2C2B2A" stroke-width="150" />
+      <path d="M600 200 C730 200 768 150 776 60 L780 -20" fill="none" stroke="#2C2B2A" stroke-width="84" />
+      <!-- kerbs on T1 -->
+      <path d="M700 262 C760 240 808 190 818 110" fill="none" stroke="#A52D39" stroke-width="7" stroke-dasharray="10 10" />
+      <path d="M700 262 C760 240 808 190 818 110" fill="none" stroke="#FAF7F2" stroke-width="7" stroke-dasharray="10 10" stroke-dashoffset="10" />
+      <!-- grid boxes -->
+      {slots.map((s) => <path d={`M${s.x + 22} ${s.y - 16} h-12 M${s.x + 22} ${s.y + 16} h-12 M${s.x + 22} ${s.y - 16} v32`} stroke="#FAF7F2" stroke-width="2" fill="none" opacity=".75" />)}
+      <!-- start line -->
+      <g>{Array.from({ length: 30 }).map((_, i) => <rect x={598 + (i % 2) * 6} y={125 + Math.floor(i / 2) * 10} width="6" height="5" fill={(i % 2) ? '#242424' : '#FAF7F2'} transform={`translate(0 ${(Math.floor(i / 2) % 2) * 5})`} />)}</g>
+      <!-- turn 1 highlight -->
+      <ellipse data-t1 cx="740" cy="140" rx="96" ry="110" fill="#F1DCE0" opacity="0" />
+      <text data-t1-label x="650" y="40" font-family="JetBrains Mono, monospace" font-size="12" fill="#A52D39" opacity="0">TURN 1 · BRAKING ZONE</text>
+      <!-- gantry -->
+      <g transform="translate(486 24)">
+        <rect x="0" y="0" width="200" height="56" rx="6" fill="#242424" />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <g transform={`translate(${24 + i * 38} 0)`}>
+            <rect x="-14" y="6" width="28" height="44" rx="5" fill="#111" />
+            <circle data-light={i} cx="0" cy="18" r="8" fill="#3a3a3a" />
+            <circle data-light={i} cx="0" cy="38" r="8" fill="#3a3a3a" />
+          </g>
+        ))}
+        <rect x="96" y="56" width="8" height="48" fill="#5A5655" />
+      </g>
+      <!-- position labels -->
+      <g data-pos-labels opacity="0" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">
+        {slots.map((s) => (
+          <g transform={`translate(${s.x - 30} ${s.y - 30})`}>
+            <rect width="30" height="16" rx="3" fill={s.p === 1 ? '#A52D39' : '#FAF7F2'} />
+            <text x="15" y="12" text-anchor="middle" fill={s.p === 1 ? '#FAF7F2' : '#242424'}>P{s.p}</text>
+          </g>
+        ))}
+        <text x="20" y="108" font-size="11" fill="#5A5655">RACING LINE · MORE GRIP</text>
+        <text x="20" y="300" font-size="11" fill="#5A5655">OTHER SIDE · DUSTIER</text>
+      </g>
+      <!-- cars -->
+      <g data-cars>
+        {slots.map((s, i) => (
+          <g data-car={i} transform={`translate(${s.x} ${s.y})`}>
+            <g transform="scale(1.45) translate(-13 -7)">
+              <rect x="3" y="0.5" width="5" height="3" rx="1" fill="#111" /><rect x="3" y="10.5" width="5" height="3" rx="1" fill="#111" />
+              <rect x="17" y="1" width="4.5" height="2.6" rx="1" fill="#111" /><rect x="17" y="10.4" width="4.5" height="2.6" rx="1" fill="#111" />
+              <path d="M1 4.5h3l3-1.5h9l6 2.5h3v3h-3l-6 2.5h-9l-3-1.5h-3z" fill={colours[i]} stroke={colours[i] === '#242424' ? '#5A5655' : 'none'} stroke-width=".5" />
+              <rect x="0.5" y="3" width="2" height="8" rx="0.6" fill={colours[i]} /><rect x="24" y="3.6" width="1.6" height="6.8" rx="0.6" fill={colours[i]} />
+              <ellipse cx="12" cy="7" rx="2.6" ry="1.7" fill="#FAF7F2" opacity=".85" />
+            </g>
+          </g>
+        ))}
+      </g>
+      <!-- formation lap mini-map -->
+      <g data-minimap opacity="0" transform="translate(40 24)">
+        <rect width="150" height="80" rx="8" fill="#FAF7F2" stroke="#CFCCC8" />
+        <path id="rs-mini" d="M30 60 H110 C135 60 135 22 110 22 H44 C20 22 12 60 30 60 Z" fill="none" stroke="#242424" stroke-width="3" />
+        <circle data-mini-dot r="5" fill="#A52D39" cx="30" cy="60" />
+        <text x="75" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#5A5655">FORMATION LAP</text>
+      </g>
+      <text data-status x="20" y="364" font-family="JetBrains Mono, monospace" font-size="12" fill="#5A5655">READY · PRESS "LIGHTS OUT"</text>
+    </svg>
+  </div>
+
+  <div class="rs__panel">
+    <div class="rs__caption" aria-live="polite">
+      <p class="mono rs__step" data-cap-step>Interactive demo</p>
+      <h3 data-cap-title>See a race start, step by step</h3>
+      <p data-cap-text>Press <strong>Lights out</strong> to watch the whole sequence. It pauses at each moment to explain what's happening. Or jump to a moment below to replay it on its own.</p>
+    </div>
+    <div class="rs__controls">
+      <button class="btn" data-rs-play>Lights out <span aria-hidden="true">●●●●●</span></button>
+      <button class="btn btn--pink" data-rs-continue hidden>Continue <span class="arrow" aria-hidden="true">→</span></button>
+      <button class="btn btn--ghost btn--small" data-rs-reset>Reset grid</button>
+    </div>
+    <div class="rs__chapters">
+      <p class="mono small muted" style="margin:0 0 .5em">Replay a moment</p>
+      <div class="tabs" role="group" aria-label="Replay a moment">
+        {data.moments.map((m, i) => <button class="tab" data-rs-chapter={m.id}><span class="tab-num">{String(i + 1).padStart(2, '0')}</span>{m.chapter}</button>)}
+      </div>
+    </div>
+  </div>
+  <script type="application/json" data-rs-data set:html={JSON.stringify({ moments: data.moments, slots })} />
+</div>
+
+<style>
+  .rs { border: 1px solid var(--silver); border-radius: var(--radius); background: var(--white); overflow: hidden; margin: 32px 0; }
+  .rs__svg { display: block; width: 100%; height: auto; }
+  .rs__panel { padding: 22px 24px 24px; display: grid; gap: 18px; border-top: 1px solid var(--silver-light); }
+  .rs__step { color: var(--cherry); text-transform: uppercase; letter-spacing: .12em; margin: 0 0 .4em; }
+  .rs__caption h3 { margin-bottom: .35em; }
+  .rs__caption p { margin: 0; max-width: 62ch; }
+  .rs__controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .rs__controls .btn span[aria-hidden] { letter-spacing: -.1em; font-size: .6rem; color: var(--pink); }
+</style>
+
+<script>
+  import { sleep, motionOK, easeOut } from '../scripts/motion';
+
+  const root = document.querySelector<HTMLElement>('[data-race-start]');
+  if (root) init(root);
+
+  function init(root: HTMLElement) {
+    const { moments, slots } = JSON.parse(root.querySelector('[data-rs-data]')!.textContent!);
+    const svg = root.querySelector('svg')!;
+    const cars = [...root.querySelectorAll<SVGGElement>('[data-car]')];
+    const lights = [...root.querySelectorAll<SVGCircleElement>('[data-light]')];
+    const posLabels = root.querySelector<SVGGElement>('[data-pos-labels]')!;
+    const mini = root.querySelector<SVGGElement>('[data-minimap]')!;
+    const miniPath = root.querySelector<SVGPathElement>('#rs-mini')!;
+    const miniDot = root.querySelector<SVGCircleElement>('[data-mini-dot]')!;
+    const t1 = root.querySelector<SVGEllipseElement>('[data-t1]')!;
+    const t1l = root.querySelector<SVGTextElement>('[data-t1-label]')!;
+    const status = root.querySelector<SVGTextElement>('[data-status]')!;
+    const cap = { step: root.querySelector('[data-cap-step]')!, title: root.querySelector('[data-cap-title]')!, text: root.querySelector('[data-cap-text]')! };
+    const playBtn = root.querySelector<HTMLButtonElement>('[data-rs-play]')!;
+    const contBtn = root.querySelector<HTMLButtonElement>('[data-rs-continue]')!;
+    const resetBtn = root.querySelector<HTMLButtonElement>('[data-rs-reset]')!;
+    const chapterBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-rs-chapter]')];
+
+    let run = 0; // increments to cancel an in-flight sequence
+    const alive = (id: number) => id === run;
+
+    const setCar = (c: SVGGElement, x: number, y: number, rot = 0) => c.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(1)})`);
+    const fade = (el: SVGElement, to: number) => { el.style.transition = 'opacity .5s'; el.setAttribute('opacity', String(to)); };
+    const setLights = (n: number) => lights.forEach((l) => l.setAttribute('fill', Number(l.dataset.light) < n ? '#E0313F' : '#3a3a3a'));
+
+    function resetScene() {
+      cars.forEach((c, i) => { setCar(c, slots[i].x, slots[i].y); c.style.opacity = '1'; });
+      setLights(0); fade(posLabels, 0); fade(mini, 0); fade(t1, 0); fade(t1l, 0);
+      status.textContent = 'READY · PRESS "LIGHTS OUT"';
+    }
+
+    function caption(id: string) {
+      const i = moments.findIndex((m: any) => m.id === id);
+      const m = moments[i];
+      cap.step.textContent = `Moment ${i + 1} of ${moments.length} · ${m.chapter}`;
+      cap.title.textContent = m.title;
+      cap.text.textContent = m.text;
+      chapterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.rsChapter === id)));
+      chapterBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.rsChapter === id));
+    }
+
+    function tween(dur: number, fn: (t: number) => void, id: number): Promise<void> {
+      if (!motionOK()) { fn(1); return Promise.resolve(); }
+      return new Promise((res) => {
+        const s = performance.now();
+        const f = (now: number) => {
+          if (!alive(id)) return res();
+          const t = Math.min(1, (now - s) / dur);
+          fn(t);
+          t < 1 ? requestAnimationFrame(f) : res();
+        };
+        requestAnimationFrame(f);
+      });
+    }
+
+    const waitContinue = (id: number) => new Promise<void>((res) => {
+      contBtn.hidden = false;
+      contBtn.focus({ preventScroll: true });
+      const go = () => { contBtn.hidden = true; contBtn.removeEventListener('click', go); res(); };
+      contBtn.addEventListener('click', go);
+      const check = setInterval(() => { if (!alive(id)) { clearInterval(check); contBtn.hidden = true; contBtn.removeEventListener('click', go); res(); } }, 200);
+    });
+
+    /* ---- Moments ---- */
+    async function formation(id: number) {
+      caption('formation');
+      resetScene();
+      status.textContent = 'FORMATION LAP';
+      // Drive away to the right, staggered
+      await tween(1600, (t) => cars.forEach((c, i) => {
+        const tt = Math.max(0, Math.min(1, t * 1.6 - i * 0.06));
+        const e = tt * tt;
+        setCar(c, slots[i].x + e * 520, slots[i].y + Math.sin(tt * 12) * 6 * (1 - tt), Math.cos(tt * 12) * 10 * (1 - tt));
+      }), id);
+      if (!alive(id)) return;
+      fade(mini, 1);
+      const len = miniPath.getTotalLength();
+      await tween(2600, (t) => { const p = miniPath.getPointAtLength(t * len); miniDot.setAttribute('cx', String(p.x)); miniDot.setAttribute('cy', String(p.y)); }, id);
+      if (!alive(id)) return;
+      // Come back in from the left and settle into the boxes
+      await tween(1900, (t) => cars.forEach((c, i) => {
+        const tt = Math.max(0, Math.min(1, t * 1.5 - (9 - i) * 0.05));
+        const e = easeOut(tt);
+        setCar(c, -60 + e * (slots[i].x + 60), slots[i].y + Math.sin(tt * 10) * 8 * (1 - tt), Math.cos(tt * 10) * 12 * (1 - tt));
+      }), id);
+      fade(mini, 0);
+      status.textContent = 'ALL CARS IN THEIR GRID BOXES';
+    }
+
+    async function grid(id: number) {
+      caption('grid');
+      resetScene();
+      fade(posLabels, 1);
+      status.textContent = 'GRID FORMED · POLE ON THE RACING LINE';
+    }
+
+    async function lightsSeq(id: number) {
+      caption('lights');
+      resetScene();
+      status.textContent = 'LIGHTS SEQUENCE';
+      for (let n = 1; n <= 5; n++) {
+        await new Promise((r) => setTimeout(r, 900));
+        if (!alive(id)) return;
+        setLights(n);
+        status.textContent = `${'●'.repeat(n)}${'○'.repeat(5 - n)}  ${n}/5`;
+      }
+      status.textContent = '●●●●●  HOLD…';
+      await new Promise((r) => setTimeout(r, 700 + Math.random() * 1600));
+    }
+
+    async function launch(id: number) {
+      caption('launch');
+      setLights(0);
+      status.textContent = 'LIGHTS OUT!';
+      // Each car: reaction time + acceleration; funnel towards T1
+      const react = cars.map((_, i) => (i === 0 ? 0.02 : Math.random() * 0.09) + i * 0.012);
+      const boost = cars.map((_, i) => (i === 5 ? 1.12 : 1)); // one car gets a flyer
+      await tween(3200, (t) => cars.forEach((c, i) => {
+        const tt = Math.max(0, t - react[i]) / (1 - react[i]);
+        const d = Math.min(1, tt * tt * 1.05 * boost[i]);
+        const s = slots[i];
+        // straight phase to x=640 then curve up into T1 in single file
+        const xStraight = s.x + d * (900 - s.x);
+        if (xStraight < 640) {
+          const merge = Math.min(1, Math.max(0, (xStraight - 520) / 160));
+          setCar(c, xStraight, s.y + (200 - s.y) * merge * 0.7);
+        } else {
+          const k = Math.min(1, (xStraight - 640) / 260);
+          const x = 640 + 135 * Math.sin(k * Math.PI / 2);
+          const y = 200 - 250 * (1 - Math.cos(k * Math.PI / 2)) - (s.y - 200) * 0.3 * (1 - k);
+          setCar(c, x, y, -90 * k);
+        }
+      }), id);
+      status.textContent = 'INTO TURN 1';
+    }
+
+    async function turn1(id: number) {
+      caption('turn1');
+      if (status.textContent !== 'INTO TURN 1') {
+        resetScene();
+        await launchQuiet(id);
+      }
+      fade(t1, 0.5); fade(t1l, 1);
+      status.textContent = 'EVERYONE BRAKING AT ONCE';
+    }
+    // Used when replaying Turn 1 alone: put cars mid-funnel
+    async function launchQuiet(id: number) {
+      cars.forEach((c, i) => {
+        const s = slots[i];
+        const x = 620 + 40 * Math.sin(i);
+        setCar(c, Math.min(700, 560 + (9 - i) * 18 + 60), 200 + (i % 2 ? 24 : -24) - i * 2, -i * 3);
+      });
+    }
+
+    const order: Record<string, (id: number) => Promise<void>> = { formation, grid, lights: lightsSeq, launch, turn1 };
+
+    async function playAll() {
+      const id = ++run;
+      playBtn.disabled = true;
+      for (const key of ['formation', 'grid', 'lights', 'launch', 'turn1']) {
+        if (key === 'launch') { await order.launch(id); }
+        else await order[key](id);
+        if (!alive(id)) break;
+        if (key !== 'lights') await waitContinue(id); // lights flow straight into launch
+        if (!alive(id)) break;
+      }
+      playBtn.disabled = false;
+      playBtn.innerHTML = 'Watch it again <span aria-hidden="true">●●●●●</span>';
+    }
+
+    async function playOne(key: string) {
+      const id = ++run;
+      contBtn.hidden = true;
+      playBtn.disabled = false;
+      if (key === 'launch') { resetScene(); await lightsSeq(id); if (alive(id)) await launch(id); }
+      else await order[key](id);
+    }
+
+    playBtn.addEventListener('click', playAll);
+    resetBtn.addEventListener('click', () => { run++; contBtn.hidden = true; playBtn.disabled = false; resetScene(); });
+    chapterBtns.forEach((b) => b.addEventListener('click', () => playOne(b.dataset.rsChapter!)));
+  }
+</script>

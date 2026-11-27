@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import seriesData from '../../data/series.json';
+const notes = Object.entries(import.meta.glob('../../content/notes/*.md', { eager: true }) as Record<string, any>)
+  .map(([k, m]) => ({ slug: k.split('/').pop()!.replace('.md', ''), ...m.frontmatter }))
+  .sort((a, b) => b.date.localeCompare(a.date));
+const seriesName = Object.fromEntries(seriesData.series.map((s) => [s.id, s.name]));
+const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const [lead, ...rest] = notes;
+---
+<Base page="notes" title="Race Notes" description="Sarah's race reflections, strategy moments and occasional business-of-F1 pieces.">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">Race Notes · Sarah's editorial space</p>
+      <h1>Not every story. <em>The good ones.</em></h1>
+      <p class="lede">Reflections, interesting strategic moments and the occasional detour into the business and culture of the sport. Opinions are always labelled.</p>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="series-row">
+      {seriesData.series.map((s) => (
+        <button class="chip" aria-pressed="false" data-series={s.id}>{s.name}</button>
+      ))}
+    </div>
+    {lead && (
+      <a class="note-lead" href={`/notes/${lead.slug}`} data-note data-s={lead.series}>
+        <p class="mono note-meta">{seriesName[lead.series]} · {fmt(lead.date)}</p>
+        <h2>{lead.title}</h2>
+        <p class="lede">{lead.intro}</p>
+        {lead.placeholder && <span class="placeholder-note">Placeholder article</span>}
+      </a>
+    )}
+    <ul class="notes" role="list">
+      {rest.map((n) => (
+        <li data-note data-s={n.series}><a class="note-card" href={`/notes/${n.slug}`}>
+          <p class="mono note-meta">{seriesName[n.series]} · {fmt(n.date)}</p>
+          <h3>{n.title}</h3>
+          <p class="muted">{n.intro}</p>
+          {n.placeholder && <span class="placeholder-note">Placeholder article</span>}
+        </a></li>
+      ))}
+    </ul>
+  </div>
+</Base>
+<style>
+  .series-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+  .note-meta { color: var(--cherry); text-transform: uppercase; font-size: .7rem; letter-spacing: .12em; margin: 0 0 .8em; }
+  .note-lead { display: block; text-decoration: none; color: var(--ink); padding: 32px 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--silver); }
+  .note-lead h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); max-width: 22ch; }
+  .note-lead:hover h2 { color: var(--cherry); }
+  .notes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0 40px; }
+  .note-card { display: block; padding: 28px 0; border-bottom: 1px solid var(--silver); text-decoration: none; color: var(--ink); }
+  .note-card:hover h3 { color: var(--cherry); }
+</style>
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-series]')];
+  chips.forEach((c) => c.addEventListener('click', () => {
+    const on = c.getAttribute('aria-pressed') !== 'true';
+    chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c && on)));
+    document.querySelectorAll<HTMLElement>('[data-note]').forEach((n) => (n.hidden = on && n.dataset.s !== c.dataset.series));
+  }));
+</script>

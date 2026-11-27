@@ -1,0 +1,387 @@
+---
+/** Pit Wall: the AI race companion. A headset button opens an ivory chat panel. */
+import settings from '../data/pitwall.json';
+import scoring from '../data/scoring.json';
+import glossary from '../data/glossary.json';
+interface Props { context: Record<string, unknown> }
+const { context } = Astro.props;
+const boot = {
+  context,
+  settings: { intro: settings.intro, opening: settings.opening, defaultPrompts: settings.defaultPrompts, pagePrompts: settings.pagePrompts, connectResults: settings.connectResults },
+  scoring: { race: scoring.race, rules: scoring.rules },
+  glossary: glossary.terms.map((t) => ({ slug: t.slug, term: t.term, short: t.short, example: t.example, tags: t.tags })),
+};
+---
+<div class="pw" data-pitwall-root>
+  <button class="pw-fab" data-pw-fab aria-expanded="false" aria-controls="pw-panel" aria-label="Open Pit Wall, your race companion">
+    <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
+      <path d="M8 22a12 12 0 0 1 24 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" />
+      <rect x="5" y="20" width="7" height="11" rx="3" fill="currentColor" />
+      <rect x="28" y="20" width="7" height="11" rx="3" fill="currentColor" />
+      <path d="M31 31c0 3-3 5-8 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <circle cx="22" cy="36" r="2" fill="currentColor" />
+      <circle class="pw-fab__led" cx="20" cy="9" r="2.4" />
+    </svg>
+    <span class="pw-fab__label mono">Pit Wall</span>
+  </button>
+
+  <section class="pw-panel" id="pw-panel" data-pw-panel role="dialog" aria-modal="false" aria-labelledby="pw-title" hidden>
+    <header class="pw-head">
+      <div>
+        <p class="pw-title" id="pw-title"><span class="pw-dot" aria-hidden="true"></span>Pit Wall</p>
+        <p class="pw-sub">{settings.intro}</p>
+      </div>
+      <button class="pw-close" data-pw-close aria-label="Close Pit Wall and return to the page">×</button>
+    </header>
+    <div class="pw-ctx mono" data-pw-ctx></div>
+    <div class="pw-log" data-pw-log aria-live="polite"></div>
+    <div class="pw-loading" data-pw-loading hidden aria-hidden="true">
+      <svg viewBox="0 0 160 20"><path d="M6 14H154" stroke="#CFCCC8" stroke-width="2" stroke-dasharray="5 5" /><g class="pw-loading__car"><path d="M1 4.5h3l3-1.5h9l6 2.5h3v3h-3l-6 2.5h-9l-3-1.5h-3z" fill="#A52D39" transform="translate(0 3)" /></g></svg>
+      <span class="mono">Checking the data…</span>
+    </div>
+    <div class="pw-prompts" data-pw-prompts></div>
+    <form class="pw-form" data-pw-form>
+      <div class="pw-modes tabs" role="radiogroup" aria-label="Answer length">
+        <button type="button" class="tab" role="radio" aria-checked="true" aria-selected="true" data-pw-mode="quick">Quick answer</button>
+        <button type="button" class="tab" role="radio" aria-checked="false" aria-selected="false" data-pw-mode="deep">Go deeper</button>
+      </div>
+      <div class="pw-input">
+        <label for="pw-q" class="visually-hidden">Ask Pit Wall a question</label>
+        <textarea id="pw-q" data-pw-input rows="1" maxlength="1500" placeholder="Ask anything, even the 'silly' ones…"></textarea>
+        <button class="pw-send" type="submit" aria-label="Send">→</button>
+      </div>
+      <p class="pw-foot">Pit Wall can be wrong. It isn't watching live. <button type="button" class="text-btn" data-pw-reset>New chat</button></p>
+    </form>
+  </section>
+  <script type="application/json" data-pw-boot set:html={JSON.stringify(boot)} />
+</div>
+
+<style is:global>
+  .pw-fab { position: fixed; right: 20px; bottom: 20px; z-index: 80; display: inline-flex; align-items: center; gap: 8px; height: 56px; padding: 0 18px 0 13px; border-radius: 999px; border: 0; background: var(--cherry); color: var(--ivory); cursor: pointer; box-shadow: 0 10px 30px -10px rgba(165, 45, 57, .7), inset 0 0 0 3px var(--cherry), inset 0 0 0 4px rgba(250, 247, 242, .4); transition: transform .2s var(--ease), background .2s; }
+  .pw-fab:hover { transform: translateY(-2px); background: var(--cherry-dark); }
+  .pw-fab__label { font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; }
+  .pw-fab__led { fill: rgba(250, 247, 242, .35); transition: fill .4s, filter .4s; }
+  .pw-fab[aria-expanded="true"] .pw-fab__led { fill: #FFE9A8; filter: drop-shadow(0 0 3px #FFE9A8); }
+  .pw-fab[aria-expanded="true"] { display: none; }
+
+  .pw-panel { position: fixed; right: 20px; bottom: 20px; z-index: 85; width: min(420px, calc(100vw - 40px)); height: min(680px, calc(100vh - 40px)); display: flex; flex-direction: column; background: var(--ivory); border: 1px solid var(--silver); border-radius: 18px; box-shadow: 0 30px 80px -24px rgba(36, 36, 36, .45); overflow: hidden; animation: pwIn .35s var(--ease); }
+  .pw-panel[hidden] { display: none; }
+  @keyframes pwIn { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+  @media (max-width: 640px) { .pw-panel { inset: 0; width: 100%; height: 100%; border-radius: 0; border: 0; } }
+  .pw-head { display: flex; justify-content: space-between; align-items: flex-start; padding: 14px 16px 10px; background: var(--white); border-bottom: 1px solid var(--pink); box-shadow: inset 0 -3px 0 var(--pink-soft); }
+  .pw-title { font-family: var(--font-serif); font-size: 1.35rem; margin: 0; display: flex; align-items: center; gap: 8px; }
+  .pw-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cherry); box-shadow: 0 0 0 3px var(--pink); }
+  .pw-sub { margin: 2px 0 0; font-size: .82rem; color: var(--ink-soft); }
+  .pw-close { border: 1px solid var(--silver); background: var(--ivory); width: 36px; height: 36px; border-radius: 10px; font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--ink); }
+  .pw-ctx { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 16px; font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); background: var(--pink-soft); border-bottom: 1px solid var(--pink); }
+  .pw-ctx b { color: var(--ink); font-weight: 600; }
+  .pw-ctx .text-btn { font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; font-family: var(--font-mono); }
+  .pw-log { flex: 1; overflow-y: auto; padding: 14px 14px 6px; display: flex; flex-direction: column; gap: 10px; }
+  .pw-msg { max-width: 88%; padding: 10px 14px; border-radius: 16px; font-size: .94rem; line-height: 1.5; }
+  .pw-msg p { margin: 0 0 .55em; }
+  .pw-msg p:last-child, .pw-msg ul:last-child { margin-bottom: 0; }
+  .pw-msg ul { margin: 0 0 .55em; padding-left: 1.1em; }
+  .pw-msg--user { align-self: flex-end; background: var(--ink); color: var(--ivory); border-bottom-right-radius: 5px; }
+  .pw-msg--bot { align-self: flex-start; background: var(--white); border: 1px solid var(--silver-light); border-bottom-left-radius: 5px; }
+  .pw-msg--bot.is-offline { border-style: dashed; }
+  .pw-msg__meta { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--silver); font: .64rem/1.4 var(--font-mono); color: var(--ink-soft); letter-spacing: .04em; }
+  .pw-msg__meta a { color: var(--cherry); }
+  .pw-follow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .pw-chip { border: 1px solid var(--silver); background: var(--white); border-radius: 999px; padding: 6px 11px; font: 500 .8rem var(--font-sans); cursor: pointer; color: var(--ink); text-align: left; }
+  .pw-chip:hover { border-color: var(--cherry); color: var(--cherry); }
+  .pw-chip--accent { background: var(--pink); border-color: var(--pink); }
+  .pw-prompts { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 14px 8px; }
+  .pw-guide { align-self: flex-start; display: flex; gap: 10px; align-items: center; text-decoration: none; animation: boardDrop .6s var(--ease) both; }
+  .pw-guide .pitboard { padding: 8px 12px 10px; }
+  .pw-guide .pitboard__big { font-size: .9rem; color: var(--pink); }
+  @keyframes boardDrop { from { opacity: 0; transform: translateY(-8px) rotate(-3deg); } }
+  .pw-loading { display: flex; align-items: center; gap: 10px; padding: 4px 16px 8px; font-size: .72rem; color: var(--ink-soft); }
+  .pw-loading svg { width: 160px; height: 20px; }
+  .pw-loading__car { animation: pwDrive 1.6s linear infinite; }
+  @keyframes pwDrive { from { transform: translateX(0); } to { transform: translateX(132px); } }
+  html.reduce-motion .pw-loading__car { animation: none; transform: translateX(66px); }
+  .pw-form { padding: 8px 12px 12px; border-top: 1px solid var(--silver-light); background: var(--white); }
+  .pw-modes { margin-bottom: 8px; }
+  .pw-modes .tab { padding: .45em .75em; font-size: .68rem; }
+  .pw-input { display: flex; gap: 8px; align-items: flex-end; }
+  .pw-input textarea { flex: 1; resize: none; border: 1px solid var(--silver); border-radius: 14px; padding: 10px 12px; font: inherit; font-size: .95rem; background: var(--ivory); color: var(--ink); max-height: 120px; }
+  .pw-input textarea:focus { outline: 2px solid var(--cherry); outline-offset: 0; border-color: transparent; }
+  .pw-send { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--cherry); color: var(--ivory); font-size: 1.2rem; cursor: pointer; flex: none; }
+  .pw-foot { margin: 6px 2px 0; font-size: .7rem; color: var(--ink-soft); }
+  .pw-foot .text-btn { font-size: .7rem; }
+  body.pw-open-mobile { overflow: hidden; }
+
+  /* In-chat widgets */
+  .pw-widget { align-self: stretch; background: var(--white); border: 1px solid var(--silver); border-radius: 14px; padding: 12px 14px; }
+  .pw-widget__h { font: .64rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cherry); margin: 0 0 8px; display: flex; justify-content: space-between; }
+  .pw-tyres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pw-tyre { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 1px solid var(--silver-light); background: var(--ivory); border-radius: 10px; padding: 8px 4px; cursor: pointer; font: 500 .8rem var(--font-sans); color: var(--ink); }
+  .pw-tyre[aria-expanded="true"] { border-color: var(--ink); background: var(--white); }
+  .pw-tyre-info { font-size: .85rem; margin: 8px 0 0; }
+  .pw-calc { display: grid; gap: 8px; font-size: .85rem; }
+  .pw-calc label { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .pw-calc input, .pw-calc select { font: 500 .85rem var(--font-mono); padding: 4px 6px; border: 1px solid var(--silver); border-radius: 6px; width: 92px; background: var(--ivory); }
+  .pw-calc__out { background: var(--ink); color: var(--ivory); border-radius: 8px; padding: 8px 10px; font: .78rem var(--font-mono); }
+  .pw-calc__rules { font-size: .72rem; color: var(--ink-soft); margin: 0; }
+</style>
+
+<script>
+  import { carGroup, motionOK, driveAlong, placeOnPath, sleep } from '../scripts/motion';
+
+  const root = document.querySelector<HTMLElement>("[data-pitwall-root]")!;
+  const boot = JSON.parse(root.querySelector('[data-pw-boot]')!.textContent!);
+  const fab = root.querySelector<HTMLButtonElement>('[data-pw-fab]')!;
+  const panel = root.querySelector<HTMLElement>('[data-pw-panel]')!;
+  const log = root.querySelector<HTMLElement>('[data-pw-log]')!;
+  const form = root.querySelector<HTMLFormElement>('[data-pw-form]')!;
+  const input = root.querySelector<HTMLTextAreaElement>('[data-pw-input]')!;
+  const loading = root.querySelector<HTMLElement>('[data-pw-loading]')!;
+  const promptsEl = root.querySelector<HTMLElement>('[data-pw-prompts]')!;
+  const ctxEl = root.querySelector<HTMLElement>('[data-pw-ctx]')!;
+  const modeBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-pw-mode]')];
+
+  type Msg = { role: 'user' | 'assistant'; content: string };
+  const KEY = 'pitwall-chat';
+  let history: Msg[] = [];
+  try { history = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch {}
+  let mode: 'quick' | 'deep' = 'quick';
+  let useContext = true;
+  let section = '';
+  let busy = false;
+
+  /* ---------- Context ---------- */
+  function currentSection() {
+    const secs = [...document.querySelectorAll<HTMLElement>('[data-pw-section]')];
+    let best = '', bestD = Infinity;
+    secs.forEach((s) => { const r = s.getBoundingClientRect(); const d = Math.abs(r.top + Math.min(r.height, innerHeight) / 2 - innerHeight / 2); if (r.bottom > 0 && r.top < innerHeight && d < bestD) { bestD = d; best = s.dataset.pwSection!; } });
+    return best;
+  }
+  const ctxPayload = () => useContext ? { ...boot.context, section: section || undefined, resultsConnected: boot.settings.connectResults } : { page: 'general', season: boot.context.season, resultsConnected: boot.settings.connectResults };
+  function renderCtx() {
+    const c = boot.context;
+    if (!useContext) {
+      ctxEl.innerHTML = `<span>Discussing: <b>general F1 questions</b> · Season ${c.season}</span><button class="text-btn" data-ctx-on>Use this page</button>`;
+    } else {
+      const parts = [c.race ? `<b>${c.race}</b>` : `<b>${c.title}</b>`];
+      if (section) parts.push(section.replace(/-/g, ' '));
+      if (c.circuit) parts.push(c.circuit);
+      if (c.race && c.sessionStatus) parts.push(`${c.latestSession} · ${c.sessionStatus}`);
+      parts.push(`Season ${c.season}`);
+      ctxEl.innerHTML = `<span>Discussing: ${parts.join(' · ')}</span><button class="text-btn" data-ctx-off>Not this? Ask generally</button>`;
+    }
+    ctxEl.querySelector('[data-ctx-off]')?.addEventListener('click', () => { useContext = false; renderCtx(); renderPrompts(); });
+    ctxEl.querySelector('[data-ctx-on]')?.addEventListener('click', () => { useContext = true; renderCtx(); renderPrompts(); });
+  }
+
+  /* ---------- Prompts ---------- */
+  function renderPrompts() {
+    const pp = boot.settings.pagePrompts;
+    const key = useContext ? (pp[section] ? section : pp[boot.context.page] ? boot.context.page : '') : '';
+    const list = key ? [...pp[key], ...boot.settings.defaultPrompts.slice(0, 2)] : boot.settings.defaultPrompts;
+    promptsEl.innerHTML = [...new Set(list)].slice(0, 5).map((p) => `<button class="pw-chip" data-q>${esc(p)}</button>`).join('') + `<button class="pw-chip pw-chip--accent" data-q>Talk me through race day</button>`;
+    promptsEl.querySelectorAll<HTMLButtonElement>('[data-q]').forEach((b) => b.addEventListener('click', () => ask(b.textContent!)));
+    promptsEl.hidden = history.length > 0 && busy;
+  }
+
+  /* ---------- Open / close ---------- */
+  let lastFocus: HTMLElement | null = null;
+  function open() {
+    lastFocus = document.activeElement as HTMLElement;
+    section = currentSection();
+    panel.hidden = false;
+    fab.setAttribute('aria-expanded', 'true');
+    if (matchMedia('(max-width: 640px)').matches) document.body.classList.add('pw-open-mobile');
+    renderCtx(); renderPrompts();
+    if (!log.childElementCount) {
+      if (history.length) history.forEach((m) => m.role === 'user' ? addUser(m.content) : addBot({ answer: m.content, widget: 'none', followups: [], based_on: [] }, true));
+      else addBot({ answer: boot.settings.opening, widget: 'none', followups: [], based_on: [] }, true);
+    }
+    setTimeout(() => input.focus(), 50);
+  }
+  function close() {
+    panel.hidden = true;
+    fab.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('pw-open-mobile');
+    (lastFocus && document.contains(lastFocus) ? lastFocus : fab).focus({ preventScroll: true });
+  }
+  fab.addEventListener('click', open);
+  root.querySelector('[data-pw-close]')!.addEventListener('click', close);
+  panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  window.addEventListener('pitwall:open', open);
+  window.addEventListener('pitwall:ask', (e: any) => { open(); ask(e.detail.question); });
+  root.querySelector('[data-pw-reset]')!.addEventListener('click', () => { history = []; save(); log.innerHTML = ''; addBot({ answer: boot.settings.opening, widget: 'none', followups: [], based_on: [] }, true); renderPrompts(); });
+
+  modeBtns.forEach((b) => b.addEventListener('click', () => {
+    mode = b.dataset.pwMode as any;
+    modeBtns.forEach((x) => { const on = x === b; x.setAttribute('aria-checked', String(on)); x.setAttribute('aria-selected', String(on)); });
+  }));
+
+  /* ---------- Rendering ---------- */
+  function esc(s: string) { return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!)); }
+  function md(s: string) {
+    const inline = (t: string) => esc(t)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, '<a href="$2">$1</a>');
+    return s.trim().split(/\n{2,}/).map((block) => {
+      const lines = block.split('\n');
+      if (lines.every((l) => /^\s*[-•]\s+/.test(l))) return `<ul>${lines.map((l) => `<li>${inline(l.replace(/^\s*[-•]\s+/, ''))}</li>`).join('')}</ul>`;
+      return `<p>${lines.map(inline).join('<br>')}</p>`;
+    }).join('');
+  }
+  const scrollDown = () => log.scrollTo({ top: log.scrollHeight, behavior: motionOK() ? 'smooth' : 'auto' });
+  function addUser(t: string) {
+    const d = document.createElement('div'); d.className = 'pw-msg pw-msg--user'; d.textContent = t; log.appendChild(d); scrollDown();
+  }
+  function fmtUpdated(u: string) { const d = new Date(u); return isNaN(+d) ? u : d.toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
+  function addBot(r: any, quiet = false, offline = false) {
+    const d = document.createElement('div');
+    d.className = 'pw-msg pw-msg--bot' + (offline ? ' is-offline' : '');
+    d.innerHTML = md(r.answer || '');
+    const meta: string[] = [];
+    if (offline) meta.push('Offline mode · answered from the site glossary');
+    (r.based_on || []).slice(0, 3).forEach((b: any) => meta.push(`Based on <a href="${esc(b.url || '#')}">${esc(b.label)}</a>${b.updated ? ` · updated ${esc(fmtUpdated(b.updated))}` : ''}`));
+    if (meta.length) d.insertAdjacentHTML('beforeend', `<div class="pw-msg__meta">${meta.map((m) => `<span>${m}</span>`).join('')}</div>`);
+    log.appendChild(d);
+    if (r.widget && r.widget !== 'none') addWidget(r.widget);
+    if (r.guide_url) {
+      const g = document.createElement('a');
+      g.className = 'pw-guide'; g.href = r.guide_url;
+      g.innerHTML = `<div class="pitboard"><div class="pitboard__row"><span>Useful guide</span><span>→</span></div><div class="pitboard__big"></div></div>`;
+      g.querySelector('.pitboard__big')!.textContent = r.guide_title || 'Read more';
+      log.appendChild(g);
+    }
+    if (r.followups?.length) {
+      const f = document.createElement('div'); f.className = 'pw-follow';
+      r.followups.forEach((q: string) => { const b = document.createElement('button'); b.className = 'pw-chip'; b.textContent = q; b.addEventListener('click', () => ask(q)); f.appendChild(b); });
+      log.appendChild(f);
+    }
+    if (!quiet) scrollDown(); else log.scrollTop = log.scrollHeight;
+  }
+
+  /* ---------- Widgets (pre-built, checked) ---------- */
+  function addWidget(kind: string) {
+    const w = document.createElement('div'); w.className = 'pw-widget';
+    if (kind === 'tyres') {
+      const info: Record<string, [string, string, string]> = {
+        soft: ['Soft', '#D63A45', 'Fastest, with the most grip, but wears out quickest. Great for qualifying and short stints.'],
+        medium: ['Medium', '#E8B92E', 'The all-rounder: decent speed, decent life. A common race-start choice.'],
+        hard: ['Hard', '#F4F2EE', 'Slowest at first but lasts longest. Takes a while to warm up after a pit stop.'],
+      };
+      w.innerHTML = `<p class="pw-widget__h"><span>The three dry tyres</span><span>Tap one</span></p><div class="pw-tyres">${Object.entries(info).map(([k, [l, c]]) => `<button class="pw-tyre" aria-expanded="false" data-t="${k}"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#242424"/><circle cx="22" cy="22" r="15" fill="none" stroke="${c}" stroke-width="3"/><circle cx="22" cy="22" r="7" fill="#CFCCC8"/></svg>${l}</button>`).join('')}</div><p class="pw-tyre-info" data-ti>Each colour is a different rubber compound. Softer = faster but shorter-lived.</p>`;
+      w.querySelectorAll<HTMLButtonElement>('[data-t]').forEach((b) => b.addEventListener('click', () => {
+        w.querySelectorAll('[data-t]').forEach((x) => x.setAttribute('aria-expanded', String(x === b)));
+        w.querySelector('[data-ti]')!.textContent = info[b.dataset.t!][2];
+      }));
+    } else if (kind === 'pitstop') {
+      w.innerHTML = `<p class="pw-widget__h"><span>Pit stop vs staying out</span><button class="text-btn" style="font-size:.64rem" data-play>Show me</button></p>
+        <svg viewBox="0 0 300 120" style="width:100%;height:auto;display:block" role="img" aria-label="Red car pits and loses about 20 seconds; grey car stays out on worn tyres.">
+          <path id="pw-trk" d="M40 40 H260 C285 40 285 90 260 90 H40 C15 90 15 40 40 40 Z" fill="none" stroke="#242424" stroke-width="9"/>
+          <path id="pw-pit" d="M230 90 C220 108 210 108 200 108 H100 C90 108 80 108 70 90" fill="none" stroke="#CFCCC8" stroke-width="6"/>
+          <rect x="140" y="112" width="20" height="6" fill="#F1DCE0"/>
+          <text x="150" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#5A5655" data-cap>RED PITS · GREY STAYS OUT</text>
+          <g data-a></g><g data-b></g>
+        </svg>
+        <p class="pw-tyre-info">The stop itself takes about 2–3 seconds, but the slow pit lane costs roughly 20. The payoff is fresh tyres that lap faster afterwards.</p>`;
+      const trk = w.querySelector<SVGPathElement>('#pw-trk')!, pit = w.querySelector<SVGPathElement>('#pw-pit')!;
+      const a = w.querySelector<SVGGElement>('[data-a]')!, b = w.querySelector<SVGGElement>('[data-b]')!;
+      a.innerHTML = `<g>${carGroup('#A52D39', '#242424', 0.9)}<circle cx="-7" r="2.6" fill="#111" stroke="#E8B92E" stroke-width="1.6" data-ring/></g>`;
+      b.innerHTML = `<g>${carGroup('#8E8A86', '#242424', 0.9)}</g>`;
+      const A = a.firstElementChild as SVGGElement, B = b.firstElementChild as SVGGElement;
+      // Make ids unique-ish if several widgets exist
+      trk.removeAttribute('id'); pit.removeAttribute('id');
+      const T = trk.getTotalLength();
+      // track path runs clockwise from (40,40); pit entry near (70,90) ≈ the bottom straight going left
+      const findLen = (x: number, y: number) => { let best = 0, bd = 1e9; for (let l = 0; l < T; l += 2) { const p = trk.getPointAtLength(l); const d = (p.x - x) ** 2 + (p.y - y) ** 2; if (d < bd) { bd = d; best = l; } } return best; };
+      const entryL = findLen(230, 90) / T, exitL = findLen(70, 90) / T;
+      placeOnPath(A, trk, exitL * T, T); placeOnPath(B, trk, (exitL + 0.06) * T, T);
+      w.querySelector('[data-play]')!.addEventListener('click', async () => {
+        A.querySelector('[data-ring]')!.setAttribute('stroke', '#E8B92E');
+        placeOnPath(A, trk, exitL * T, T); placeOnPath(B, trk, (exitL + 0.06) * T, T);
+        // Grey keeps lapping; red completes a lap, peels into the pit lane, stops, changes tyres, rejoins.
+        const pB = driveAlong(B, trk, { from: exitL + 0.06, to: exitL + 0.06 + 1.3, duration: 5600, ease: (t) => t });
+        await driveAlong(A, trk, { from: exitL, to: entryL + 1, duration: 2800, ease: (t) => t });
+        await driveAlong(A, pit, { from: 0, to: 0.5, duration: 800 });
+        await sleep(900);
+        A.querySelector('[data-ring]')!.setAttribute('stroke', '#F4F2EE');
+        await driveAlong(A, pit, { from: 0.5, to: 1, duration: 800 });
+        await pB;
+        w.querySelector('[data-cap]')!.textContent = 'RED: NEW HARDS · GREY: OLD TYRES, AHEAD FOR NOW';
+      });
+    } else if (kind === 'points') {
+      const pts: number[] = boot.scoring.race;
+      const opts = pts.map((p, i) => `<option value="${p}">P${i + 1} · ${p}</option>`).join('') + '<option value="0">P11+ / DNF · 0</option>';
+      w.innerHTML = `<p class="pw-widget__h"><span>Points calculator</span><span>Scenario</span></p>
+        <div class="pw-calc">
+          <label>Driver A points now <input type="number" min="0" value="100" data-a></label>
+          <label>Driver A finishes <select data-af>${opts}</select></label>
+          <label>Driver B points now <input type="number" min="0" value="90" data-b></label>
+          <label>Driver B finishes <select data-bf>${opts}</select></label>
+          <div class="pw-calc__out" data-out></div>
+          <p class="pw-calc__rules">Scoring: ${pts.join(', ')} for P1–P10. ${esc(boot.scoring.rules[2] || '')} Scenario only, not a prediction.</p>
+        </div>`;
+      const q = <T extends HTMLElement>(s: string) => w.querySelector<T>(s)!;
+      (q<HTMLSelectElement>('[data-bf]')).selectedIndex = 1;
+      const run = () => {
+        const a = Math.max(0, Number(q<HTMLInputElement>('[data-a]').value) || 0) + Number(q<HTMLSelectElement>('[data-af]').value);
+        const b = Math.max(0, Number(q<HTMLInputElement>('[data-b]').value) || 0) + Number(q<HTMLSelectElement>('[data-bf]').value);
+        q('[data-out]').textContent = `A ${a} · B ${b} → ${a === b ? 'level on points' : `${a > b ? 'A' : 'B'} ahead by ${Math.abs(a - b)}`}`;
+      };
+      w.querySelectorAll('input,select').forEach((el) => el.addEventListener('input', run));
+      run();
+    }
+    log.appendChild(w);
+  }
+
+  /* ---------- Offline fallback: answer from the glossary ---------- */
+  function offlineAnswer(q: string) {
+    const ql = q.toLowerCase();
+    const terms = boot.glossary as any[];
+    let best: any = null, score = 0;
+    for (const t of terms) {
+      let s = 0;
+      const name = t.term.toLowerCase().replace(/\(.*?\)/g, '').trim();
+      if (ql.includes(name)) s += 10;
+      for (const w of name.split(/\s+/)) if (w.length > 2 && ql.includes(w)) s += 3;
+      for (const tag of t.tags || []) if (ql.includes(tag)) s += 1;
+      if (s > score) { score = s; best = t; }
+    }
+    const widget = /tyre|tire|compound|soft|medium|hard/.test(ql) ? 'tyres' : /pit|undercut|stop/.test(ql) ? 'pitstop' : /point|champion|standing/.test(ql) ? 'points' : 'none';
+    if (best && score >= 3) return { answer: `**${best.term}**: ${best.short}\n\nIn plain language: ${best.example}`, widget, guide_url: `/glossary#${best.slug}`, guide_title: best.term, followups: [], based_on: [{ label: `Glossary: ${best.term}`, url: `/glossary#${best.slug}`, updated: '' }] };
+    return { answer: "I'm in offline mode right now, so I can only look things up in the glossary, and I couldn't find a match. Try a racing word (like \"undercut\" or \"safety car\"), or browse the guides.", widget, guide_url: '/start-here', guide_title: 'Start Here', followups: ['What is an undercut?', 'What does the Safety Car do?'], based_on: [] };
+  }
+
+  /* ---------- Ask ---------- */
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(history.slice(-20))); } catch {} };
+  async function ask(q: string) {
+    q = q.trim();
+    if (!q || busy) return;
+    busy = true;
+    if (panel.hidden) open();
+    section = currentSection() || section;
+    addUser(q);
+    history.push({ role: 'user', content: q });
+    promptsEl.hidden = true;
+    loading.hidden = false;
+    scrollDown();
+    let r: any, offline = false;
+    try {
+      const res = await fetch('/api/pitwall', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ messages: history, mode, context: ctxPayload(), today: new Date().toString() }) });
+      const data = await res.json().catch(() => ({ error: 'not_configured' }));
+      if (res.ok && !data.error) r = data;
+      else if (data.error === 'not_configured' || res.status === 404) { r = offlineAnswer(q); offline = true; }
+      else r = { answer: data.message || "Something went wrong on the pit wall. Try that again?", widget: 'none', followups: [], based_on: [] };
+    } catch {
+      r = offlineAnswer(q); offline = true;
+    }
+    loading.hidden = true; // motion stops once the answer arrives
+    addBot(r, false, offline);
+    history.push({ role: 'assistant', content: r.answer || '' });
+    save();
+    busy = false;
+    promptsEl.hidden = false;
+    renderPrompts();
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); const q = input.value; input.value = ''; input.style.height = ''; ask(q); });
+  input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+  input.addEventListener('input', () => { input.style.height = 'auto'; input.style.height = Math.min(120, input.scrollHeight) + 'px'; });
+</script>

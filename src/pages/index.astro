@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroCircuit from '../components/HeroCircuit.astro';
+import Spot from '../components/illustrations/Spot.astro';
+import topics from '../data/topics.json';
+import home from '../data/home.json';
+---
+<Base page="home">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="kicker">{home.hero.kicker}</p>
+        <h1 set:html={home.hero.headline} />
+        <p class="lede">{home.hero.intro}</p>
+        <div class="hero__ctas">
+          <a class="btn" href="/start-here">I'm new here <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="/now">Let's talk racing <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <p class="hero__note small muted">{home.hero.note}</p>
+      </div>
+      <div class="hero__art"><HeroCircuit /></div>
+    </div>
+  </section>
+
+  <section class="section confused">
+    <div class="wrap">
+      <header class="confused__head">
+        <p class="kicker">Questions, answered</p>
+        <h2>What are we <em>confused</em> about today?</h2>
+        <p class="muted">Pick the question you were too polite to ask mid-race. Cards marked <span class="label label--start">Start here</span> are the foundations; the rest go deeper.</p>
+      </header>
+      <ul class="topic-grid" role="list">
+        {topics.topics.map((t, i) => (
+          <li>
+            <a class="topic-card" href={t.href}>
+              <div class="topic-card__art"><Spot kind={t.illustration} size={104} /></div>
+              <div class="topic-card__meta">
+                <span class="mono topic-card__num">{String(i + 1).padStart(2, '0')}</span>
+                {t.startHere ? <span class="label label--start">Start here</span> : <span class="label">Deeper</span>}
+              </div>
+              <h3 class="topic-card__q">{t.question}</h3>
+              <p class="topic-card__topic mono">{t.topic} <span aria-hidden="true">→</span></p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight ways">
+    <div class="wrap"><div class="ways__grid">
+      {home.ways.map((w) => (
+        <a class="way" href={w.href}>
+          <span class="mono way__tag">{w.tag}</span>
+          <h3>{w.title}</h3>
+          <p class="muted">{w.text}</p>
+          <span class="text-btn">{w.cta} →</span>
+        </a>
+      ))}
+    </div></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap note-strip">
+      <div>
+        <p class="kicker">From {home.ownerName}</p>
+        <h2 set:html={home.welcome.title} />
+      </div>
+      <div class="prose">
+        {home.welcome.paragraphs.map((p) => <p set:html={p} />)}
+        <p class="mono small muted">{home.welcome.signoff}</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: clamp(32px, 6vw, 72px) 0 clamp(40px, 6vw, 80px); border-bottom: 1px solid var(--silver-light); }
+  .hero__grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(24px, 5vw, 72px); align-items: center; }
+  .hero h1 { font-size: clamp(2.8rem, 7vw, 5.6rem); margin-bottom: .35em; }
+  .hero .lede { font-size: clamp(1.1rem, 1.6vw, 1.3rem); }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 18px; }
+  .hero__note { max-width: 42ch; }
+  @media (max-width: 860px) { .hero__grid { grid-template-columns: 1fr; } .hero__art { order: -1; max-width: 520px; } }
+
+  .confused__head { max-width: 640px; margin-bottom: 40px; }
+  .topic-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  @media (max-width: 960px) { .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .topic-grid { grid-template-columns: 1fr; } }
+  .topic-card { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--ink); background: var(--white); border: 1px solid var(--silver-light); border-radius: var(--radius); padding: 20px 22px 22px; transition: transform .25s var(--ease), box-shadow .25s, border-color .25s; position: relative; overflow: hidden; }
+  .topic-card::after { content: ""; position: absolute; left: 22px; right: 22px; top: 0; height: 3px; border-top: 1px solid var(--cherry); border-bottom: 1px solid var(--cherry); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
+  .topic-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--silver); color: var(--ink); }
+  .topic-card:hover::after { transform: scaleX(1); }
+  .topic-card__art { display: grid; place-items: center; background: var(--ivory); border-radius: 10px; padding: 14px; margin-bottom: 16px; }
+  .topic-card:nth-child(3n+2) .topic-card__art { background: var(--pink-soft); }
+  .topic-card__meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .topic-card__num { color: var(--silver); font-size: .9rem; }
+  .topic-card__q { font-size: 1.45rem; margin: 0 0 .6em; flex: 1; }
+  .topic-card__topic { color: var(--cherry); margin: 0; text-transform: uppercase; font-size: .72rem; letter-spacing: .1em; }
+
+  .ways__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--silver); }
+  .way { padding: 28px 28px 28px 0; text-decoration: none; color: var(--ink); }
+  .way + .way { padding-left: 28px; border-left: 1px solid var(--silver); }
+  .way:hover h3 { color: var(--cherry); }
+  .way__tag { color: var(--cherry); text-transform: uppercase; font-size: .7rem; letter-spacing: .14em; }
+  .way h3 { margin: .5em 0 .4em; transition: color .2s; }
+  @media (max-width: 760px) { .ways__grid { grid-template-columns: 1fr; } .way, .way + .way { padding: 22px 0; border-left: 0; } .way + .way { border-top: 1px solid var(--silver); } }
+
+  .note-strip { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(24px, 5vw, 64px); }
+  @media (max-width: 760px) { .note-strip { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,595 @@
+{
+  "_readme": "The Paddock, Right Now. MANUALLY UPDATED weekend briefing. Sarah updates this file after each session with verified results and sources. Everything currently here is a FICTIONAL SAMPLE weekend so the page can be built and tested. 'status' is provisional or final. Times are ISO 8601 with time zone (UTC 'Z' is easiest); the page converts them to each reader's local time. Points in 'championship.after' should match the official standings; the page does not recalculate them.",
+  "isSample": true,
+  "event": {
+    "name": "Sample Grand Prix",
+    "round": 21,
+    "of": 24,
+    "season": 2026,
+    "circuit": "silverstone",
+    "circuitName": "Silverstone-style sample circuit",
+    "sampleGridNote": "The sample grid has 12 cars, so Q1 and Q2 each eliminate 3."
+  },
+  "sessions": [
+    {
+      "id": "fp1",
+      "name": "Practice 1",
+      "start": "2026-11-20T11:30:00Z",
+      "status": "final",
+      "updated": "2026-11-20T12:45:00Z",
+      "summary": "Alex Placeholder fastest; most teams focused on long runs."
+    },
+    {
+      "id": "fp2",
+      "name": "Practice 2",
+      "start": "2026-11-20T15:00:00Z",
+      "status": "final",
+      "updated": "2026-11-20T16:15:00Z",
+      "summary": "Team Noir quickest on one-lap pace; softs fading fast on long runs."
+    },
+    {
+      "id": "fp3",
+      "name": "Practice 3",
+      "start": "2026-11-21T10:30:00Z",
+      "status": "final",
+      "updated": "2026-11-21T11:40:00Z",
+      "summary": "A red flag interrupted the session; Jo Sample topped the times."
+    },
+    {
+      "id": "quali",
+      "name": "Qualifying",
+      "start": "2026-11-21T14:00:00Z",
+      "status": "final",
+      "updated": "2026-11-21T16:30:00Z",
+      "summary": "Pole for Jo Sample, by less than a tenth of a second."
+    },
+    {
+      "id": "race",
+      "name": "Race",
+      "start": "2026-11-22T14:00:00Z",
+      "status": "provisional",
+      "updated": "2026-11-22T16:20:00Z",
+      "summary": "Alex Placeholder wins; a Rosé double podium after a well-timed Safety Car stop."
+    }
+  ],
+  "next": {
+    "name": "Sample Desert Grand Prix",
+    "firstSession": "2026-12-04T09:30:00Z",
+    "race": "2026-12-06T13:00:00Z"
+  },
+  "sources": [
+    {
+      "label": "Official classification (sample placeholder link)",
+      "url": "#"
+    },
+    {
+      "label": "Stewards' decisions (sample placeholder link)",
+      "url": "#"
+    }
+  ],
+  "qualifying": {
+    "status": "final",
+    "updated": "2026-11-21T16:30:00Z",
+    "results": [
+      {
+        "pos": 1,
+        "driver": "jo-sample",
+        "q1": "1:28.214",
+        "q2": "1:27.903",
+        "q3": "1:27.412"
+      },
+      {
+        "pos": 2,
+        "driver": "alex-placeholder",
+        "q1": "1:28.150",
+        "q2": "1:27.880",
+        "q3": "1:27.498"
+      },
+      {
+        "pos": 3,
+        "driver": "charlie-standin",
+        "q1": "1:28.402",
+        "q2": "1:28.011",
+        "q3": "1:27.611"
+      },
+      {
+        "pos": 4,
+        "driver": "robin-draft",
+        "q1": "1:28.377",
+        "q2": "1:28.050",
+        "q3": "1:27.702"
+      },
+      {
+        "pos": 5,
+        "driver": "sam-example",
+        "q1": "1:28.290",
+        "q2": "1:28.102",
+        "q3": "1:27.845"
+      },
+      {
+        "pos": 6,
+        "driver": "max-template",
+        "q1": "1:28.511",
+        "q2": "1:28.199",
+        "q3": "1:28.010"
+      },
+      {
+        "pos": 7,
+        "driver": "riley-mockup",
+        "q1": "1:28.560",
+        "q2": "1:28.221",
+        "q3": null
+      },
+      {
+        "pos": 8,
+        "driver": "noor-dummy",
+        "q1": "1:28.488",
+        "q2": "1:28.305",
+        "q3": null
+      },
+      {
+        "pos": 9,
+        "driver": "ellis-proxy",
+        "q1": "1:28.620",
+        "q2": "1:28.390",
+        "q3": null
+      },
+      {
+        "pos": 10,
+        "driver": "kit-fillin",
+        "q1": "1:28.702",
+        "q2": null,
+        "q3": null
+      },
+      {
+        "pos": 11,
+        "driver": "rowan-tempest",
+        "q1": "1:28.811",
+        "q2": null,
+        "q3": null
+      },
+      {
+        "pos": 12,
+        "driver": "dani-specimen",
+        "q1": "1:29.034",
+        "q2": null,
+        "q3": null
+      }
+    ],
+    "stages": [
+      {
+        "id": "Q1",
+        "summary": "Kit Fillin, Rowan Tempest and Dani Specimen were knocked out. Kit missed Q2 by less than a tenth after a scruffy final corner.",
+        "cutoff": "1:28.620"
+      },
+      {
+        "id": "Q2",
+        "summary": "Riley Mockup, Noor Dummy and Ellis Proxy were out. Azure were caught out by a late improvement from Max Template.",
+        "cutoff": "1:28.199"
+      },
+      {
+        "id": "Q3",
+        "summary": "Jo Sample snatched pole on the very last lap, 0.086s ahead of Alex Placeholder. Robin Draft qualified fourth but has a grid penalty."
+      }
+    ]
+  },
+  "grid": {
+    "status": "final",
+    "updated": "2026-11-22T11:00:00Z",
+    "entries": [
+      {
+        "pos": 1,
+        "driver": "jo-sample",
+        "qualified": 1,
+        "note": null
+      },
+      {
+        "pos": 2,
+        "driver": "alex-placeholder",
+        "qualified": 2,
+        "note": null
+      },
+      {
+        "pos": 3,
+        "driver": "charlie-standin",
+        "qualified": 3,
+        "note": null
+      },
+      {
+        "pos": 4,
+        "driver": "sam-example",
+        "qualified": 5,
+        "note": null
+      },
+      {
+        "pos": 5,
+        "driver": "max-template",
+        "qualified": 6,
+        "note": null
+      },
+      {
+        "pos": 6,
+        "driver": "riley-mockup",
+        "qualified": 7,
+        "note": null
+      },
+      {
+        "pos": 7,
+        "driver": "noor-dummy",
+        "qualified": 8,
+        "note": null
+      },
+      {
+        "pos": 8,
+        "driver": "ellis-proxy",
+        "qualified": 9,
+        "note": null
+      },
+      {
+        "pos": 9,
+        "driver": "robin-draft",
+        "qualified": 4,
+        "note": "5-place grid penalty: additional power unit components beyond the season allowance"
+      },
+      {
+        "pos": 10,
+        "driver": "kit-fillin",
+        "qualified": 10,
+        "note": null
+      },
+      {
+        "pos": 11,
+        "driver": "rowan-tempest",
+        "qualified": 11,
+        "note": null
+      },
+      {
+        "pos": 12,
+        "driver": "dani-specimen",
+        "qualified": 12,
+        "note": null
+      }
+    ]
+  },
+  "race": {
+    "status": "provisional",
+    "updated": "2026-11-22T16:20:00Z",
+    "laps": 52,
+    "results": [
+      {
+        "pos": 1,
+        "driver": "alex-placeholder",
+        "grid": 2,
+        "status": "Finished",
+        "gap": "1:31:04.882",
+        "points": 25,
+        "penalty": null,
+        "story": "Took the lead when Jo's tyres faded on lap 24, then controlled the restart after the Safety Car. It was a calm, quietly brilliant afternoon, and it stretched the championship lead."
+      },
+      {
+        "pos": 2,
+        "driver": "charlie-standin",
+        "grid": 3,
+        "status": "Finished",
+        "gap": "+3.214s",
+        "points": 18,
+        "penalty": null,
+        "story": "Rosé pitted the moment the Safety Car was called on lap 31. That cheap stop jumped Charlie ahead of Jo, and Charlie held on for second."
+      },
+      {
+        "pos": 3,
+        "driver": "max-template",
+        "grid": 5,
+        "status": "Finished",
+        "gap": "+5.880s",
+        "points": 15,
+        "penalty": null,
+        "story": "Same Safety Car call as their teammate, on the next lap. Max gained two places in the pits and defended brilliantly to the flag for a surprise podium."
+      },
+      {
+        "pos": 4,
+        "driver": "jo-sample",
+        "grid": 1,
+        "status": "Finished",
+        "gap": "+8.102s",
+        "points": 12,
+        "penalty": null,
+        "story": "Started from pole and led early, but the soft tyres faded faster than expected. Then the Safety Car came at exactly the wrong moment. Fourth place, and a painful one."
+      },
+      {
+        "pos": 5,
+        "driver": "robin-draft",
+        "grid": 9,
+        "status": "Finished",
+        "gap": "+14.660s",
+        "points": 10,
+        "penalty": null,
+        "story": "Started ninth after a five-place grid penalty for extra engine parts, then carved through the field on a long first stint. Plus four places."
+      },
+      {
+        "pos": 6,
+        "driver": "sam-example",
+        "grid": 4,
+        "status": "Finished",
+        "gap": "+17.031s",
+        "points": 8,
+        "penalty": null,
+        "story": "Lost two places at the start and spent much of the race stuck in dirty air. A quiet sixth."
+      },
+      {
+        "pos": 7,
+        "driver": "noor-dummy",
+        "grid": 7,
+        "status": "Finished",
+        "gap": "+25.448s",
+        "points": 6,
+        "penalty": null,
+        "story": "A tidy, mistake-free race. Exactly the kind that collects points while faster cars trip up."
+      },
+      {
+        "pos": 8,
+        "driver": "ellis-proxy",
+        "grid": 8,
+        "status": "Finished",
+        "gap": "+35.900s",
+        "points": 4,
+        "penalty": null,
+        "story": "Amber gambled on a one-stop with a very long final stint, and it held together. Valuable points for the underdogs."
+      },
+      {
+        "pos": 9,
+        "driver": "kit-fillin",
+        "grid": 10,
+        "status": "Finished",
+        "gap": "+38.215s",
+        "points": 2,
+        "penalty": null,
+        "story": "Fought Riley for most of the second half and was promoted to ninth by Riley's penalty."
+      },
+      {
+        "pos": 10,
+        "driver": "riley-mockup",
+        "grid": 6,
+        "status": "Finished",
+        "gap": "+34.500s (+5s penalty)",
+        "points": 1,
+        "penalty": "5-second time penalty: exceeding track limits repeatedly",
+        "story": "Crossed the line eighth, but a five-second penalty for repeated track-limits offences dropped Riley to tenth. Still a point."
+      },
+      {
+        "pos": 11,
+        "driver": "dani-specimen",
+        "grid": 12,
+        "status": "+1 lap",
+        "gap": "+1 lap",
+        "points": 0,
+        "penalty": null,
+        "story": "Lapped late on, but brought the new team's car home. Finishing is progress."
+      },
+      {
+        "pos": null,
+        "driver": "rowan-tempest",
+        "grid": 11,
+        "status": "DNF",
+        "gap": "Retired · lap 30",
+        "points": 0,
+        "penalty": null,
+        "story": "Stopped at turn 9 with a suspected hydraulics problem. That's what brought out the Safety Car that reshaped the race."
+      }
+    ]
+  },
+  "threeMoments": [
+    {
+      "lap": "Lap 1",
+      "title": "The start",
+      "text": "Jo Sample led from pole, but Sam Example was squeezed at turn 1 and dropped two places. That cost Ivory a strategic option for the whole race."
+    },
+    {
+      "lap": "Lap 24",
+      "title": "The tyres turn",
+      "text": "Jo's softs began fading sooner than Noir expected. Alex, on more durable mediums, closed in and passed into Stowe."
+    },
+    {
+      "lap": "Lap 31",
+      "title": "The Safety Car call",
+      "text": "Rowan Tempest stopped at turn 9. Rosé pitted Charlie instantly and Max a lap later. Both stops cost roughly half the usual time, and both drivers jumped Jo. That's the podium nobody predicted."
+    }
+  ],
+  "championship": {
+    "afterRound": 21,
+    "remainingRaces": 3,
+    "remainingSprints": 0,
+    "status": "provisional",
+    "updated": "2026-11-22T16:30:00Z",
+    "drivers": {
+      "before": {
+        "alex-placeholder": 301,
+        "jo-sample": 296,
+        "charlie-standin": 240,
+        "sam-example": 236,
+        "robin-draft": 180,
+        "max-template": 171,
+        "noor-dummy": 120,
+        "riley-mockup": 118,
+        "ellis-proxy": 60,
+        "kit-fillin": 41,
+        "dani-specimen": 12,
+        "rowan-tempest": 9
+      },
+      "after": {
+        "alex-placeholder": 326,
+        "jo-sample": 308,
+        "charlie-standin": 258,
+        "sam-example": 244,
+        "robin-draft": 190,
+        "max-template": 186,
+        "noor-dummy": 126,
+        "riley-mockup": 119,
+        "ellis-proxy": 64,
+        "kit-fillin": 43,
+        "dani-specimen": 12,
+        "rowan-tempest": 9
+      }
+    },
+    "constructors": {
+      "before": {
+        "ivory": 537,
+        "noir": 476,
+        "rose": 411,
+        "azure": 238,
+        "amber": 101,
+        "cerise": 21
+      },
+      "after": {
+        "ivory": 570,
+        "noir": 498,
+        "rose": 444,
+        "azure": 245,
+        "amber": 107,
+        "cerise": 21
+      }
+    },
+    "battles": [
+      {
+        "type": "drivers",
+        "title": "The title fight",
+        "ids": [
+          "alex-placeholder",
+          "jo-sample"
+        ],
+        "for": "P1",
+        "sarahNote": "Eighteen points with three races left. It's not over, but Jo needs help now."
+      },
+      {
+        "type": "drivers",
+        "title": "Best of the rest: third",
+        "ids": [
+          "charlie-standin",
+          "sam-example"
+        ],
+        "for": "P3",
+        "sarahNote": "Charlie's podium made this a lot more comfortable."
+      },
+      {
+        "type": "drivers",
+        "title": "The fight for fifth",
+        "ids": [
+          "robin-draft",
+          "max-template"
+        ],
+        "for": "P5",
+        "spotlight": true,
+        "sarahNote": "My favourite battle right now. Two very different drivers, separated by four points. Watch this one."
+      },
+      {
+        "type": "drivers",
+        "title": "Seventh, quietly",
+        "ids": [
+          "noor-dummy",
+          "riley-mockup"
+        ],
+        "for": "P7",
+        "sarahNote": "Teammates fighting each other. Awkward debriefs ahead."
+      },
+      {
+        "type": "constructors",
+        "title": "The constructors' title",
+        "ids": [
+          "ivory",
+          "noir"
+        ],
+        "for": "P1",
+        "sarahNote": "Ivory are close to wrapping this up."
+      },
+      {
+        "type": "constructors",
+        "title": "Second place (and the prize money)",
+        "ids": [
+          "noir",
+          "rose"
+        ],
+        "for": "P2",
+        "spotlight": true,
+        "sarahNote": "Rosé's double podium cut the gap by 11. This is the one to watch."
+      }
+    ]
+  },
+  "conversation": [
+    {
+      "label": "official",
+      "title": "Riley Mockup given five-second penalty for track limits",
+      "date": "2026-11-22",
+      "text": "The stewards issued a five-second time penalty after repeated track-limits offences at turns 9 and 15. It dropped Riley from eighth to tenth.",
+      "source": {
+        "label": "Stewards' decision (sample)",
+        "url": "#"
+      },
+      "context": {
+        "previously": "Track limits have been a talking point all season, with several drivers penalised at this circuit's final corners.",
+        "matters": "Two places is a lot in the fight for seventh in the championship, which is between Riley and their own teammate.",
+        "unresolved": "Azure say they are reviewing the data. There is no indication of an appeal."
+      }
+    },
+    {
+      "label": "reported",
+      "title": "Cerise Racing reportedly close to an engineering hire",
+      "date": "2026-11-23",
+      "text": "Several outlets report that Cerise are close to signing a senior engineer from a rival team. Neither team has commented.",
+      "source": {
+        "label": "Sample report (placeholder)",
+        "url": "#"
+      },
+      "sarah": "[Placeholder] If true, this is a big deal for the newest team. I'm not getting excited until there's an announcement.",
+      "context": {
+        "previously": "Cerise joined the grid this season and have struggled with car consistency.",
+        "matters": "Experienced engineering leadership is often what turns a new team into a points-scoring one.",
+        "unresolved": "Nothing is confirmed. Contracts and gardening leave could delay any move by months."
+      }
+    },
+    {
+      "label": "opinion",
+      "title": "Was Noir's strategy too passive under the Safety Car?",
+      "date": "2026-11-23",
+      "text": "Noir kept Jo out under the Safety Car to protect track position, and lost two places to cars that pitted. Here's why it looked wrong in hindsight, and why it might not have been.",
+      "sarah": "[Placeholder] Honestly? I'd have pitted. But they were leading, and leaders usually play it safe. Hindsight is a very good strategist.",
+      "context": {
+        "previously": "Noir have been criticised twice this season for conservative calls in changing conditions.",
+        "matters": "Four places of points swing in a tight title fight could decide the championship.",
+        "unresolved": "Noir say they'll review the call. We may never know exactly what information they had."
+      }
+    },
+    {
+      "label": "unconfirmed",
+      "title": "Talk of a calendar change for next season",
+      "date": "2026-11-24",
+      "text": "Paddock chatter suggests one event could move dates next year. There's no official word yet, so treat this as noise for now.",
+      "context": {
+        "previously": "Calendar dates have shifted several times in recent seasons for logistics and weather.",
+        "matters": "Date changes can affect weather, and therefore strategy and tyre choices.",
+        "unresolved": "Everything. Wait for the official calendar."
+      }
+    }
+  ],
+  "briefing": [
+    {
+      "title": "Qualifying",
+      "text": "Jo Sample took pole by 0.086s. Robin Draft qualified fourth but started ninth because of an engine-related grid penalty.",
+      "link": "#qualifying"
+    },
+    {
+      "title": "The race",
+      "text": "Alex Placeholder won after passing Jo on lap 24. A Safety Car on lap 31 handed Rosé a double podium.",
+      "link": "#race"
+    },
+    {
+      "title": "Championship changes",
+      "text": "Alex now leads Jo by 18 points with three races left. The fight for fifth between Robin and Max has closed to four points.",
+      "link": "#championship"
+    },
+    {
+      "title": "The big talking point",
+      "text": "Should Noir have pitted Jo under the Safety Car? Everyone has an opinion, including Sarah.",
+      "link": "#conversation"
+    }
+  ]
+}

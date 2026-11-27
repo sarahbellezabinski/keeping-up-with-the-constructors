@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro';
+import CircuitOutline from '../../components/CircuitOutline.astro';
+import data from '../../data/circuits.json';
+const tagLabel = Object.fromEntries(data.filters.map((f) => [f.id, f.label]));
+---
+<Base page="circuits" title="Circuit Guide" description="Original circuit outlines with corners, braking zones and strategy explained.">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">Circuit guide · {data.circuits.length} tracks</p>
+      <h1>Every track has a <em>personality</em>.</h1>
+      <p class="lede">Open a circuit to explore its corners, braking zones and strategic quirks. Press "Show me" and a tiny car will drive you through.</p>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="Filter circuits">
+      <span class="mono small muted">Filter:</span>
+      {data.filters.map((f) => <button class="chip" aria-pressed="false" data-filter={f.id}>{f.label}</button>)}
+      <span class="filters__sep" aria-hidden="true"></span>
+      <label class="small ot-filter">Overtaking
+        <select data-ot>
+          <option value="">Any</option>
+          {data.overtakingScale.map((o, i) => <option value={i}>{o}</option>)}
+        </select>
+      </label>
+    </div>
+    <p class="mono small muted" data-count aria-live="polite"></p>
+    <ul class="circuits" role="list">
+      {data.circuits.map((c) => (
+        <li data-circuit data-tags={c.tags.join(' ')} data-ot={c.overtaking}>
+          <a href={`/circuits/${c.slug}`} class="c-card">
+            <div class="c-card__art"><CircuitOutline path={c.path} /></div>
+            <div class="c-card__body">
+              <p class="mono c-card__place">{c.place}</p>
+              <h2 class="c-card__name">{c.name}{c.personal && <span class="label label--pink" style="margin-left:.6em;vertical-align:middle">Sarah's favourite</span>}</h2>
+              <p class="small muted">{c.hook}</p>
+              <div class="c-card__tags">
+                {c.tags.map((t) => <span class="label">{tagLabel[t]}</span>)}
+                <span class="label label--outline-cherry">Overtaking: {data.overtakingScale[c.overtaking]}</span>
+              </div>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p data-none hidden class="muted">No circuit matches all those filters. Try removing one.</p>
+    <p class="small muted" style="margin-top:32px">Outlines are original, stylised illustrations and not to scale.</p>
+  </div>
+</Base>
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .filters__sep { width: 1px; height: 24px; background: var(--silver); margin: 0 6px; }
+  .ot-filter select { margin-left: 6px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--silver); background: var(--white); font: inherit; }
+  .circuits { list-style: none; padding: 0; margin: 16px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 20px; }
+  .c-card { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--ink); border: 1px solid var(--silver-light); background: var(--white); border-radius: var(--radius); overflow: hidden; transition: transform .25s var(--ease), box-shadow .25s; }
+  .c-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); color: var(--ink); }
+  .c-card__art { background: var(--ivory); padding: 18px 24px; border-bottom: 1px solid var(--silver-light); }
+  .c-card__art :global(svg) { width: 100%; height: auto; display: block; }
+  .c-card__body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .c-card__place { color: var(--cherry); text-transform: uppercase; font-size: .68rem; letter-spacing: .12em; margin: 0; }
+  .c-card__name { font-size: 1.4rem; margin: .1em 0 .2em; }
+  .c-card__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 10px; }
+</style>
+<script>
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const ot = document.querySelector<HTMLSelectElement>('[data-ot]')!;
+  const items = [...document.querySelectorAll<HTMLElement>('[data-circuit]')];
+  const count = document.querySelector('[data-count]')!;
+  const none = document.querySelector<HTMLElement>('[data-none]')!;
+  const apply = () => {
+    const on = chips.filter((c) => c.getAttribute('aria-pressed') === 'true').map((c) => c.dataset.filter!);
+    let n = 0;
+    items.forEach((li) => {
+      const tags = li.dataset.tags!.split(' ');
+      const ok = on.every((t) => tags.includes(t)) && (ot.value === '' || li.dataset.ot === ot.value);
+      li.hidden = !ok; if (ok) n++;
+    });
+    count.textContent = on.length || ot.value ? `Showing ${n} of ${items.length}` : '';
+    none.hidden = n > 0;
+  };
+  chips.forEach((c) => c.addEventListener('click', () => { c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true')); apply(); }));
+  ot.addEventListener('change', apply);
+</script>

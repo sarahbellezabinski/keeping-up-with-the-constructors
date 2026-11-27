@@ -1,0 +1,97 @@
+---
+/** Original illustrated circuit. A tiny cherry-red car completes one gentle lap on load, then settles. */
+const track = 'M150,400 L410,400 C470,400 520,370 520,312 C520,262 482,242 442,238 C402,234 380,210 392,176 C404,142 452,140 470,110 C488,80 470,48 430,48 L252,48 C202,48 180,80 196,112 C210,140 250,152 252,188 C254,224 212,240 172,240 C112,240 82,272 82,322 C82,372 106,400 150,400 Z';
+---
+<figure class="hero-circuit" data-hero-circuit>
+  <svg viewBox="0 0 600 470" role="img" aria-labelledby="hc-title">
+    <title id="hc-title">An illustrated, fictional circuit. A small red car drives one lap and stops on the start line.</title>
+    <defs>
+      <pattern id="kerb" width="12" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#A52D39" /><rect x="6" width="6" height="6" fill="#FAF7F2" /></pattern>
+    </defs>
+    <!-- ballet-pink paddock blob -->
+    <path d="M60 140 C40 60 150 10 300 14 C470 18 590 70 574 210 C560 340 600 450 420 456 C250 462 40 440 40 330 C40 250 76 210 60 140Z" fill="#F1DCE0" opacity=".55" />
+    <!-- run-off -->
+    <path d={track} fill="none" stroke="#E6E3DF" stroke-width="34" stroke-linejoin="round" />
+    <!-- tarmac -->
+    <path d={track} fill="none" stroke="#242424" stroke-width="20" stroke-linejoin="round" />
+    <path d={track} fill="none" stroke="#FAF7F2" stroke-width="1" stroke-dasharray="2 10" opacity=".5" />
+    <path id="hero-track" d={track} fill="none" stroke="none" />
+    <!-- kerbs -->
+    <path d="M500 352 C514 336 520 324 520 312" fill="none" stroke="url(#kerb)" stroke-width="6" />
+    <path d="M196 112 C190 98 190 84 200 70" fill="none" stroke="url(#kerb)" stroke-width="6" />
+    <path d="M92 360 C86 350 82 338 82 322" fill="none" stroke="url(#kerb)" stroke-width="6" />
+    <!-- start / finish -->
+    <g transform="translate(232 390)">
+      {Array.from({ length: 10 }).map((_, i) => <rect x={(i % 2) * 5} y={Math.floor(i / 2) * 4} width="5" height="4" fill={(i + Math.floor(i / 2)) % 2 ? '#242424' : '#FAF7F2'} />)}
+    </g>
+    <!-- pit building -->
+    <rect x="200" y="420" width="150" height="14" rx="2" fill="#FAF7F2" stroke="#CFCCC8" />
+    {Array.from({ length: 6 }).map((_, i) => <rect x={208 + i * 24} y="424" width="16" height="6" fill="#F1DCE0" />)}
+    <!-- grandstand -->
+    <g transform="translate(300 300)">
+      <rect width="96" height="32" rx="3" fill="#FAF7F2" stroke="#CFCCC8" />
+      {[0, 1, 2].map((r) => <path d={`M8 ${8 + r * 8}h80`} stroke="#A52D39" stroke-dasharray="3 3" stroke-width="2" opacity={0.4 + r * 0.2} />)}
+    </g>
+    <!-- labels -->
+    <g font-family="JetBrains Mono, monospace" font-size="11" fill="#5A5655" letter-spacing="1">
+      <text x="548" y="318">T1</text>
+      <text x="356" y="168">T4</text>
+      <text x="492" y="96">T5</text>
+      <text x="164" y="80">T8</text>
+      <text x="44" y="326">T11</text>
+      <text x="236" y="380" fill="#A52D39">S/F</text>
+    </g>
+    <!-- sector markers -->
+    <g stroke="#A52D39" stroke-width="2">
+      <path d="M440 226 v-14" /><path d="M260 38 v-14" />
+    </g>
+    <g class="hero-car" data-hero-car transform="translate(242 400)">
+      <g transform="scale(1.35) translate(-13 -7)">
+        <rect x="3" y="0.5" width="5" height="3" rx="1" fill="#242424" />
+        <rect x="3" y="10.5" width="5" height="3" rx="1" fill="#242424" />
+        <rect x="17" y="1" width="4.5" height="2.6" rx="1" fill="#242424" />
+        <rect x="17" y="10.4" width="4.5" height="2.6" rx="1" fill="#242424" />
+        <path d="M1 4.5h3l3-1.5h9l6 2.5h3v3h-3l-6 2.5h-9l-3-1.5h-3z" fill="#A52D39" />
+        <rect x="0.5" y="3" width="2" height="8" rx="0.6" fill="#A52D39" />
+        <rect x="24" y="3.6" width="1.6" height="6.8" rx="0.6" fill="#A52D39" />
+        <ellipse cx="12" cy="7" rx="2.6" ry="1.7" fill="#FAF7F2" opacity=".9" />
+      </g>
+    </g>
+  </svg>
+  <figcaption class="hero-circuit__cap mono">
+    <span>Circuit: fictional</span><span data-lap-readout>LAP 0/1</span>
+  </figcaption>
+  <button class="text-btn small hero-circuit__replay" data-hero-replay hidden>Another lap?</button>
+</figure>
+
+<style>
+  .hero-circuit { margin: 0; position: relative; }
+  .hero-circuit svg { width: 100%; height: auto; display: block; }
+  .hero-circuit__cap { display: flex; justify-content: space-between; color: var(--ink-soft); border-top: 1px solid var(--silver); padding-top: .6em; margin-top: .4em; text-transform: uppercase; }
+  .hero-circuit__replay { position: absolute; right: 0; bottom: -2em; }
+</style>
+
+<script>
+  import { driveAlong, placeOnPath, motionOK } from '../scripts/motion';
+  const fig = document.querySelector<HTMLElement>('[data-hero-circuit]');
+  if (fig) {
+    const path = fig.querySelector<SVGPathElement>('#hero-track')!;
+    const car = fig.querySelector<SVGGElement>('[data-hero-car]')!;
+    const readout = fig.querySelector<HTMLElement>('[data-lap-readout]')!;
+    const replay = fig.querySelector<HTMLButtonElement>('[data-hero-replay]')!;
+    const total = path.getTotalLength();
+    // Start line sits ~92px along the path from its origin (150,400 → 242,400).
+    const startFrac = 92 / total;
+    placeOnPath(car, path, startFrac * total, total);
+    const lap = async () => {
+      replay.hidden = true;
+      readout.textContent = 'LAP 1/1';
+      await driveAlong(car, path, { from: startFrac, to: startFrac + 1, duration: 5200 });
+      readout.textContent = 'FINISHED · P1';
+      replay.hidden = false;
+    };
+    if (motionOK()) setTimeout(lap, 450);
+    else { readout.textContent = 'ON THE GRID'; replay.hidden = false; }
+    replay.addEventListener('click', lap);
+  }
+</script>

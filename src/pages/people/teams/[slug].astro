@@ -1,0 +1,46 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Portrait from '../../../components/Portrait.astro';
+import SeasonTag from '../../../components/SeasonTag.astro';
+import data from '../../../data/people.json';
+export function getStaticPaths() { return data.teams.map((t) => ({ params: { slug: t.slug }, props: { t } })); }
+const { t } = Astro.props as { t: (typeof data.teams)[number] };
+const drivers = t.drivers.map((s) => data.drivers.find((d) => d.slug === s)!);
+---
+<Base page="team-profile" title={t.name} context={{ team: t.name }}>
+  <header class="team-hero" style={`--accent:${t.accent}`}>
+    <div class="wrap">
+      <p class="kicker"><a href="/people#teams">People of the Paddock</a> · Team</p>
+      <h1>{t.name}</h1>
+      <p class="lede">{t.identity}</p>
+      <SeasonTag season={data.season} updated={data.updated} sample={data.isSample} />
+    </div>
+  </header>
+  <div class="wrap team-body" style={`--accent:${t.accent}`}>
+    <div>
+      <div class="watch-box"><p class="mono watch-box__h">What to watch</p><p>{t.watch}</p></div>
+      <h2 class="h-small">Background</h2>
+      <p>{t.background}</p>
+      <p class="mono small muted">Base: {t.base}</p>
+      <aside class="sarahs-take"><p>{t.sarah}</p></aside>
+    </div>
+    <div>
+      <p class="kicker">This season's drivers</p>
+      <ul class="team-drivers" role="list">
+        {drivers.map((d) => <li><a href={`/people/${d.slug}`}><Portrait src={d.portrait} name={d.name} accent={t.accent} number={d.number} /><span>{d.name}</span></a></li>)}
+      </ul>
+    </div>
+  </div>
+</Base>
+<style>
+  .team-hero { padding: 56px 0 32px; border-bottom: 1px solid var(--silver-light); background: linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 10px, var(--accent) 10px 11px, transparent 11px); }
+  .team-body { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; padding-top: 40px; }
+  @media (max-width: 760px) { .team-body { grid-template-columns: 1fr; } }
+  .h-small { font-size: 1.3rem; margin-top: 1.6em; }
+  .watch-box { margin: 0 0 24px; padding: 18px 20px; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--white); box-shadow: 4px 4px 0 var(--accent); }
+  .watch-box__h { color: var(--cherry); text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; margin: 0 0 .4em; }
+  .watch-box p:last-child { margin: 0; font-size: 1.1rem; }
+  .team-drivers { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .team-drivers a { text-decoration: none; color: var(--ink); font-family: var(--font-serif); font-size: 1.15rem; display: flex; flex-direction: column; gap: 8px; }
+  .team-drivers :global(.portrait) { border-bottom: 3px solid var(--accent); }
+</style>

@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import ReadingProgress from '../../components/ReadingProgress.astro';
+import SaveButton from '../../components/SaveButton.astro';
+import seriesData from '../../data/series.json';
+export function getStaticPaths() {
+  const mods = import.meta.glob('../../content/notes/*.md', { eager: true }) as Record<string, any>;
+  return Object.entries(mods).map(([k, m]) => ({ params: { slug: k.split('/').pop()!.replace('.md', '') }, props: { m } }));
+}
+const { m } = Astro.props as { m: any };
+const fm = m.frontmatter;
+const series = seriesData.series.find((s) => s.id === fm.series);
+const date = new Date(fm.date + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base page="race-note" title={fm.title} description={fm.intro} context={{ article: fm.title }}>
+  <header class="article-head">
+    <div class="prose-wrap">
+      <p class="kicker"><a href="/notes">Race Notes</a>{series && <> · {series.name}</>}</p>
+      <h1>{fm.title}</h1>
+      <p class="lede">{fm.intro}</p>
+      <p class="mono small muted">By Sarah · {date}</p>
+      <div class="article-tools">
+        <SaveButton id={`note-${Astro.params.slug}`} title={fm.title} />
+        <span class="small muted">Labelled <span class="label label--pink">My take</span> = opinion. Everything else = explanation.</span>
+      </div>
+    </div>
+  </header>
+  <ReadingProgress />
+  <article class="prose-wrap" data-read-target>
+    <div class="prose"><m.Content /></div>
+  </article>
+</Base>
+<style>
+  .article-head { padding: 64px 0 28px; }
+  .article-head h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+  .article-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 18px; }
+  article { padding-top: 24px; }
+</style>

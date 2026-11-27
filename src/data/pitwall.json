@@ -1,0 +1,19 @@
+{
+  "_readme": "Pit Wall chatbot settings. Rollout: keep 'connectResults' false while Pit Wall is a companion to the explainers and glossary. Set it to true once the weekend briefing in data/now/weekend.json is reliably verified; Pit Wall will then answer from it with 'Based on…' links and last-updated times. 'effort' is the model's thinking effort: low keeps chat replies quick.",
+  "connectResults": false,
+  "effort": "low",
+  "intro": "Your questions. No judgement. Let's talk racing.",
+  "opening": "Watching your first race, catching up, or questioning a strategy call?",
+  "defaultPrompts": ["Explain what just happened", "Why did they pit?", "Catch me up", "Explain this like I'm new"],
+  "pagePrompts": {
+    "qualifying": ["Explain qualifying", "Explain this result", "Why is the grid different from qualifying?"],
+    "championship": ["Explain the points gap", "What would it take to change?", "How do points work?"],
+    "race": ["Explain this result", "Why did the Safety Car matter?", "What's a time penalty?"],
+    "conversation": ["Why does this story matter?", "What's the difference between reported and official?"],
+    "strategy-lab": ["What's an undercut?", "Why do tyres fade?", "Why did my strategy lose places?"],
+    "glossary": ["Which words should I learn first?", "What do commentators mean by 'deg'?"],
+    "start-here": ["Explain this like I'm new", "Talk me through race day", "What should I watch first?"],
+    "race-weekend": ["What happens in practice?", "Why can a lap time disappear?", "What's a sprint weekend?"],
+    "circuit": ["What makes this track special?", "Where do overtakes happen here?"]
+  }
+}

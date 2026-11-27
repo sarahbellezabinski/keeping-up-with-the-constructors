@@ -1,0 +1,24 @@
+{
+  "_readme": "Homepage copy. Fields with set:html allow <em> for the cherry italic accent.",
+  "ownerName": "Sarah",
+  "hero": {
+    "kicker": "F1, explained by a friend",
+    "headline": "Your next <em>obsession</em>, explained.",
+    "intro": "The racing, the strategy, and why everyone is suddenly upset about tyres.",
+    "note": "No prior knowledge needed. No judgement either. Lots of tiny cars."
+  },
+  "ways": [
+    { "tag": "Five minutes", "title": "Watching this weekend?", "text": "The quick version of what's happening, and what to look out for once the lights go out.", "href": "/start-here", "cta": "Get race-ready" },
+    { "tag": "Hands on", "title": "Try being the strategist", "text": "Pick the tyres, call the pit stop and find out why everyone on the pit wall looks so stressed.", "href": "/strategy-lab", "cta": "Open the Strategy Lab" },
+    { "tag": "Missed it?", "title": "The Paddock, Right Now", "text": "Results, championship fights and the conversation. Spoiler switch included, for later-watchers.", "href": "/now", "cta": "Catch up safely" }
+  ],
+  "welcome": {
+    "title": "Hi, I'm Sarah. <em>I've been there.</em>",
+    "paragraphs": [
+      "[Placeholder intro for Sarah to rewrite.] The first race I watched properly, I spent half of it asking why someone who was clearly faster was stuck in seventh. Nobody had explained track position to me. Or tyres. Or why everyone gasped at a pit stop that looked perfectly normal.",
+      "This site is the friend I wish I'd had on that sofa. It explains things in the order you need them, skips the jargon until you want it, and always tells you when it's my opinion rather than fact.",
+      "Start with the basics or go straight to the strategy. Either way, welcome. You're going to love this."
+    ],
+    "signoff": "— SARAH · PLACEHOLDER COPY"
+  }
+}

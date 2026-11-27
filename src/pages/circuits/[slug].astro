@@ -1,0 +1,183 @@
+---
+import Base from '../../layouts/Base.astro';
+import SaveButton from '../../components/SaveButton.astro';
+import data from '../../data/circuits.json';
+
+export function getStaticPaths() {
+  return data.circuits.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: (typeof data.circuits)[number] };
+const tagLabel = Object.fromEntries(data.filters.map((f) => [f.id, f.label]));
+const essays = import.meta.glob('../../content/circuits/*.md', { eager: true }) as Record<string, any>;
+const essay = Object.entries(essays).find(([k]) => k.endsWith(`/${c.slug}.md`))?.[1];
+const kindLabel: Record<string, string> = { corner: 'Corner', braking: 'Braking zone', strategy: 'Strategy' };
+---
+<Base page="circuit" title={c.name} description={c.hook} context={{ circuit: c.name }}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker"><a href="/circuits">Circuit guide</a> · {c.place}</p>
+      <h1>{c.name}</h1>
+      <p class="lede">{c.hook}</p>
+      <div class="facts mono">
+        <span><small>LENGTH</small>{c.lengthKm.toFixed(3)} km</span>
+        <span><small>RACE LAPS</small>{c.laps}</span>
+        <span><small>OVERTAKING</small>{data.overtakingScale[c.overtaking]}</span>
+        <span><small>TYPE</small>{c.tags.map((t) => tagLabel[t]).join(' · ')}</span>
+      </div>
+      <p class="mono small muted">Facts last checked: {c.lastChecked}</p>
+      <SaveButton id={`circuit-${c.slug}`} title={`Circuit guide: ${c.name}`} />
+    </div>
+  </header>
+
+  <section class="wrap map-wrap" data-map>
+    <div class="map card card--flat">
+      <svg viewBox="0 0 600 400" class="map__svg" role="group" aria-label={`Stylised map of ${c.name}. Numbered points can be selected for explanations.`}>
+        <path d={c.path} fill="none" stroke="#F1DCE0" stroke-width="30" stroke-linejoin="round" />
+        <path d={c.path} fill="none" stroke="#242424" stroke-width="10" stroke-linejoin="round" />
+        <path data-hl fill="none" stroke="#A52D39" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
+        <path data-track d={c.path} fill="none" stroke="none" />
+        <g data-sf></g>
+        <g data-points></g>
+        <g data-car opacity="0"></g>
+      </svg>
+      <p class="mono small muted map__note">Stylised outline · not to scale · direction of travel follows the numbers</p>
+    </div>
+    <aside class="map__panel">
+      <div class="point-card" data-point-card aria-live="polite">
+        <p class="mono point-card__kind">Explore the lap</p>
+        <h2 class="point-card__title">Tap a numbered point</h2>
+        <p>Each one explains a corner, a braking zone, or something that shapes strategy here.</p>
+      </div>
+      <div class="sections">
+        <p class="kicker">Show me a section</p>
+        {c.sections.map((s, i) => (
+          <div class="section-row">
+            <div><strong>{s.label}</strong><p class="small muted">{s.text}</p></div>
+            <button class="btn btn--small btn--pink" data-show={i}>Show me</button>
+          </div>
+        ))}
+      </div>
+    </aside>
+  </section>
+
+  <section class="wrap points-list">
+    <h2 class="visually-hidden">All points on the lap</h2>
+    <ol>
+      {c.points.map((p, i) => (
+        <li><span class="mono num">{i + 1}</span><div><span class="label">{kindLabel[p.kind]}</span> <strong>{p.title}</strong><p class="small">{p.text}</p></div></li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap two-voices">
+    <div class="voice voice--research">
+      <p class="kicker">From research</p>
+      <p>{c.research}</p>
+      {c.sources.length > 0 && <ul class="small">{c.sources.map((s: any) => <li><a href={s.url}>{s.label}</a></li>)}</ul>}
+    </div>
+    <div class="voice voice--sarah">
+      <p class="kicker">Sarah's own experience</p>
+      {c.experience ? <p>{c.experience}</p> : <p class="muted">I haven't been here (yet!). Everything on this page comes from research, not first-hand experience.</p>}
+    </div>
+  </section>
+
+  {essay && (
+    <section class="essay">
+      <div class="prose-wrap">
+        <p class="kicker">A personal one</p>
+        <h2>{essay.frontmatter.title}</h2>
+        <div class="prose"><essay.Content /></div>
+      </div>
+    </section>
+  )}
+
+  <script type="application/json" data-circuit-data set:html={JSON.stringify({ points: c.points, sections: c.sections, kindLabel })} />
+</Base>
+
+<style>
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 10px; }
+  .facts span { display: flex; flex-direction: column; gap: 2px; background: var(--white); border: 1px solid var(--silver-light); border-radius: 8px; padding: 8px 12px; font-size: .9rem; }
+  .facts small { font-size: .62rem; letter-spacing: .12em; color: var(--cherry); }
+  .map-wrap { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .map-wrap { grid-template-columns: 1fr; } }
+  .map { padding: 12px; }
+  .map__svg { width: 100%; height: auto; display: block; }
+  .map__note { margin: 6px 4px 0; }
+  .map__svg :global(.pt) { cursor: pointer; outline: none; }
+  .map__svg :global(.pt circle) { transition: r .2s, fill .2s; }
+  .map__svg :global(.pt:hover circle), .map__svg :global(.pt:focus-visible circle), .map__svg :global(.pt.is-active circle) { fill: #A52D39; }
+  .map__svg :global(.pt:hover text), .map__svg :global(.pt:focus-visible text), .map__svg :global(.pt.is-active text) { fill: #FAF7F2; }
+  .map__svg :global(.pt:focus-visible circle) { stroke: #A52D39; stroke-width: 3; }
+  .point-card { background: var(--ink); color: var(--ivory); border-radius: var(--radius); padding: 20px 22px; min-height: 180px; }
+  .point-card__kind { color: var(--pink); text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; margin: 0 0 .5em; }
+  .point-card__title { font-size: 1.5rem; }
+  .point-card p:last-child { margin: 0; }
+  .sections { margin-top: 20px; }
+  .section-row { display: flex; justify-content: space-between; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--silver); }
+  .section-row p { margin: .2em 0 0; }
+  .points-list ol { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px 32px; }
+  .points-list li { display: flex; gap: 14px; border-top: 1px solid var(--silver); padding-top: 12px; }
+  .points-list .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--ivory); flex: none; }
+  .points-list p { margin: .4em 0 0; }
+  .two-voices { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; }
+  @media (max-width: 760px) { .two-voices { grid-template-columns: 1fr; } }
+  .voice { border-radius: var(--radius); padding: 22px 24px; }
+  .voice--research { background: var(--white); border: 1px solid var(--silver-light); }
+  .voice--sarah { background: var(--pink-soft); border: 1px solid var(--pink); }
+  .essay { margin-top: 72px; padding: 64px 0; background: var(--ivory-deep); border-top: 1px solid var(--silver); }
+</style>
+
+<script>
+  import { driveAlong, carGroup, placeOnPath, motionOK } from '../../scripts/motion';
+  const root = document.querySelector<HTMLElement>('[data-map]')!;
+  const { points, sections, kindLabel } = JSON.parse(document.querySelector('[data-circuit-data]')!.textContent!);
+  const track = root.querySelector<SVGPathElement>('[data-track]')!;
+  const T = track.getTotalLength();
+  const ptsG = root.querySelector<SVGGElement>('[data-points]')!;
+  const car = root.querySelector<SVGGElement>('[data-car]')!;
+  const hl = root.querySelector<SVGPathElement>('[data-hl]')!;
+  const card = root.querySelector<HTMLElement>('[data-point-card]')!;
+  car.innerHTML = `<g>${carGroup('#A52D39', '#242424', 1.6)}</g>`;
+  const carInner = car.firstElementChild as SVGGElement;
+
+  // Start/finish marker
+  const s0 = track.getPointAtLength(0), s1 = track.getPointAtLength(4);
+  const ang = Math.atan2(s1.y - s0.y, s1.x - s0.x) * 180 / Math.PI;
+  root.querySelector('[data-sf]')!.innerHTML = `<g transform="translate(${s0.x} ${s0.y}) rotate(${ang})">${[0, 1, 2, 3].map((i) => `<rect x="${(i % 2) * 4 - 4}" y="${Math.floor(i / 2) * 6 - 6}" width="4" height="6" fill="${(i + Math.floor(i / 2)) % 2 ? '#FAF7F2' : '#A52D39'}"/>`).join('')}</g>`;
+
+  // Numbered points, offset slightly outward from the track
+  const cx = 300, cy = 200;
+  points.forEach((p: any, i: number) => {
+    const pt = track.getPointAtLength((p.at % 1) * T);
+    const dx = pt.x - cx, dy = pt.y - cy, d = Math.hypot(dx, dy) || 1;
+    const x = pt.x + (dx / d) * 22, y = pt.y + (dy / d) * 22;
+    ptsG.insertAdjacentHTML('beforeend', `<g class="pt" tabindex="0" role="button" aria-label="${i + 1}: ${p.title}" data-pt="${i}" transform="translate(${x} ${y})"><line x1="0" y1="0" x2="${pt.x - x}" y2="${pt.y - y}" stroke="#A52D39" stroke-width="1.5"/><circle r="13" fill="#FAF7F2" stroke="#242424" stroke-width="1.5"/><text text-anchor="middle" dy="4.5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#242424">${i + 1}</text></g>`);
+  });
+  const pts = [...ptsG.querySelectorAll<SVGGElement>('.pt')];
+  const select = (i: number) => {
+    const p = points[i];
+    pts.forEach((g, j) => g.classList.toggle('is-active', j === i));
+    card.innerHTML = `<p class="mono point-card__kind">${i + 1} of ${points.length} · ${kindLabel[p.kind]}</p><h2 class="point-card__title"></h2><p></p>`;
+    card.querySelector('h2')!.textContent = p.title;
+    card.querySelector('p:last-child')!.textContent = p.text;
+  };
+  pts.forEach((g, i) => {
+    g.addEventListener('click', () => select(i));
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(i); } });
+  });
+
+  // "Show me": highlight the section and drive a car along it once
+  let busy = false;
+  root.querySelectorAll<HTMLButtonElement>('[data-show]').forEach((b) => b.addEventListener('click', async () => {
+    if (busy) return;
+    busy = true;
+    const s = sections[Number(b.dataset.show)];
+    // Build a highlight path by sampling the section
+    const steps = 60; let d = '';
+    for (let k = 0; k <= steps; k++) { const l = ((s.from + (s.to - s.from) * (k / steps)) % 1) * T; const p = track.getPointAtLength(l); d += (k ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); }
+    hl.setAttribute('d', d); hl.setAttribute('opacity', '.9');
+    car.setAttribute('opacity', '1');
+    await driveAlong(carInner, track, { from: s.from, to: s.to, duration: 2600 + (s.to - s.from) * 3000 });
+    busy = false;
+  }));
+</script>

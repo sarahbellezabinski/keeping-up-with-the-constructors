@@ -1,0 +1,70 @@
+{
+  "_readme": "Strategy Lab settings. Everything here is FICTIONAL and simplified on purpose: it teaches trade-offs, it doesn't predict real races. Tyre 'pace' is seconds per lap relative to the hard tyre (negative = faster). 'deg' is seconds lost per lap of age; after 'cliff' laps, each extra lap costs 'cliffDeg' more. 'warmup' is the extra time on the out-lap.",
+  "race": {
+    "name": "The Lab Ring (fictional)",
+    "laps": 24,
+    "baseLap": 80,
+    "fuelPerLap": 0.05,
+    "pitLoss": 20,
+    "followGap": 0.5,
+    "dirtyAir": 0.25,
+    "overtakeDelta": 0.9,
+    "gridGap": 0.6
+  },
+  "tyres": {
+    "soft": { "label": "Soft", "color": "#D63A45", "pace": -1.2, "deg": 0.16, "cliff": 9, "cliffDeg": 0.7, "warmup": 0.2 },
+    "medium": { "label": "Medium", "color": "#E8B92E", "pace": -0.55, "deg": 0.08, "cliff": 15, "cliffDeg": 0.6, "warmup": 0.6 },
+    "hard": { "label": "Hard", "color": "#F4F2EE", "pace": 0, "deg": 0.045, "cliff": 26, "cliffDeg": 0.5, "warmup": 1.2 }
+  },
+  "cars": [
+    { "id": "you", "name": "You", "short": "YOU", "color": "#A52D39", "pace": 0, "grid": 4, "player": true },
+    { "id": "ivory", "name": "Ivory Racing", "short": "IVO", "color": "#B5B1AC", "pace": -0.25, "grid": 1, "strategy": [["medium", 0], ["hard", 11]] },
+    { "id": "noir", "name": "Team Noir", "short": "NOI", "color": "#242424", "pace": -0.15, "grid": 2, "strategy": [["soft", 0], ["hard", 8]] },
+    { "id": "rose", "name": "Rosé GP", "short": "ROS", "color": "#E7A6B2", "pace": -0.05, "grid": 3, "strategy": [["medium", 0], ["hard", 13]] },
+    { "id": "azure", "name": "Azure Motorsport", "short": "AZU", "color": "#3D6E8F", "pace": 0.05, "grid": 5, "strategy": [["soft", 0], ["medium", 7], ["soft", 17]] },
+    { "id": "amber", "name": "Amber F1", "short": "AMB", "color": "#C98A3A", "pace": 0.2, "grid": 6, "strategy": [["hard", 0], ["medium", 15]] }
+  ],
+  "presets": [
+    { "label": "One stop · M → H", "stints": [["medium", 0], ["hard", 11]] },
+    { "label": "Aggressive two-stop · S → M → S", "stints": [["soft", 0], ["medium", 7], ["soft", 17]] },
+    { "label": "Long first stint · H → S", "stints": [["hard", 0], ["soft", 17]] },
+    { "label": "Early undercut · S → H", "stints": [["soft", 0], ["hard", 6]] }
+  ],
+  "pitWall": [
+    {
+      "id": "fading",
+      "title": "Your tyres are fading",
+      "setup": "Lap 14 of 24. You're P3 on mediums that are 14 laps old, and losing about half a second a lap. The car behind is 2.1 seconds back on the same tyres. Your engineer is waiting for a decision.",
+      "teaches": ["Tyre degradation", "The undercut"],
+      "options": [
+        { "label": "Box now: fresh hards", "reasoning": "Pitting first gives you the undercut. Fresh tyres could be over a second a lap quicker than the car behind on old ones. If your out-lap is clean, you'll probably still be ahead when they stop.", "uncertainty": "Hards are slow to warm up. If your out-lap is poor, or you rejoin behind slower traffic, the undercut fails and you've used your stop early." },
+        { "label": "Stay out two more laps", "reasoning": "Every lap you stay out is a lap less on the next set, so you can push harder at the end. If the car behind pits first, you can react to what they do.", "uncertainty": "Your tyres are near the cliff. If they drop off suddenly, you could lose more time than a pit stop costs, and the car behind can undercut you." },
+        { "label": "Ask the driver how the tyres feel", "reasoning": "Drivers feel things data can't show yet. A quick check might tell you whether the cliff is one lap away or five.", "uncertainty": "It takes a lap to get an answer. In a close fight, that lap might be exactly the one you needed." }
+      ],
+      "reveal": "Most strategists would lean towards stopping, because that 2.1-second gap is small and the undercut is powerful. But it's genuinely close. Teams with better data on how those mediums are wearing might make a different call, and they'd be right to."
+    },
+    {
+      "id": "stopped-car",
+      "title": "A car has stopped on track",
+      "setup": "Lap 9. A car has broken down at turn 6. Race control hasn't decided yet: it could be a Virtual Safety Car, a full Safety Car, or just yellow flags. You're P2 on softs that are 9 laps old, and the pit entry is coming up in 10 seconds.",
+      "teaches": ["Safety cars make stops cheaper", "Track position"],
+      "options": [
+        { "label": "Box now, gamble on a Safety Car", "reasoning": "If a Safety Car comes out after you've pitted, you've stopped while everyone else slows down, and your stop cost far less time than usual.", "uncertainty": "If it's only yellow flags, you've made a normal-cost stop and might rejoin in traffic. You've gambled track position on a decision race control hadn't made yet." },
+        { "label": "Stay out and wait for the call", "reasoning": "Wait for the information. If a Safety Car is called, you can pit next lap, and so will everyone else, so you'll keep roughly the same position.", "uncertainty": "Cars that pitted before the call get a head start. By waiting you're giving up the chance to gain, in exchange for not risking a loss." }
+      ],
+      "reveal": "There's no right answer without knowing what race control will do, and teams don't know either. Leaders usually play safe (stay out) because they have more to lose. Cars further back usually gamble because they have more to gain."
+    },
+    {
+      "id": "rain",
+      "title": "Rain might be coming",
+      "setup": "Lap 18 of 24. The radar shows rain arriving in 'three to six minutes'. A lap takes about 80 seconds. You're P4 on 8-lap-old hards, and the track is still dry.",
+      "teaches": ["Uncertainty", "Timing a tyre change"],
+      "options": [
+        { "label": "Box for intermediates now", "reasoning": "If the rain is heavy and arrives quickly, you'll be on the right tyre while everyone else does a slow lap on slicks before pitting.", "uncertainty": "If the rain is light or late, intermediates on a dry track are slow and wear out fast, and you'll have to stop again." },
+        { "label": "Stay out on slicks", "reasoning": "Dry tyres on a dry track are the fastest thing you can have. Waiting until it's actually wet means you only pit once.", "uncertainty": "If it rains hard and suddenly, slicks have almost no grip. That lap to the pits can cost a lot of time, or worse." },
+        { "label": "Stay out, but get the inters ready", "reasoning": "Preparing the crew means the moment the driver reports drops, you can react that lap. It's the middle ground most teams take.", "uncertainty": "You're still reacting, not anticipating. A rival who gambles early and gets it right will gain on you." }
+      ],
+      "reveal": "Weather calls are among the hardest in the sport because the radar gives a range, not a promise. Expect different teams to make different calls. Whoever looks 'right' afterwards often just had the luckier timing."
+    }
+  ]
+}

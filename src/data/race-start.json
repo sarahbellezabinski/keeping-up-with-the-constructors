@@ -1,0 +1,10 @@
+{
+  "_readme": "Captions for the interactive race-start demo on Start Here. Order matters: formation, grid, lights, launch, turn1.",
+  "moments": [
+    { "id": "formation", "chapter": "Formation lap", "title": "First, a slow lap", "text": "Before the start, everyone drives one lap behind the leader without overtaking. Drivers weave to heat their tyres and brake hard to warm their brakes. Cold tyres have no grip. Then they line back up in their grid boxes." },
+    { "id": "grid", "chapter": "Grid position", "title": "Where you start matters", "text": "The starting order comes from qualifying (minus any penalties). Pole position, P1, gets the best line into the first corner. Cars line up in a staggered two-by-two pattern, and one side of the grid is usually the racing line, with more rubber laid down and more grip." },
+    { "id": "lights", "chapter": "The lights", "title": "Five red lights", "text": "Once everyone is in place, five red lights come on, one per second. Then there's a pause of random length, so nobody can guess the moment. Move early and it's a jump start, which means a penalty." },
+    { "id": "launch", "chapter": "Lights out", "title": "And away we go", "text": "All the lights go out together and the cars launch. Reaction time, clutch control and wheelspin all matter, and a great start can gain several places before the first corner." },
+    { "id": "turn1", "chapter": "Turn one", "title": "Why the opening corners matter", "text": "Now twenty-odd cars try to fit through a corner meant for one or two at a time. Everyone brakes at slightly different points, people go side by side, and contact is common. This is often where races are won, lost or ended." }
+  ]
+}

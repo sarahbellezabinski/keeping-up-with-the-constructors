@@ -1,0 +1,201 @@
+---
+import Base from '../layouts/Base.astro';
+import RaceStart from '../components/RaceStart.astro';
+import SaveButton from '../components/SaveButton.astro';
+import guide from '../data/start-here.json';
+const track = 'M24 22 C24 10 38 6 60 6 L530 6 C566 6 584 12 584 22 C584 32 566 38 530 38 L356 38 C338 38 332 28 316 28 C300 28 294 38 276 38 L60 38 C38 38 24 34 24 22 Z';
+---
+<Base page="start-here" title="Start Here" description="A guided introduction to your first race weekend.">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">Start here · Your first race weekend</p>
+      <h1>Welcome. Let's get you <em>race-ready</em>.</h1>
+      <p class="lede">Four questions, in the order you'll need them. Pick how much time you have. You can always open the fuller version of anything.</p>
+      <div class="level-pick">
+        <p class="mono small muted" id="level-label">How much detail do you want?</p>
+        <div class="tabs" role="radiogroup" aria-labelledby="level-label">
+          {guide.levels.map((l, i) => (
+            <button class="tab" role="radio" aria-checked={i === 1 ? 'true' : 'false'} aria-selected={i === 1 ? 'true' : 'false'} data-level={l.id} data-depth={l.depth}>
+              <span class="tab-num">{l.num}</span>{l.label}
+            </button>
+          ))}
+        </div>
+        <p class="small muted level-blurb" data-level-blurb>{guide.levels[1].blurb}</p>
+      </div>
+      <SaveButton id="start-here" title="Start Here: your first race weekend" />
+    </div>
+  </header>
+
+  <div class="circuit-progress" data-circuit-progress aria-hidden="true">
+    <div class="wrap circuit-progress__inner">
+      <svg viewBox="0 0 608 44" preserveAspectRatio="xMidYMid meet">
+        <path d={track} fill="none" stroke="#CFCCC8" stroke-width="2" />
+        <path data-cp-done d={track} fill="none" stroke="#A52D39" stroke-width="2" stroke-dasharray="0 9999" />
+        <path data-cp-path d={track} fill="none" stroke="none" />
+        <g data-cp-checkpoints font-family="JetBrains Mono, monospace" font-size="8.5"></g>
+        <g data-cp-car>
+          <g transform="translate(-13 -7)">
+            <path d="M1 4.5h3l3-1.5h9l6 2.5h3v3h-3l-6 2.5h-9l-3-1.5h-3z" fill="#A52D39" />
+            <rect x="3" y="1" width="5" height="2.5" rx="1" fill="#242424" /><rect x="3" y="10.5" width="5" height="2.5" rx="1" fill="#242424" />
+            <rect x="17" y="1.5" width="4" height="2.2" rx="1" fill="#242424" /><rect x="17" y="10.3" width="4" height="2.2" rx="1" fill="#242424" />
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <article class="guide" data-guide data-read-target>
+    <div class="prose-wrap">
+      <nav class="guide-toc" aria-label="Guide sections">
+        <ol>
+          {guide.sections.map((s, i) => <li><a href={`#${s.id}`}><span class="mono">{String(i + 1).padStart(2, '0')}</span> {s.question}</a></li>)}
+        </ol>
+      </nav>
+      {guide.sections.map((s, i) => (
+        <section class="guide-section" id={s.id} data-checkpoint={i}>
+          <p class="kicker">Checkpoint {i + 1} · {s.checkpoint}</p>
+          <h2>{s.question}</h2>
+          <div class="prose">
+            {s.blocks.map((b) => <div class="guide-block" data-depth={b.depth} set:html={b.html} />)}
+          </div>
+          <button class="text-btn small fuller-btn" data-fuller hidden>Show the fuller version</button>
+          {s.demo && <RaceStart />}
+        </section>
+      ))}
+      <section class="guide-finish" data-finish data-checkpoint={guide.sections.length}>
+        <svg viewBox="0 0 60 40" width="60" height="40" aria-hidden="true">
+          <rect x="0" y="0" width="3" height="40" fill="#A52D39" />
+          {Array.from({ length: 12 }).map((_, n) => ((Math.floor(n / 4) + (n % 4)) % 2 === 0 ? <rect x={4 + (n % 4) * 12} y={Math.floor(n / 4) * 9} width="12" height="9" fill="#242424" /> : <rect x={4 + (n % 4) * 12} y={Math.floor(n / 4) * 9} width="12" height="9" fill="#FAF7F2" stroke="#242424" stroke-width=".3" />))}
+        </svg>
+        <h2>{guide.finish.title}</h2>
+        <p>{guide.finish.text}</p>
+        <ul class="finish-next">
+          {guide.finish.next.map((n) => <li><a class="btn btn--ghost btn--small" href={n.href}>{n.label} <span class="arrow" aria-hidden="true">→</span></a></li>)}
+        </ul>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .level-pick { margin: 28px 0 20px; }
+  .level-pick .tabs { margin-top: .4em; }
+  .level-blurb { margin-top: .7em; }
+  .circuit-progress { position: sticky; top: var(--header-h, 64px); z-index: 20; background: rgba(250, 247, 242, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--silver-light); padding: 6px 0; }
+  .circuit-progress__inner svg { display: block; width: 100%; max-width: 640px; height: 46px; margin: 0 auto; overflow: visible; }
+  .guide { padding: 24px 0 40px; }
+  .guide-toc ol { list-style: none; padding: 0; margin: 24px 0 8px; border-top: 1px solid var(--ink); }
+  .guide-toc li { border-bottom: 1px solid var(--silver-light); }
+  .guide-toc a { display: block; padding: .7em 0; color: var(--ink); text-decoration: none; font-family: var(--font-serif); font-size: 1.15rem; }
+  .guide-toc a .mono { color: var(--cherry); margin-right: .6em; font-size: .8rem; }
+  .guide-toc a:hover { color: var(--cherry); }
+  .guide-section { padding-top: 56px; scroll-margin-top: 140px; }
+  .guide-block.is-folded { display: none; }
+  .guide-block { animation: none; }
+  .guide-block.is-unfolded { animation: unfold .5s var(--ease) both; }
+  @keyframes unfold { from { opacity: 0; transform: translateY(6px); } }
+  .fuller-btn { margin-top: -.4em; }
+  .guide-finish { margin-top: 72px; padding: 36px; border: 1px solid var(--silver); border-radius: var(--radius); background: var(--white); text-align: center; }
+  .guide-finish .finish-next { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 20px 0 0; }
+  @media (min-width: 1000px) { .guide :global(.rs) { margin-left: -120px; margin-right: -120px; } }
+</style>
+
+<script>
+  import { placeOnPath, chequeredFlourish, motionOK } from '../scripts/motion';
+
+  /* ---------- Detail level ---------- */
+  const levelBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-level]')];
+  const blurb = document.querySelector('[data-level-blurb]')!;
+  const blurbs: Record<string, string> = {};
+  levelBtns.forEach((b) => (blurbs[b.dataset.level!] = ''));
+  const levelData = JSON.parse(JSON.stringify(levelBtns.map((b) => ({ id: b.dataset.level, depth: Number(b.dataset.depth) }))));
+  const blurbText: Record<string, string> = {
+    five: 'Just the essentials. You can still unfold any section.',
+    weekend: 'The essentials, plus what to look for during the race itself.',
+    everything: 'The full guided tour, with the whys and the nerdy bits.',
+  };
+
+  function applyLevel(id: string) {
+    const depth = levelData.find((l: any) => l.id === id)?.depth ?? 2;
+    levelBtns.forEach((b) => { const on = b.dataset.level === id; b.setAttribute('aria-checked', String(on)); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+    blurb.textContent = blurbText[id];
+    document.querySelectorAll<HTMLElement>('.guide-section').forEach((sec) => {
+      const blocks = [...sec.querySelectorAll<HTMLElement>('.guide-block')];
+      let folded = 0;
+      blocks.forEach((b) => { const f = Number(b.dataset.depth) > depth; b.classList.toggle('is-folded', f); b.classList.remove('is-unfolded'); if (f) folded++; });
+      const btn = sec.querySelector<HTMLButtonElement>('[data-fuller]')!;
+      btn.hidden = folded === 0;
+      btn.textContent = `Show the fuller version (${folded} more ${folded === 1 ? 'paragraph' : 'paragraphs'})`;
+    });
+    try { localStorage.setItem('start-level', id); } catch {}
+  }
+  levelBtns.forEach((b, i) => {
+    b.addEventListener('click', () => applyLevel(b.dataset.level!));
+    b.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = levelBtns[(i + (e.key === 'ArrowRight' ? 1 : levelBtns.length - 1)) % levelBtns.length];
+      n.focus(); applyLevel(n.dataset.level!);
+    });
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-fuller]').forEach((btn) => btn.addEventListener('click', () => {
+    btn.closest('.guide-section')!.querySelectorAll('.is-folded').forEach((b) => { b.classList.remove('is-folded'); b.classList.add('is-unfolded'); });
+    btn.hidden = true;
+  }));
+  let saved = 'weekend';
+  try { saved = localStorage.getItem('start-level') || 'weekend'; } catch {}
+  applyLevel(saved);
+
+  /* ---------- Circuit progress ---------- */
+  const cp = document.querySelector<HTMLElement>('[data-circuit-progress]')!;
+  const path = cp.querySelector<SVGPathElement>('[data-cp-path]')!;
+  const done = cp.querySelector<SVGPathElement>('[data-cp-done]')!;
+  const car = cp.querySelector<SVGGElement>('[data-cp-car]')!;
+  const cpG = cp.querySelector<SVGGElement>('[data-cp-checkpoints]')!;
+  const total = path.getTotalLength();
+  const sections = [...document.querySelectorAll<HTMLElement>('[data-checkpoint]')];
+  // Start on the top straight; checkpoints spaced around the lap, finish back at the start.
+  const startLen = total * 0.02;
+  const stops = sections.map((_, i) => startLen + (total * 0.96 * (i + 1)) / sections.length);
+  const names = [...document.querySelectorAll('.guide-section .kicker')].map((k) => k.textContent!.split('·')[1]?.trim() ?? '');
+  stops.forEach((len, i) => {
+    const p = path.getPointAtLength(len % total);
+    const isFinish = i === stops.length - 1;
+    cpG.insertAdjacentHTML('beforeend', `<g transform="translate(${p.x} ${p.y})"><circle r="${isFinish ? 5 : 4}" fill="${isFinish ? '#242424' : '#FAF7F2'}" stroke="#242424" stroke-width="1.2" data-cp-dot="${i}"/>${p.y < 22 ? `<text y="-9" text-anchor="middle" fill="#5A5655">${isFinish ? 'FLAG' : names[i] ?? ''}</text>` : `<text y="17" text-anchor="middle" fill="#5A5655">${isFinish ? 'FLAG' : (names[i] ?? '').toUpperCase()}</text>`}</g>`);
+  });
+  let current = startLen, target = startLen, anim = 0;
+  placeOnPath(car, path, current, total);
+  const draw = () => {
+    current += (target - current) * 0.12;
+    if (Math.abs(target - current) < 0.4) current = target;
+    placeOnPath(car, path, current, total);
+    done.setAttribute('stroke-dasharray', `${current} 9999`);
+    if (current !== target) anim = requestAnimationFrame(draw); else anim = 0;
+  };
+  const goTo = (len: number) => {
+    target = len;
+    if (!motionOK()) { current = len; placeOnPath(car, path, len, total); done.setAttribute('stroke-dasharray', `${len} 9999`); return; }
+    if (!anim) anim = requestAnimationFrame(draw);
+  };
+
+  let reached = -1;
+  let finished = false;
+  try { finished = localStorage.getItem('guide-complete:start-here') === '1'; } catch {}
+  const onScroll = () => {
+    let idx = -1;
+    sections.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.55) idx = i; });
+    if (idx === reached) return;
+    reached = idx;
+    goTo(idx < 0 ? startLen : stops[idx]);
+    cpG.querySelectorAll<SVGCircleElement>('[data-cp-dot]').forEach((d) => {
+      const n = Number(d.dataset.cpDot);
+      if (n < stops.length - 1) d.setAttribute('fill', n <= idx ? '#A52D39' : '#FAF7F2');
+    });
+    if (idx === sections.length - 1 && !finished) {
+      finished = true;
+      try { localStorage.setItem('guide-complete:start-here', '1'); } catch {}
+      setTimeout(() => chequeredFlourish('Guide complete!'), 500);
+    }
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>

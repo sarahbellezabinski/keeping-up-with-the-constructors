@@ -1,0 +1,8 @@
+{
+  "_readme": "Recurring Race Notes series. A note joins a series by setting 'series' in its frontmatter to one of these ids.",
+  "series": [
+    { "id": "moment", "name": "The moment that changed the race", "blurb": "One decision, one corner, one lap: the turning point, explained." },
+    { "id": "finally", "name": "Something I finally understood this weekend", "blurb": "The penny-drop moments. Usually about tyres." },
+    { "id": "culture", "name": "Business & culture", "blurb": "Occasional pieces on the money, the politics and the people." }
+  ]
+}

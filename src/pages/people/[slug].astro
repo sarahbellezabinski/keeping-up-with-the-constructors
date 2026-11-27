@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import Portrait from '../../components/Portrait.astro';
+import SeasonTag from '../../components/SeasonTag.astro';
+import data from '../../data/people.json';
+export function getStaticPaths() { return data.drivers.map((d) => ({ params: { slug: d.slug }, props: { d } })); }
+const { d } = Astro.props as { d: (typeof data.drivers)[number] };
+const team = data.teams.find((t) => t.slug === d.team)!;
+const mate = data.drivers.find((x) => x.team === d.team && x.slug !== d.slug);
+---
+<Base page="driver-profile" title={d.name} context={{ driver: d.name, team: team.name }}>
+  <article class="wrap profile" style={`--accent:${team.accent}`}>
+    <div class="profile__side">
+      <Portrait src={d.portrait} credit={d.portraitCredit} name={d.name} accent={team.accent} number={d.number} size="lg" />
+      <dl class="profile__facts mono">
+        <div><dt>Number</dt><dd>#{d.number}</dd></div>
+        <div><dt>Team</dt><dd><a href={`/people/teams/${team.slug}`}>{team.name}</a></dd></div>
+        {mate && <div><dt>Teammate</dt><dd><a href={`/people/${mate.slug}`}>{mate.name}</a></dd></div>}
+        <div><dt>Starts / wins</dt><dd>{d.stats.starts} / {d.stats.wins}</dd></div>
+      </dl>
+    </div>
+    <div class="profile__main">
+      <p class="kicker"><a href="/people">People of the Paddock</a> · Driver</p>
+      <h1>{d.name}</h1>
+      <SeasonTag season={data.season} updated={data.updated} sample={data.isSample} />
+      <div class="watch-box">
+        <p class="mono watch-box__h">What to watch</p>
+        <p>{d.watch}</p>
+      </div>
+      <h2 class="h-small">Background</h2>
+      <p>{d.background}</p>
+      <h2 class="h-small">How they drive</h2>
+      <p>{d.driving}</p>
+      <aside class="sarahs-take"><p>{d.sarah}</p></aside>
+    </div>
+  </article>
+</Base>
+<style>
+  .profile { display: grid; grid-template-columns: 300px 1fr; gap: clamp(24px, 5vw, 64px); padding-top: 56px; }
+  @media (max-width: 760px) { .profile { grid-template-columns: 1fr; } .profile__side { max-width: 280px; } }
+  .profile__side :global(.portrait) { border-bottom: 4px solid var(--accent); }
+  .profile__facts { margin: 16px 0 0; font-size: .82rem; }
+  .profile__facts div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--silver-light); padding: 8px 0; }
+  .profile__facts dt { color: var(--ink-soft); text-transform: uppercase; font-size: .68rem; letter-spacing: .1em; }
+  .profile__facts dd { margin: 0; }
+  .profile__main h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+  .h-small { font-size: 1.3rem; margin-top: 1.6em; }
+  .watch-box { margin: 24px 0; padding: 18px 20px; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--white); box-shadow: 4px 4px 0 var(--accent); }
+  .watch-box__h { color: var(--cherry); text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; margin: 0 0 .4em; }
+  .watch-box p:last-child { margin: 0; font-size: 1.1rem; }
+</style>

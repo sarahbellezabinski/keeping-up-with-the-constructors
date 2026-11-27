@@ -1,0 +1,169 @@
+---
+import Base from '../layouts/Base.astro';
+import SaveButton from '../components/SaveButton.astro';
+import ReadingProgress from '../components/ReadingProgress.astro';
+import d from '../data/race-weekend.json';
+const std = d.standard.sessions;
+---
+<Base page="race-weekend" title="The Race Weekend" description="Practice, qualifying and the race, explained session by session.">
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">Race weekend · Session by session</p>
+      <h1>Friday to Sunday, <em>decoded</em>.</h1>
+      <p class="lede">Tap a session to see what it decides, what to watch, and what your friends mean when they shout at the TV.</p>
+      <SaveButton id="race-weekend" title="The Race Weekend, decoded" />
+    </div>
+  </header>
+  <ReadingProgress />
+
+  <div data-read-target>
+    <section class="wrap">
+      <h2 class="visually-hidden">The standard weekend</h2>
+      <p class="mono small muted sched-label">{d.standard.label}</p>
+      <ol class="sched" role="list">
+        {std.map((s, i) => (
+          <li class="sched__item">
+            <button class="sched__btn" data-sched={s.id} aria-controls={s.id} aria-expanded="false">
+              <span class="sched__day mono">{s.day}</span>
+              <span class="sched__dot" aria-hidden="true"></span>
+              <span class="sched__name">{s.name}</span>
+              <span class="sched__code mono">{s.code}</span>
+              <span class="sched__len mono">{s.length}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <p class="muted small">{d.standard.intro}</p>
+    </section>
+
+    <section class="wrap sessions">
+      {std.map((s, i) => (
+        <details class="session expander" id={s.id} data-session open={i === 1 ? undefined : undefined}>
+          <summary>
+            <span><span class="mono session__num">{String(i + 1).padStart(2, '0')} · {s.day}</span>{s.name}</span>
+          </summary>
+          <div class="expander__body session__body">
+            <div class="session__main">
+              <p class="session__summary">{s.summary}</p>
+              <div class="session__cols">
+                <div>
+                  <h3 class="session__h mono">What it determines</h3>
+                  <p>{s.determines}</p>
+                </div>
+                <div>
+                  <h3 class="session__h mono">What to watch</h3>
+                  <ul>{s.watch!.map((w) => <li>{w}</li>)}</ul>
+                </div>
+                <div>
+                  <h3 class="session__h mono">Questions worth asking</h3>
+                  <ul class="qs">{s.questions!.map((q) => <li>{q}</li>)}</ul>
+                </div>
+              </div>
+            </div>
+            <aside class="friends" aria-label="Watching with friends?">
+              <p class="friends__title"><span aria-hidden="true">🛋</span> Watching with friends?</p>
+              {s.friends!.map((f) => (
+                <div class="friends__item">
+                  <p class="friends__said">{f.said}</p>
+                  <p class="small">{f.means}</p>
+                </div>
+              ))}
+            </aside>
+          </div>
+        </details>
+      ))}
+    </section>
+
+    <section class="section alt" id="sprint">
+      <div class="wrap">
+        <span class="label label--ink">Alternative format</span>
+        <h2 style="margin-top:.6em">{d.sprint.label}</h2>
+        <p class="muted" style="max-width:60ch">{d.sprint.intro}</p>
+        <ol class="sched sched--alt" role="list">
+          {d.sprint.sessions.map((s) => (
+            <li class="sched__item">
+              <div class="sched__btn sched__btn--static">
+                <span class="sched__day mono">{s.day}</span>
+                <span class="sched__dot" aria-hidden="true"></span>
+                <span class="sched__name">{s.name}</span>
+                <span class="sched__code mono">{s.code}</span>
+                <span class="small sched__desc">{s.summary}</span>
+                <span class="small sched__det"><strong>Decides:</strong> {s.determines}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <aside class="friends friends--wide">
+          <p class="friends__title">Watching with friends?</p>
+          <div class="grid-2">
+            {d.sprint.friends.map((f) => <div class="friends__item"><p class="friends__said">{f.said}</p><p class="small">{f.means}</p></div>)}
+          </div>
+        </aside>
+        <p class="placeholder-note" style="margin-top:20px">{d.sprint.note}</p>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .sched-label { text-transform: uppercase; letter-spacing: .12em; }
+  .sched { list-style: none; padding: 0; margin: 12px 0 16px; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; position: relative; }
+  .sched::before { content: ""; position: absolute; left: 0; right: 0; top: 44px; border-top: 1px solid var(--ink); box-shadow: 0 3px 0 -2px var(--silver); }
+  .sched__btn { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 8px; padding: 0 16px 16px 0; width: 100%; }
+  .sched__btn--static { cursor: default; }
+  .sched__day { font-size: .72rem; letter-spacing: .12em; color: var(--ink-soft); height: 20px; }
+  .sched__dot { width: 14px; height: 14px; border-radius: 50%; background: var(--ivory); border: 2px solid var(--ink); position: relative; z-index: 1; margin: 3px 0; transition: background .2s, transform .2s; }
+  .sched__name { font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.1; }
+  .sched__code { color: var(--cherry); font-size: .74rem; }
+  .sched__len { color: var(--ink-soft); font-size: .72rem; }
+  .sched__btn:not(.sched__btn--static):hover .sched__dot, .sched__btn[aria-expanded="true"] .sched__dot { background: var(--cherry); border-color: var(--cherry); transform: scale(1.2); }
+  .sched__btn:focus-visible { outline: 2px solid var(--cherry); outline-offset: 4px; border-radius: 6px; }
+  .sched--alt .sched__name { font-size: 1.2rem; }
+  .sched__desc { color: var(--ink-soft); }
+  .sched__det { color: var(--ink); }
+  @media (max-width: 760px) {
+    .sched { grid-auto-flow: row; }
+    .sched::before { left: 6px; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 1px solid var(--ink); box-shadow: none; }
+    .sched__btn { display: grid; grid-template-columns: 14px 1fr; column-gap: 16px; row-gap: 2px; padding: 10px 0; }
+    .sched__dot { grid-row: 1 / span 4; grid-column: 1; margin-top: 4px; }
+    .sched__btn > :not(.sched__dot) { grid-column: 2; }
+    .sched__day { height: auto; }
+  }
+
+  .sessions { margin-top: 32px; }
+  .session { scroll-margin-top: 110px; }
+  .session > summary > span { display: flex; flex-direction: column; gap: 4px; }
+  .session__num { font-size: .72rem; color: var(--cherry); letter-spacing: .1em; }
+  .session__body { display: grid; grid-template-columns: 1fr 300px; gap: 32px; }
+  @media (max-width: 900px) { .session__body { grid-template-columns: 1fr; } }
+  .session__summary { font-size: 1.15rem; }
+  .session__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 700px) { .session__cols { grid-template-columns: 1fr; } }
+  .session__h { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--cherry); border-bottom: 1px solid var(--silver); padding-bottom: .6em; margin-bottom: .8em; }
+  .session ul { padding-left: 1.1em; margin: 0; font-size: .96rem; }
+  .session li { margin-bottom: .45em; }
+  .qs { list-style: none; padding: 0 !important; }
+  .qs li::before { content: "?"; font-family: var(--font-mono); color: var(--cherry); margin-right: .5em; }
+  .friends { background: var(--pink-soft); border: 1px solid var(--pink); border-radius: var(--radius); padding: 18px 20px; align-self: start; }
+  .friends__title { font-family: var(--font-serif); font-style: italic; font-size: 1.2rem; margin-bottom: .6em; }
+  .friends__item + .friends__item { border-top: 1px dashed var(--silver); padding-top: .8em; }
+  .friends__said { font-weight: 600; margin-bottom: .25em; }
+  .friends--wide { margin-top: 28px; }
+  .alt { background: var(--ivory-deep); margin-top: 56px; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-sched]').forEach((b) => {
+    const det = document.getElementById(b.dataset.sched!) as HTMLDetailsElement;
+    const sync = () => b.setAttribute('aria-expanded', String(det.open));
+    det.addEventListener('toggle', sync);
+    b.addEventListener('click', () => {
+      det.open = true;
+      det.scrollIntoView({ behavior: document.documentElement.classList.contains('reduce-motion') ? 'auto' : 'smooth', block: 'start' });
+      det.querySelector('summary')?.focus({ preventScroll: true });
+    });
+  });
+  const h = location.hash.slice(1);
+  const target = h && document.getElementById(h);
+  if (target instanceof HTMLDetailsElement) target.open = true;
+</script>

@@ -1,0 +1,493 @@
+---
+import Base from '../layouts/Base.astro';
+import Illustrative from '../components/Illustrative.astro';
+import SaveButton from '../components/SaveButton.astro';
+import lab from '../data/strategy-lab.json';
+const track = 'M320 340 L500 340 C580 340 604 292 592 242 C580 194 522 192 502 160 C482 124 524 70 470 60 L200 60 C122 60 98 112 140 150 C172 180 232 182 232 230 C232 272 162 262 120 282 C78 302 86 340 140 340 Z';
+---
+<Base page="strategy-lab" title="Strategy Lab" description="Choose the tyres, call the pit stop, and see why strategy is so stressful." context={{ race: lab.race.name, note: 'Fictional simulation' }}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="kicker">Strategy Lab · The interactive bit</p>
+      <h1>You're the strategist. <em>No pressure.</em></h1>
+      <p class="lede">Pick your tyres, choose when to pit, then watch a tiny race unfold. Afterwards we'll explain what happened, and why.</p>
+      <div class="head-row">
+        <Illustrative title="Illustrative simulation.">This is a small, fictional race with made-up cars and simplified physics. It's built to show the trade-offs, not to predict real races. Real strategy depends on far more than this.</Illustrative>
+        <SaveButton id="strategy-lab" title="Strategy Lab" />
+      </div>
+    </div>
+  </header>
+
+  <section class="wrap lab" data-lab>
+    <div class="lab__builder card card--flat">
+      <p class="kicker">01 · Your strategy</p>
+      <p class="small muted">You start <strong>P4</strong> of 6 on a {lab.race.laps}-lap race. You must use at least two different dry compounds. A pit stop costs about <span class="mono">{lab.race.pitLoss}s</span>.</p>
+
+      <div class="tyre-key" aria-label="Tyre guide">
+        {Object.entries(lab.tyres).map(([k, t]) => (
+          <div class="tyre-key__item">
+            <span class="tyre-dot" style={`--c:${t.color}`}></span>
+            <span><strong>{t.label}</strong><span class="mono small muted"> {t.pace === 0 ? '±0.0' : t.pace.toFixed(1)}s/lap · fades after ~{t.cliff} laps</span></span>
+          </div>
+        ))}
+      </div>
+
+      <div class="stints" data-stints></div>
+      <div class="stint-actions">
+        <button class="text-btn small" data-add-stop>+ Add another stop</button>
+      </div>
+
+      <details class="presets">
+        <summary class="small">Or try a ready-made strategy</summary>
+        <div class="presets__list">
+          {lab.presets.map((p, i) => <button class="chip" data-preset={i}>{p.label}</button>)}
+        </div>
+      </details>
+
+      <p class="lab__error small" data-error role="alert"></p>
+      <div class="lab__go">
+        <button class="btn" data-run>Lights out: run the race <span class="arrow" aria-hidden="true">→</span></button>
+        <button class="btn btn--ghost btn--small" data-skip hidden>Skip to the flag</button>
+      </div>
+    </div>
+
+    <div class="lab__race">
+      <div class="lab__stage card card--flat">
+        <div class="lab__stagehead mono">
+          <span>{lab.race.name}</span>
+          <span data-lap>LAP 0/{lab.race.laps}</span>
+        </div>
+        <div class="lab__stagebody">
+          <svg viewBox="0 0 640 400" class="lab__svg" role="img" aria-label="Fictional circuit showing the six cars. Your car is cherry red.">
+            <path d="M40 120 C40 30 160 18 320 20 C500 22 630 60 626 200 C622 330 600 392 330 392 C120 392 30 360 40 260 Z" fill="#F1DCE0" opacity=".45" />
+            <path d={track} fill="none" stroke="#E6E3DF" stroke-width="30" stroke-linejoin="round" />
+            <path d={track} fill="none" stroke="#2C2B2A" stroke-width="18" stroke-linejoin="round" />
+            <path data-pitlane fill="none" stroke="#CFCCC8" stroke-width="9" stroke-linecap="round" />
+            <g data-garages></g>
+            <path data-track d={track} fill="none" stroke="none" />
+            <g transform="translate(316 329)">{Array.from({ length: 8 }).map((_, i) => <rect x={(i % 2) * 4} y={Math.floor(i / 2) * 5.5} width="4" height="5.5" fill={(i + Math.floor(i / 2)) % 2 ? '#242424' : '#FAF7F2'} />)}</g>
+            <text x="300" y="322" font-family="JetBrains Mono, monospace" font-size="10" fill="#A52D39">S/F</text>
+            <text data-pit-label font-family="JetBrains Mono, monospace" font-size="9" fill="#5A5655">PIT LANE</text>
+            <g data-cars></g>
+          </svg>
+          <ol class="tower mono" data-tower aria-label="Timing tower"></ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab__after">
+      <div class="card card--flat chart-card">
+        <p class="kicker">02 · Position chart</p>
+        <svg viewBox="0 0 560 220" class="chart" data-chart role="img" aria-label="Line chart of each car's position per lap"></svg>
+        <div class="chart-legend small" data-legend></div>
+      </div>
+      <div class="card card--flat explain" data-explain aria-live="polite">
+        <p class="kicker">03 · What happened, and why</p>
+        <p class="muted">Run the race and the debrief appears here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pitwall-sec" id="pit-wall">
+    <div class="wrap">
+      <p class="kicker">You're on the pit wall</p>
+      <h2>Make the call. <em>Then sweat.</em></h2>
+      <p class="muted" style="max-width:58ch">Three moments from a fictional race. Pick a response and we'll show the reasoning behind every option, including what nobody could know at the time.</p>
+      <Illustrative title="Scenarios are illustrative.">There's no scoring and often no single right answer. That's the point.</Illustrative>
+      <div class="pw-scen">
+        <div class="tabs" role="tablist" aria-label="Scenarios">
+          {lab.pitWall.map((s, i) => <button class="tab" role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`pw-${s.id}`} id={`pw-tab-${s.id}`} data-pw-tab={s.id}><span class="tab-num">{String(i + 1).padStart(2, '0')}</span>{s.title}</button>)}
+        </div>
+        {lab.pitWall.map((s, i) => (
+          <article class="pw-card" id={`pw-${s.id}`} role="tabpanel" aria-labelledby={`pw-tab-${s.id}`} hidden={i !== 0} data-pw={s.id}>
+            <div class="pw-radio">
+              <span class="mono pw-radio__head">● RADIO · ENGINEER</span>
+              <p>{s.setup}</p>
+              <p class="mono small pw-teaches">Teaches: {s.teaches.join(' · ')}</p>
+            </div>
+            <p class="pw-q">What's the call?</p>
+            <div class="pw-options">
+              {s.options.map((o, j) => (
+                <button class="pw-opt" data-pw-opt={j}>
+                  <span class="mono pw-opt__n">{String.fromCharCode(65 + j)}</span>
+                  <span>{o.label}</span>
+                </button>
+              ))}
+            </div>
+            <div class="pw-wait" data-pw-wait hidden>
+              <div class="pitboard pw-board"><div class="pitboard__row"><span>CALL MADE</span><span data-pw-letter></span></div><div class="pitboard__big">COMMITTED</div></div>
+              <p class="pw-wait__text">You've committed. <em>Now we wait nervously.</em></p>
+            </div>
+            <div class="pw-reveal" data-pw-reveal hidden>
+              {s.options.map((o, j) => (
+                <div class="pw-reason" data-pw-reason={j}>
+                  <p class="pw-reason__title"><span class="mono">{String.fromCharCode(65 + j)}</span> {o.label} <span class="label label--pink" data-yours hidden>Your call</span></p>
+                  <p><strong>Why it could work:</strong> {o.reasoning}</p>
+                  <p class="muted"><strong>The uncertainty:</strong> {o.uncertainty}</p>
+                </div>
+              ))}
+              <div class="pw-verdict">
+                <p class="mono small">THE HONEST ANSWER</p>
+                <p>{s.reveal}</p>
+              </div>
+              <button class="text-btn small" data-pw-reset>Make a different call</button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" data-lab-data set:html={JSON.stringify(lab)} />
+</Base>
+
+<style>
+  .head-row { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin-top: 24px; }
+  .head-row > :first-child { flex: 1 1 420px; }
+  .lab { display: grid; grid-template-columns: 380px 1fr; gap: 24px; align-items: start; }
+  .lab__after { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; }
+  @media (max-width: 1020px) { .lab { grid-template-columns: 1fr; } .lab__after { grid-template-columns: 1fr; } }
+
+
+
+  .tyre-key { display: grid; gap: 6px; margin: 14px 0 18px; padding: 12px; background: var(--ivory); border-radius: 8px; }
+  .tyre-key__item { display: flex; gap: 10px; align-items: center; font-size: .9rem; }
+  .tyre-dot { width: 16px; height: 16px; border-radius: 50%; background: #242424; box-shadow: inset 0 0 0 3px var(--c), inset 0 0 0 4px #242424; flex: none; }
+
+  .stints :global(.stint) { border-top: 1px solid var(--silver-light); padding: 12px 0; display: grid; gap: 8px; }
+  .stints :global(.stint__head) { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+  .stints :global(.stint__tyres) { display: flex; gap: 6px; }
+  .stints :global(.tyre-btn) { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--silver); background: var(--white); border-radius: 8px; padding: 8px 6px; font: 500 .85rem var(--font-sans); cursor: pointer; }
+  .stints :global(.tyre-btn[aria-pressed="true"]) { border-color: var(--ink); background: var(--ink); color: var(--ivory); }
+  .stints :global(.pit-lap) { display: flex; align-items: center; gap: 8px; font-size: .9rem; }
+  .stints :global(.pit-lap input) { width: 64px; padding: 6px 8px; border: 1px solid var(--silver); border-radius: 6px; font: 500 .95rem var(--font-mono); background: var(--white); }
+  .stints :global(.stint__remove) { font-size: .75rem; }
+  .stint-actions { margin: 4px 0 12px; }
+  .presets summary { cursor: pointer; color: var(--cherry); }
+  .presets__list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .presets__list .chip { font-size: .78rem; }
+  .lab__error { color: var(--cherry); min-height: 1.2em; margin: 12px 0 8px; }
+  .lab__go { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+  .lab__stage { padding: 0; overflow: hidden; }
+  .lab__stagehead { display: flex; justify-content: space-between; padding: 10px 16px; background: var(--ink); color: var(--ivory); text-transform: uppercase; }
+  .lab__stagehead [data-lap] { color: var(--pink); }
+  .lab__stagebody { display: grid; grid-template-columns: 1fr 170px; }
+  @media (max-width: 600px) { .lab__stagebody { grid-template-columns: 1fr; } }
+  .lab__svg { width: 100%; height: auto; display: block; }
+  .tower { list-style: none; margin: 0; padding: 10px; background: #1d1d1d; color: var(--ivory); font-size: .75rem; display: flex; flex-direction: column; gap: 3px; }
+  .tower :global(li) { display: grid; grid-template-columns: 20px 8px 1fr auto; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 4px; transition: background .3s; }
+  .tower :global(li.is-you) { background: var(--cherry); }
+  .tower :global(.t-pos) { opacity: .7; }
+  .tower :global(.t-tyre) { width: 8px; height: 8px; border-radius: 50%; }
+  .tower :global(.t-gap) { opacity: .75; font-size: .68rem; }
+  .tower :global(.t-pit) { color: var(--pink); font-size: .62rem; }
+
+  .chart { width: 100%; height: auto; display: block; }
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-family: var(--font-mono); font-size: .72rem; }
+  .chart-legend :global(span) { display: inline-flex; align-items: center; gap: 6px; }
+  .chart-legend :global(i) { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+  .explain :global(.explain__head) { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: .5em; }
+  .explain :global(ul) { padding-left: 1.1em; }
+  .explain :global(li) { margin-bottom: .6em; }
+  .explain :global(.explain__alt) { background: var(--pink-soft); border-radius: 8px; padding: 12px 14px; font-size: .92rem; }
+
+  .pitwall-sec { background: var(--ivory-deep); margin-top: 64px; scroll-margin-top: 70px; }
+  .pw-scen { margin-top: 28px; }
+  .pw-card { margin-top: 18px; background: var(--white); border: 1px solid var(--silver-light); border-radius: var(--radius); padding: clamp(18px, 3vw, 32px); }
+  .pw-radio { background: var(--ink); color: var(--ivory); border-radius: 10px; padding: 16px 18px; }
+  .pw-radio__head { color: var(--pink); font-size: .7rem; letter-spacing: .12em; }
+  .pw-radio p { margin: .5em 0 0; font-size: 1.05rem; }
+  .pw-teaches { opacity: .7; }
+  .pw-q { font-family: var(--font-serif); font-size: 1.4rem; margin: 20px 0 10px; }
+  .pw-options { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .pw-opt { display: flex; gap: 12px; align-items: center; text-align: left; border: 1px solid var(--silver); background: var(--ivory); border-radius: 10px; padding: 14px 16px; font: 500 1rem var(--font-sans); cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
+  .pw-opt:hover:not([disabled]) { border-color: var(--cherry); transform: translateY(-1px); }
+  .pw-opt[disabled] { cursor: default; opacity: .55; }
+  .pw-opt.is-chosen { opacity: 1; border-color: var(--cherry); background: var(--pink-soft); }
+  .pw-opt__n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: var(--ink); color: var(--ivory); flex: none; }
+  .pw-wait { display: flex; align-items: center; gap: 18px; margin-top: 20px; }
+  .pw-board { animation: boardSwing .8s var(--ease) both; transform-origin: 50% 0; }
+  @keyframes boardSwing { 0% { transform: translateY(-14px) rotate(-6deg); opacity: 0; } 60% { transform: rotate(3deg); opacity: 1; } 100% { transform: none; } }
+  .pw-wait__text { font-family: var(--font-serif); font-size: 1.3rem; margin: 0; }
+  .pw-reveal { margin-top: 22px; display: grid; gap: 12px; }
+  .pw-reason { border: 1px solid var(--silver-light); border-radius: 10px; padding: 14px 16px; }
+  .pw-reason.is-yours { border-color: var(--cherry); }
+  .pw-reason__title { font-weight: 600; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .pw-reason__title .mono { color: var(--cherry); }
+  .pw-reason p:last-child { margin-bottom: 0; }
+  .pw-verdict { background: var(--pink-soft); border-left: 3px solid var(--cherry); border-radius: 4px 10px 10px 4px; padding: 14px 16px; }
+  .pw-verdict .mono { color: var(--cherry); letter-spacing: .12em; margin-bottom: .4em; }
+  .pw-verdict p:last-child { margin: 0; }
+</style>
+
+<script>
+  import { simulate, validateStints, explain, bestAlternative, type Stint, type Compound, type SimResult } from '../scripts/sim';
+  import { carGroup, placeOnPath, motionOK, pitBoard } from '../scripts/motion';
+
+  const lab = JSON.parse(document.querySelector('[data-lab-data]')!.textContent!);
+  const { race: cfg, tyres, cars } = lab;
+  const N = cfg.laps;
+  const root = document.querySelector<HTMLElement>('[data-lab]')!;
+  const $ = <T extends Element = HTMLElement>(s: string) => root.querySelector(s) as T;
+
+  /* ---------------- Strategy builder ---------------- */
+  let stints: Stint[] = [['medium', 0], ['hard', 11]];
+  const stintsEl = $('[data-stints]');
+  const errEl = $('[data-error]');
+  const tyreBtns = (i: number, cur: Compound) => (['soft', 'medium', 'hard'] as Compound[]).map((c) =>
+    `<button class="tyre-btn" data-stint="${i}" data-compound="${c}" aria-pressed="${c === cur}"><span class="tyre-dot" style="--c:${tyres[c].color}"></span>${tyres[c].label}</button>`).join('');
+
+  function renderStints() {
+    stintsEl.innerHTML = stints.map((s, i) => `
+      <div class="stint">
+        <div class="stint__head"><span>Stint ${i + 1}</span>${i > 1 || (i === 1 && stints.length > 2) ? '' : ''}${i > 0 && stints.length > 2 ? `<button class="text-btn stint__remove" data-remove="${i}">Remove stop</button>` : ''}</div>
+        ${i === 0 ? '<span class="small muted">Start the race on</span>' : `<label class="pit-lap">Pit at the end of lap <input type="number" min="1" max="${N - 1}" value="${s[1]}" data-lap-input="${i}" inputmode="numeric" /> then fit</label>`}
+        <div class="stint__tyres" role="group" aria-label="Stint ${i + 1} tyre">${tyreBtns(i, s[0])}</div>
+      </div>`).join('');
+    $('[data-add-stop]').hidden = stints.length >= 3;
+    stintsEl.querySelectorAll<HTMLButtonElement>('[data-compound]').forEach((b) => b.addEventListener('click', () => {
+      stints[Number(b.dataset.stint)][0] = b.dataset.compound as Compound; renderStints(); check();
+    }));
+    stintsEl.querySelectorAll<HTMLInputElement>('[data-lap-input]').forEach((inp) => inp.addEventListener('input', () => {
+      stints[Number(inp.dataset.lapInput)][1] = Math.round(Number(inp.value)); check();
+    }));
+    stintsEl.querySelectorAll<HTMLButtonElement>('[data-remove]').forEach((b) => b.addEventListener('click', () => {
+      stints.splice(Number(b.dataset.remove), 1); renderStints(); check();
+    }));
+  }
+  const check = () => { const e = validateStints(stints, N); errEl.textContent = e ?? ''; ($('[data-run]') as HTMLButtonElement).disabled = !!e; return !e; };
+  $('[data-add-stop]').addEventListener('click', () => {
+    const last = stints[stints.length - 1][1];
+    stints.push(['soft', Math.min(N - 2, Math.max(last + 6, 16))]);
+    renderStints(); check();
+  });
+  root.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) => b.addEventListener('click', () => {
+    stints = lab.presets[Number(b.dataset.preset)].stints.map((s: Stint) => [...s] as Stint);
+    renderStints(); check();
+  }));
+  renderStints(); check();
+
+  /* ---------------- Circuit & cars ---------------- */
+  const svg = $<SVGSVGElement>('.lab__svg');
+  const trackPath = $<SVGPathElement>('[data-track]');
+  const T = trackPath.getTotalLength();
+  const PIT_IN = 0.86; // pit entry, as a fraction of the lap (S/F at 0)
+  const pin = trackPath.getPointAtLength(PIT_IN * T);
+  const pout = trackPath.getPointAtLength(0.06 * T);
+  // Pit lane: peels off below the main straight and rejoins just after the line
+  const pitD = `M${pin.x} ${pin.y} C${pin.x + 14} ${pin.y} ${pin.x + 18} ${pin.y + 26} ${pin.x + 40} ${pin.y + 26} L${pout.x - 40} ${pout.y + 26} C${pout.x - 18} ${pout.y + 26} ${pout.x - 14} ${pout.y} ${pout.x} ${pout.y}`;
+  const pitPath = $<SVGPathElement>('[data-pitlane]');
+  pitPath.setAttribute('d', pitD);
+  const PT = pitPath.getTotalLength();
+  const boxAt = (i: number) => 0.3 + i * 0.08; // each team's garage along the pit lane
+  const garages = $<SVGGElement>('[data-garages]');
+  cars.forEach((c: any, i: number) => {
+    const p = pitPath.getPointAtLength(boxAt(i) * PT);
+    garages.insertAdjacentHTML('beforeend', `<rect x="${p.x - 9}" y="${p.y + 8}" width="18" height="10" rx="2" fill="${c.color}" opacity=".35"/>`);
+  });
+  const pl = $<SVGTextElement>('[data-pit-label]');
+  const mid = pitPath.getPointAtLength(PT * 0.15);
+  pl.setAttribute('x', String(mid.x - 30)); pl.setAttribute('y', String(mid.y + 30));
+
+  const carsG = $<SVGGElement>('[data-cars]');
+  const carEls: Record<string, { g: SVGGElement; ring: SVGCircleElement }> = {};
+  cars.forEach((c: any) => {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    g.innerHTML = `${carGroup(c.color, '#111', c.player ? 1.25 : 1.05)}<circle r="3.4" cx="${c.player ? -9 : -7}" cy="0" fill="#111" stroke-width="2.2" data-ring/>${c.player ? '<circle r="15" fill="none" stroke="#A52D39" stroke-width="1" opacity=".5"/>' : ''}`;
+    carsG.appendChild(g);
+    carEls[c.id] = { g, ring: g.querySelector('[data-ring]') as SVGCircleElement };
+  });
+  // Player on top
+  carsG.appendChild(carEls.you.g);
+
+  /* ---------------- Race playback ---------------- */
+  let sim: SimResult | null = null;
+  let raf = 0;
+  const lapEl = $('[data-lap]');
+  const tower = $('[data-tower]');
+  const runBtn = $<HTMLButtonElement>('[data-run]');
+  const skipBtn = $<HTMLButtonElement>('[data-skip]');
+
+  function carPose(cr: SimResult['cars'][number], t: number) {
+    const id = cr.car.id;
+    if (t <= cr.startCum) return { onPit: false, frac: (t - cr.startCum) / cfg.baseLap - 0.004, tyre: cr.stints[0][0], lap: 0 };
+    let prev = cr.startCum;
+    for (let k = 0; k < cr.laps.length; k++) {
+      const L = cr.laps[k];
+      if (t <= L.cum) {
+        const dur = L.cum - prev;
+        const u = t - prev;
+        // Exiting the pits at the start of this lap?
+        const exiting = k > 0 && cr.laps[k - 1].pitted;
+        if (L.pitted) {
+          const drive = dur - cfg.pitLoss;
+          const driveFrac = PIT_IN;
+          if (u < drive * driveFrac) return { onPit: false, frac: (u / (drive * driveFrac)) * driveFrac, tyre: L.tyre, lap: k + 1 };
+          const v = (u - drive * driveFrac) / (dur - drive * driveFrac); // 0..1 across pit lane
+          return { onPit: true, v, tyre: L.tyre, next: cr.stints.find((s) => s[1] === k + 1)![0], lap: k + 1, box: boxAt(cars.findIndex((c: any) => c.id === id)) };
+        }
+        if (exiting) {
+          // first 6% of the lap was spent in the pit lane (already accounted for) → start from pit exit
+          return { onPit: false, frac: 0.06 + (u / dur) * 0.94, tyre: L.tyre, lap: k + 1 };
+        }
+        return { onPit: false, frac: u / dur, tyre: L.tyre, lap: k + 1 };
+      }
+      prev = L.cum;
+    }
+    // finished: cool-down, park just after the line in finishing order
+    const fin = cr.laps[cr.laps.length - 1];
+    const over = Math.min(1, (t - fin.cum) / 8);
+    return { onPit: false, frac: 0.02 + over * (0.12 - fin.pos * 0.015), tyre: fin.tyre, lap: N, done: true };
+  }
+
+  function drawAt(t: number) {
+    if (!sim) return;
+    let leaderLap = 0;
+    for (const cr of sim.cars) {
+      const pose: any = carPose(cr, t);
+      const el = carEls[cr.car.id];
+      leaderLap = Math.max(leaderLap, pose.lap);
+      let tyre = pose.tyre;
+      if (pose.onPit) {
+        // pit lane: drive to box, stop, change tyres, rejoin
+        const box = pose.box;
+        const v = pose.v;
+        let s;
+        if (v < 0.35) s = (v / 0.35) * box;
+        else if (v < 0.65) { s = box; if (v > 0.5) tyre = pose.next; }
+        else { s = box + ((v - 0.65) / 0.35) * (1 - box); tyre = pose.next; }
+        placeOnPath(el.g, pitPath, s * PT, PT * 1.0001);
+      } else {
+        placeOnPath(el.g, trackPath, pose.frac * T, T);
+      }
+      el.ring.setAttribute('stroke', tyres[tyre as Compound].color);
+    }
+    lapEl.textContent = `LAP ${Math.min(N, Math.max(1, leaderLap))}/${N}`;
+    // Timing tower from the latest lap everyone has completed
+    const completed = Math.min(...sim.cars.map((c) => c.laps.filter((l) => l.cum <= t).length));
+    renderTower(completed);
+    drawChart(completed);
+  }
+
+  let lastTower = -1;
+  function renderTower(lap: number) {
+    if (!sim || lap === lastTower) return;
+    lastTower = lap;
+    const rows = sim.cars.map((c) => ({ c, rec: lap === 0 ? null : c.laps[lap - 1] }))
+      .sort((a, b) => (a.rec && b.rec ? a.rec.pos - b.rec.pos : a.c.car.grid - b.c.car.grid));
+    const lead = rows[0].rec?.cum ?? 0;
+    tower.innerHTML = rows.map((r, i) => {
+      const tyre = r.rec ? (r.rec.pitted ? r.c.stints.find((s) => s[1] === lap)![0] : r.rec.tyre) : r.c.stints[0][0];
+      const gap = !r.rec ? 'GRID' : i === 0 ? 'LEADER' : `+${(r.rec.cum - lead).toFixed(1)}`;
+      return `<li class="${r.c.car.player ? 'is-you' : ''}"><span class="t-pos">${i + 1}</span><span class="t-tyre" style="background:${tyres[tyre].color}"></span><span>${r.c.car.short}${r.rec?.pitted ? ' <span class="t-pit">PIT</span>' : ''}</span><span class="t-gap">${gap}</span></li>`;
+    }).join('');
+  }
+
+  /* ---------------- Position chart ---------------- */
+  const chart = $<SVGSVGElement>('[data-chart]');
+  const CW = 560, CH = 220, PL = 34, PR = 12, PTOP = 14, PB = 26;
+  const x = (lap: number) => PL + (lap / N) * (CW - PL - PR);
+  const y = (pos: number) => PTOP + ((pos - 1) / (cars.length - 1)) * (CH - PTOP - PB);
+  function chartFrame() {
+    let s = '';
+    for (let p = 1; p <= cars.length; p++) s += `<line x1="${PL}" x2="${CW - PR}" y1="${y(p)}" y2="${y(p)}" stroke="#E6E3DF"/><text x="${PL - 10}" y="${y(p) + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#5A5655">P${p}</text>`;
+    for (let l = 0; l <= N; l += 4) s += `<text x="${x(l)}" y="${CH - 6}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#5A5655">${l === 0 ? 'START' : 'L' + l}</text>`;
+    return s;
+  }
+  chart.innerHTML = chartFrame() + `<text x="${CW / 2}" y="${CH / 2}" text-anchor="middle" font-size="13" fill="#5A5655" font-family="DM Sans, sans-serif">Positions will appear lap by lap.</text>`;
+  let lastChart = -1;
+  function drawChart(upto: number) {
+    if (!sim || upto === lastChart) return;
+    lastChart = upto;
+    let s = chartFrame();
+    const order = sim.cars.slice().sort((a, b) => (a.car.player ? 1 : 0) - (b.car.player ? 1 : 0));
+    for (const c of order) {
+      const pts = [[0, c.car.grid], ...c.laps.slice(0, upto).map((l, i) => [i + 1, l.pos])];
+      const col = c.car.color === '#F4F2EE' ? '#B5B1AC' : c.car.color;
+      s += `<polyline points="${pts.map(([l, p]) => `${x(l)},${y(p)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="${c.car.player ? 3.5 : 1.6}" stroke-linejoin="round" opacity="${c.car.player ? 1 : 0.75}"/>`;
+      c.laps.slice(0, upto).forEach((l, i) => {
+        if (l.pitted) { const nt = c.stints.find((st) => st[1] === i + 1)![0]; s += `<circle cx="${x(i + 1)}" cy="${y(l.pos)}" r="${c.car.player ? 5 : 3.5}" fill="${tyres[nt].color}" stroke="#242424" stroke-width="1"/>`; }
+      });
+    }
+    chart.innerHTML = s;
+  }
+  $('[data-legend]').innerHTML = cars.map((c: any) => `<span><i style="background:${c.color === '#242424' ? '#242424' : c.color}"></i>${c.short}${c.player ? ' (you)' : ''}</span>`).join('') + '<span>● = pit stop (dot shows new tyre)</span>';
+
+  /* ---------------- Run / explain ---------------- */
+  function finish() {
+    cancelAnimationFrame(raf);
+    if (!sim) return;
+    const end = Math.max(...sim.cars.map((c) => c.laps[N - 1].cum)) + 8;
+    drawAt(end);
+    runBtn.disabled = false;
+    runBtn.innerHTML = 'Run it again <span class="arrow" aria-hidden="true">→</span>';
+    skipBtn.hidden = true;
+    const ex = explain(sim, cfg, tyres);
+    const best = bestAlternative(cfg, tyres, cars);
+    const me = sim.cars.find((c) => c.car.player)!;
+    const myPos = me.laps[N - 1].pos;
+    const fmt = (st: Stint[]) => st.map((s, i) => (i === 0 ? tyres[s[0]].label : `pit lap ${s[1]} → ${tyres[s[0]].label}`)).join(', ');
+    const alt = best && best.pos < myPos
+      ? `<p class="explain__alt"><strong>Another way to play it:</strong> in this little model, <em>${fmt(best.stints)}</em> would have finished P${best.pos}. Try it, then ask yourself whether you'd have dared to make that call without knowing the outcome.</p>`
+      : `<p class="explain__alt"><strong>Nicely done.</strong> No simple one-stop strategy beats your result in this model. In a real race, a Safety Car could still have ruined everything. Sorry.</p>`;
+    $('[data-explain]').innerHTML = `<p class="kicker">03 · What happened, and why</p><p class="explain__head">${ex.headline}</p><ul>${ex.points.map((p) => `<li>${p}</li>`).join('')}</ul>${alt}<p class="small muted">Illustrative simulation with fictional cars. The point is the trade-offs, not the exact numbers.</p>`;
+    pitBoard(`P${myPos} · FINISHED`, 'CHEQUERED FLAG');
+  }
+
+  runBtn.addEventListener('click', () => {
+    if (!check()) return;
+    sim = simulate(cfg, tyres, cars, stints.map((s) => [...s] as Stint));
+    lastTower = lastChart = -1;
+    runBtn.disabled = true;
+    if (!motionOK()) { finish(); return; }
+    skipBtn.hidden = false;
+    const end = Math.max(...sim.cars.map((c) => c.laps[N - 1].cum)) + 8;
+    const msPerSec = 1000 / 95; // ~0.85s per lap
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = (now - start) / msPerSec / 1000 * 1000 / 1000 * 1;
+      const raceT = (now - start) / msPerSec;
+      drawAt(raceT);
+      if (raceT < end) raf = requestAnimationFrame(tick); else finish();
+    };
+    raf = requestAnimationFrame(tick);
+    document.querySelector('.lab__race')!.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+  skipBtn.addEventListener('click', finish);
+
+  // Initial grid view
+  sim = simulate(cfg, tyres, cars, stints);
+  drawAt(0);
+  lastChart = -1;
+  chart.innerHTML = chartFrame() + `<text x="${CW / 2}" y="${CH / 2}" text-anchor="middle" font-size="13" fill="#5A5655" font-family="DM Sans, sans-serif">Positions will appear lap by lap.</text>`;
+  sim = null;
+
+  /* ---------------- You're on the pit wall ---------------- */
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-pw-tab]')];
+  tabs.forEach((t) => t.addEventListener('click', () => {
+    tabs.forEach((x) => x.setAttribute('aria-selected', String(x === t)));
+    document.querySelectorAll<HTMLElement>('[data-pw]').forEach((p) => (p.hidden = p.dataset.pw !== t.dataset.pwTab));
+  }));
+  document.querySelectorAll<HTMLElement>('[data-pw]').forEach((card) => {
+    const opts = [...card.querySelectorAll<HTMLButtonElement>('[data-pw-opt]')];
+    const wait = card.querySelector<HTMLElement>('[data-pw-wait]')!;
+    const reveal = card.querySelector<HTMLElement>('[data-pw-reveal]')!;
+    opts.forEach((o) => o.addEventListener('click', () => {
+      const j = Number(o.dataset.pwOpt);
+      opts.forEach((x) => { x.disabled = true; x.classList.toggle('is-chosen', x === o); });
+      card.querySelector('[data-pw-letter]')!.textContent = 'OPTION ' + String.fromCharCode(65 + j);
+      wait.hidden = false;
+      card.querySelectorAll<HTMLElement>('[data-pw-reason]').forEach((r) => {
+        const mine = Number(r.dataset.pwReason) === j;
+        r.classList.toggle('is-yours', mine);
+        (r.querySelector('[data-yours]') as HTMLElement).hidden = !mine;
+      });
+      setTimeout(() => { reveal.hidden = false; }, motionOK() ? 1600 : 0);
+    }));
+    card.querySelector('[data-pw-reset]')!.addEventListener('click', () => {
+      opts.forEach((x) => { x.disabled = false; x.classList.remove('is-chosen'); });
+      wait.hidden = true; reveal.hidden = true;
+    });
+  });
+</script>

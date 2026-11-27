@@ -1,0 +1,10 @@
+---
+interface Props { season: number | string; updated: string; sample?: boolean }
+const { season, updated, sample } = Astro.props;
+const d = new Date(updated + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+<p class="season-tag">
+  <span class="label label--ink">Season {season}</span>
+  <span class="label">Updated {d}</span>
+  {sample && <span class="placeholder-note">Sample profile: fictional placeholder</span>}
+</p>

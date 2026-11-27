@@ -1,0 +1,166 @@
+{
+  "_readme": "Race Weekend guide. Each session has: what it determines, what a newcomer should watch, questions worth asking, and 'friends' = the 'Watching with friends?' translations. Session times vary by event: these are typical, not a schedule.",
+  "standard": {
+    "label": "The standard weekend",
+    "intro": "Most Grands Prix follow this rhythm: practise on Friday, qualify on Saturday, race on Sunday.",
+    "sessions": [
+      {
+        "id": "practice",
+        "day": "FRI–SAT",
+        "name": "Practice",
+        "code": "FP1 · FP2 · FP3",
+        "length": "3 × 60 min",
+        "summary": "Three hour-long sessions where teams learn the track, test setups and gather tyre data.",
+        "determines": "Officially, nothing: no points and no grid positions. Unofficially, almost everything. The setup choices made here shape the rest of the weekend.",
+        "watch": [
+          "Who looks comfortable and who's twitchy in the corners",
+          "Long runs late in FP2: a sneak preview of race pace",
+          "Which tyres teams seem to be saving for later"
+        ],
+        "questions": [
+          "Is that fast lap on low fuel, or a real sign of pace?",
+          "Is anyone struggling with a new upgrade?",
+          "How quickly are the soft tyres fading here?"
+        ],
+        "friends": [
+          {
+            "said": "\"Don't read too much into practice.\"",
+            "means": "Everyone runs different fuel loads and programmes, so the timesheet can be misleading. It's also a polite way of saying 'my driver was slow'."
+          },
+          {
+            "said": "\"He's on a long run.\"",
+            "means": "He's doing many laps in a row to see how the tyres hold up, like a rehearsal for Sunday."
+          }
+        ]
+      },
+      {
+        "id": "qualifying",
+        "day": "SAT",
+        "name": "Qualifying",
+        "code": "Q1 · Q2 · Q3",
+        "length": "≈ 1 hour",
+        "summary": "A three-round knockout that sets the starting order. The fastest lap in Q3 takes pole position.",
+        "determines": "The starting grid, before any penalties. At tracks where overtaking is hard, this can practically decide the race.",
+        "watch": [
+          "The timing screen in the final two minutes of each round",
+          "Coloured sectors: purple is fastest overall, green is a personal best",
+          "Who's in the drop zone, just below the cut-off line"
+        ],
+        "questions": [
+          "Will they risk one more run, or bank their lap?",
+          "Did that lap get deleted for track limits?",
+          "Does anyone have a grid penalty waiting?"
+        ],
+        "friends": [
+          {
+            "said": "\"She's out in Q1!\"",
+            "means": "She was among the slowest in the first round, so she's eliminated and will start near the back. 'Out' means knocked out, not crashed."
+          },
+          {
+            "said": "\"That lap's been deleted.\"",
+            "means": "The driver went too far beyond the white lines, so the stewards scrapped the time. This is why a promising lap can suddenly disappear."
+          },
+          {
+            "said": "\"Everyone's on their final run.\"",
+            "means": "This is why the last minutes get tense: everyone sets their best lap at the very end, when the track has the most grip, so positions change every few seconds."
+          }
+        ]
+      },
+      {
+        "id": "race",
+        "day": "SUN",
+        "name": "The Grand Prix",
+        "code": "RACE",
+        "length": "≈ 305 km · 1.5–2 h",
+        "summary": "The main event. Points go to the top ten, and almost every car makes at least one pit stop.",
+        "determines": "Championship points: 25 for a win down to 1 for tenth.",
+        "watch": [
+          "The start and the first corner",
+          "Who pits first, and whether they gain or lose places",
+          "Gaps between cars on the timing graphic: shrinking means a chase is on"
+        ],
+        "questions": [
+          "One stop or two?",
+          "Is that driver saving tyres or genuinely slow?",
+          "Should they pit under this Safety Car?"
+        ],
+        "friends": [
+          {
+            "said": "\"He's out.\"",
+            "means": "On Sunday, 'out' usually means retired: the car can't continue (a DNF). Context matters. On Saturday it meant knocked out of qualifying."
+          },
+          {
+            "said": "\"They've gone long.\"",
+            "means": "They're staying out on their tyres much longer than rivals, hoping it pays off later."
+          },
+          {
+            "said": "\"Safety Car! Free pit stop!\"",
+            "means": "Not literally free, but because everyone slows down, pitting now costs much less time than usual."
+          }
+        ]
+      }
+    ]
+  },
+  "sprint": {
+    "label": "The sprint weekend",
+    "intro": "A handful of events each season use a sprint format. There's only one practice session, and Saturday has an extra short race. Same Sunday, busier everything else.",
+    "sessions": [
+      {
+        "id": "sprint-practice",
+        "day": "FRI",
+        "name": "Practice",
+        "code": "FP1",
+        "length": "60 min",
+        "summary": "One practice session only, so teams have to get their setup right quickly.",
+        "determines": "Nothing official, but there's little time to fix problems."
+      },
+      {
+        "id": "sprint-quali",
+        "day": "FRI",
+        "name": "Sprint Qualifying",
+        "code": "SQ1 · SQ2 · SQ3",
+        "length": "≈ 45 min",
+        "summary": "A shorter knockout that sets the grid for the sprint only.",
+        "determines": "The sprint starting order."
+      },
+      {
+        "id": "sprint-race",
+        "day": "SAT",
+        "name": "Sprint",
+        "code": "SPRINT",
+        "length": "≈ 100 km",
+        "summary": "A short race with no compulsory pit stop. It's flat-out from start to finish.",
+        "determines": "Points for the top eight: 8, 7, 6, 5, 4, 3, 2, 1."
+      },
+      {
+        "id": "sprint-gp-quali",
+        "day": "SAT",
+        "name": "Qualifying",
+        "code": "Q1 · Q2 · Q3",
+        "length": "≈ 1 h",
+        "summary": "The normal qualifying, which sets the grid for Sunday's Grand Prix.",
+        "determines": "Sunday's starting grid."
+      },
+      {
+        "id": "sprint-gp",
+        "day": "SUN",
+        "name": "The Grand Prix",
+        "code": "RACE",
+        "length": "≈ 305 km",
+        "summary": "Exactly as on a standard weekend.",
+        "determines": "Full championship points."
+      }
+    ],
+    "friends": [
+      {
+        "said": "\"It's a sprint weekend.\"",
+        "means": "Expect two races, two qualifying sessions and very little practice. More chaos, basically."
+      },
+      {
+        "said": "\"The sprint doesn't set the Sunday grid.\"",
+        "means": "That's correct, in the current format. Sprint results only give sprint points. Sunday's grid comes from Saturday's normal qualifying."
+      }
+    ],
+    "note": "Sarah: sprint formats have changed several times. Check the current season's rules before publishing."
+  }
+}

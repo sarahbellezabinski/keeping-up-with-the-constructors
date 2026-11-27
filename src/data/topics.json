@@ -1,0 +1,14 @@
+{
+  "_readme": "Homepage 'What are we confused about today?' cards. 'illustration' is one of: tyres, pitboard, flag, grid, stopwatch, points, flags, pitlane, weekend, circuit. 'startHere': true shows the Start here label (foundational explanations).",
+  "topics": [
+    { "question": "Why did the fastest driver not win?", "topic": "Qualifying & track position", "href": "/race-weekend#qualifying", "illustration": "stopwatch", "startHere": true },
+    { "question": "Why are they changing tyres again?", "topic": "Tyre strategy", "href": "/strategy-lab", "illustration": "tyres", "startHere": false },
+    { "question": "How is a two-second stop even possible?", "topic": "Pit stops", "href": "/glossary#pit-stop", "illustration": "pitboard", "startHere": true },
+    { "question": "Wait, why is everyone slowing down?", "topic": "Flags & safety cars", "href": "/glossary#safety-car", "illustration": "flags", "startHere": true },
+    { "question": "How do points actually work?", "topic": "Championship points", "href": "/now#championship", "illustration": "points", "startHere": true },
+    { "question": "What happens in the first ten seconds?", "topic": "The race start", "href": "/start-here#lights-out", "illustration": "grid", "startHere": true },
+    { "question": "Why does the 'undercut' keep coming up?", "topic": "Strategy, deeper", "href": "/strategy-lab#pit-wall", "illustration": "pitlane", "startHere": false },
+    { "question": "What are they even doing on Friday?", "topic": "The race weekend", "href": "/race-weekend", "illustration": "weekend", "startHere": true },
+    { "question": "Why is Monaco so dramatic if nobody overtakes?", "topic": "Circuits", "href": "/circuits/monaco", "illustration": "circuit", "startHere": false }
+  ]
+}

@@ -1,0 +1,570 @@
+{
+  "_readme": "People of the Paddock: the real 2026 grid (11 teams, 22 drivers) as listed at the start of the season. Sarah: confirm any mid-season driver changes and update 'updated'. 'portrait' must be a licensed image path (e.g. /images/people/lewis-hamilton.jpg) with 'portraitCredit'; leave null for the illustrated placeholder. Team 'accent' is a restrained colour inspired by the team's identity.",
+  "season": 2026,
+  "updated": "2026-11-27",
+  "isSample": false,
+  "sources": [
+    {
+      "label": "RaceFans: 2026 F1 drivers and teams",
+      "url": "https://www.racefans.net/2026-f1-season/2026-f1-drivers-and-teams/"
+    },
+    {
+      "label": "The Pop-Up Hotel: Formula 1 2026 teams & drivers",
+      "url": "https://thepopuphotel.com/formula-1-2026-teams-drivers/"
+    }
+  ],
+  "teams": [
+    {
+      "slug": "mercedes",
+      "name": "Mercedes",
+      "accent": "#00A19B",
+      "base": "Brackley, UK",
+      "background": "[Sarah: add a short, verified team background.]",
+      "identity": "[Sarah: one line on the team's personality.]",
+      "sarah": "[Placeholder: Sarah's take on this team.]",
+      "watch": "[Sarah: one thing to notice about this team during a race.]",
+      "drivers": [
+        "george-russell",
+        "kimi-antonelli"
+      ]
+    },
+    {
+      "slug": "ferrari",
+      "name": "Ferrari",
+      "accent": "#D40000",
+      "base": "Maranello, Italy",
+      "background": "[Sarah: add a short, verified team background.]",
+      "identity": "[Sarah: one line on the team's personality.]",
+      "sarah": "[Placeholder: Sarah's take on this team.]",
+      "watch": "[Sarah: one thing to notice about this team during a race.]",
+      "drivers": [
+        "charles-leclerc",
+        "lewis-hamilton"
+      ]
+    },
+    {
+      "slug": "mclaren",
+      "name": "McLaren",
+      "accent": "#F47600",
+      "base": "Woking, UK",
+      "background": "[Sarah: add a short, verified team background.]",
+      "identity": "[Sarah: one line on the team's personality.]",
+      "sarah": "[Placeholder: Sarah's take on this team.]",
+      "watch": "[Sarah: one thing to notice about this team during a race.]",
+      "drivers": [
+        "lando-norris",
+        "oscar-piastri"
+      ]
+    },
+    {
+      "slug": "red-bull",
+      "name": "Red Bull Racing",
+      "accent": "#1E2A6E",
+      "base": "Milton Keynes, UK",
+      "background": "[Sarah: add a short, verified team background.]",
+      "identity": "[Sarah: one line on the team's personality.]",
+      "sarah": "[Placeholder: Sarah's take on this team.]",
+      "watch": "[Sarah: one thing to notice about this team during a race.]",
+      "drivers": [
+        "max-verstappen",
+        "isack-hadjar"
+      ]
+    },
+    {
+      "slug": "aston-martin",
+      "name": "Aston Martin",
+      "accent": "#00594F",
+      "base": "Silverstone, UK",
+      "background": "[Sarah: add a short, verified team background.]",
+      "identity": "[Sarah: one line on the team's personality.]",
+      "sarah": "[Placeholder: Sarah's take on this team.]",
+      "watch": "[Sarah: one thing to notice about this team during a race.]",
+      "drivers": [
+        "fernando-alonso",
+        "lance-stroll"
+      ]
+    },
+    {
+      "slug": "alpine",
+      "name": "Alpine",
+      "accent": "#0078C1",
+      "base": "Enstone, UK",
+      "background": "[Sarah: add a short, verified team background.]",
+      "identity": "[Sarah: one line on the team's personality.]",
+      "sarah": "[Placeholder: Sarah's take on this team.]",
+      "watch": "[Sarah: one thing to notice about this team during a race.]",
+      "drivers": [
+        "pierre-gasly",
+        "franco-colapinto"
+      ]
+    },
+    {
+      "slug": "williams",
+      "name": "Williams",
+      "accent": "#1868DB",
+      "base": "Grove, UK",
+      "background": "[Sarah: add a short, verified team background.]",
+      "identity": "[Sarah: one line on the team's personality.]",
+      "sarah": "[Placeholder: Sarah's take on this team.]",
+      "watch": "[Sarah: one thing to notice about this team during a race.]",
+      "drivers": [
+        "alexander-albon",
+        "carlos-sainz"
+      ]
+    },
+    {
+      "slug": "racing-bulls",
+      "name": "Racing Bulls",
+      "accent": "#4A6CF7",
+      "base": "Faenza, Italy",
+      "background": "[Sarah: add a short, verified team background.]",
+      "identity": "[Sarah: one line on the team's personality.]",
+      "sarah": "[Placeholder: Sarah's take on this team.]",
+      "watch": "[Sarah: one thing to notice about this team during a race.]",
+      "drivers": [
+        "liam-lawson",
+        "arvid-lindblad"
+      ]
+    },
+    {
+      "slug": "audi",
+      "name": "Audi",
+      "accent": "#8A8D8F",
+      "base": "[Sarah to verify]",
+      "background": "[Sarah: add a short, verified team background.]",
+      "identity": "[Sarah: one line on the team's personality.]",
+      "sarah": "[Placeholder: Sarah's take on this team.]",
+      "watch": "[Sarah: one thing to notice about this team during a race.]",
+      "drivers": [
+        "nico-hulkenberg",
+        "gabriel-bortoleto"
+      ]
+    },
+    {
+      "slug": "haas",
+      "name": "Haas",
+      "accent": "#9EA3A8",
+      "base": "[Sarah to verify]",
+      "background": "[Sarah: add a short, verified team background.]",
+      "identity": "[Sarah: one line on the team's personality.]",
+      "sarah": "[Placeholder: Sarah's take on this team.]",
+      "watch": "[Sarah: one thing to notice about this team during a race.]",
+      "drivers": [
+        "esteban-ocon",
+        "oliver-bearman"
+      ]
+    },
+    {
+      "slug": "cadillac",
+      "name": "Cadillac",
+      "accent": "#3B3B3B",
+      "base": "[Sarah to verify]",
+      "background": "[Sarah: add a short, verified team background.]",
+      "identity": "[Sarah: one line on the team's personality.]",
+      "sarah": "[Placeholder: Sarah's take on this team.]",
+      "watch": "[Sarah: one thing to notice about this team during a race.]",
+      "drivers": [
+        "sergio-perez",
+        "valtteri-bottas"
+      ]
+    }
+  ],
+  "drivers": [
+    {
+      "slug": "george-russell",
+      "name": "George Russell",
+      "number": 63,
+      "team": "mercedes",
+      "nationality": "GBR",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Kimi Antonelli. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "kimi-antonelli",
+      "name": "Kimi Antonelli",
+      "number": 12,
+      "team": "mercedes",
+      "nationality": "ITA",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "In his second Formula 1 season. [Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate George Russell. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "charles-leclerc",
+      "name": "Charles Leclerc",
+      "number": 16,
+      "team": "ferrari",
+      "nationality": "MON",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Lewis Hamilton. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "lewis-hamilton",
+      "name": "Lewis Hamilton",
+      "number": 44,
+      "team": "ferrari",
+      "nationality": "GBR",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "Seven-time World Champion, now driving for Ferrari. [Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Charles Leclerc. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "lando-norris",
+      "name": "Lando Norris",
+      "number": 1,
+      "team": "mclaren",
+      "nationality": "GBR",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "The 2025 World Champion, which is why he races with number 1 this season. [Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Oscar Piastri. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "oscar-piastri",
+      "name": "Oscar Piastri",
+      "number": 81,
+      "team": "mclaren",
+      "nationality": "AUS",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Lando Norris. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "max-verstappen",
+      "name": "Max Verstappen",
+      "number": 3,
+      "team": "red-bull",
+      "nationality": "NED",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "Four-time World Champion (2021–2024). [Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Isack Hadjar. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "isack-hadjar",
+      "name": "Isack Hadjar",
+      "number": 6,
+      "team": "red-bull",
+      "nationality": "FRA",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Max Verstappen. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "fernando-alonso",
+      "name": "Fernando Alonso",
+      "number": 14,
+      "team": "aston-martin",
+      "nationality": "ESP",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "Two-time World Champion (2005 and 2006), and the most experienced driver on the grid. [Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Lance Stroll. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "lance-stroll",
+      "name": "Lance Stroll",
+      "number": 18,
+      "team": "aston-martin",
+      "nationality": "CAN",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Fernando Alonso. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "pierre-gasly",
+      "name": "Pierre Gasly",
+      "number": 10,
+      "team": "alpine",
+      "nationality": "FRA",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Franco Colapinto. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "franco-colapinto",
+      "name": "Franco Colapinto",
+      "number": 43,
+      "team": "alpine",
+      "nationality": "ARG",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Pierre Gasly. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "alexander-albon",
+      "name": "Alexander Albon",
+      "number": 23,
+      "team": "williams",
+      "nationality": "THA",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Carlos Sainz. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "carlos-sainz",
+      "name": "Carlos Sainz",
+      "number": 55,
+      "team": "williams",
+      "nationality": "ESP",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Alexander Albon. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "liam-lawson",
+      "name": "Liam Lawson",
+      "number": 30,
+      "team": "racing-bulls",
+      "nationality": "NZL",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Arvid Lindblad. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "arvid-lindblad",
+      "name": "Arvid Lindblad",
+      "number": 41,
+      "team": "racing-bulls",
+      "nationality": "GBR",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "A rookie in 2026. [Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Liam Lawson. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "nico-hulkenberg",
+      "name": "Nico Hülkenberg",
+      "number": 27,
+      "team": "audi",
+      "nationality": "GER",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Gabriel Bortoleto. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "gabriel-bortoleto",
+      "name": "Gabriel Bortoleto",
+      "number": 5,
+      "team": "audi",
+      "nationality": "BRA",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Nico Hülkenberg. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "esteban-ocon",
+      "name": "Esteban Ocon",
+      "number": 31,
+      "team": "haas",
+      "nationality": "FRA",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Oliver Bearman. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "oliver-bearman",
+      "name": "Oliver Bearman",
+      "number": 87,
+      "team": "haas",
+      "nationality": "GBR",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Esteban Ocon. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "sergio-perez",
+      "name": "Sergio Pérez",
+      "number": 11,
+      "team": "cadillac",
+      "nationality": "MEX",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Valtteri Bottas. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    },
+    {
+      "slug": "valtteri-bottas",
+      "name": "Valtteri Bottas",
+      "number": 77,
+      "team": "cadillac",
+      "nationality": "FIN",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "[Sarah: add a short, verified background.]",
+      "driving": "[Sarah: describe how they drive, from watching them.]",
+      "sarah": "[Placeholder: Sarah's personal commentary on this driver.]",
+      "watch": "The qualifying head-to-head with teammate Sergio Pérez. Same car, so it's the fairest comparison you'll get. [Sarah can replace this with something specific.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      }
+    }
+  ]
+}

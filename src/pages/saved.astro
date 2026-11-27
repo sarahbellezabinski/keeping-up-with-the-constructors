@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base page="saved" title="Saved guides">
+  <header class="page-head"><div class="wrap">
+    <p class="kicker">In the garage</p>
+    <h1>Your saved <em>guides</em></h1>
+    <p class="lede">Saved on this device only. No account needed.</p>
+  </div></header>
+  <div class="wrap"><ul class="saved-list" data-saved-list></ul></div>
+</Base>
+<style>
+  .saved-list { list-style: none; padding: 0; display: grid; gap: 12px; max-width: 720px; }
+  .saved-list :global(.saved-item) { display: flex; gap: 16px; align-items: center; padding: 16px 20px; }
+  .saved-list :global(.saved-item a) { flex: 1; font-family: var(--font-serif); font-size: 1.2rem; color: var(--ink); text-decoration: none; }
+</style>

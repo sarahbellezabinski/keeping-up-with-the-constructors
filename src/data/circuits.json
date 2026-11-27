@@ -1,0 +1,412 @@
+{
+  "_readme": "Circuit Guide. 'path' is an ORIGINAL stylised outline in a 600×400 box (not to scale). Points and sections use 'at' / 'from' / 'to' as fractions of the lap (0 = start/finish line, 0.5 = halfway round), so they stay on the track even if the outline is redrawn. 'kind' is corner | braking | strategy. Keep 'experience' (Sarah's own) separate from 'research'. Set 'experience' to null if Sarah hasn't been.",
+  "filters": [
+    {
+      "id": "street",
+      "label": "Street circuit"
+    },
+    {
+      "id": "high-speed",
+      "label": "High-speed layout"
+    },
+    {
+      "id": "technical",
+      "label": "Twisty & technical"
+    },
+    {
+      "id": "weather",
+      "label": "Weather wildcard"
+    },
+    {
+      "id": "night",
+      "label": "Night race"
+    }
+  ],
+  "overtakingScale": [
+    "Easy",
+    "Possible",
+    "Hard",
+    "Very hard"
+  ],
+  "circuits": [
+    {
+      "slug": "monaco",
+      "name": "Circuit de Monaco",
+      "place": "Monte Carlo, Monaco",
+      "tags": [
+        "street",
+        "technical"
+      ],
+      "overtaking": 3,
+      "lengthKm": 3.337,
+      "laps": 78,
+      "lastChecked": "Placeholder: Sarah to verify",
+      "personal": true,
+      "hook": "Tiny, slow, impossibly glamorous, and almost impossible to overtake on. So why is it so tense?",
+      "path": "M210 296 L318 214 C332 203 344 206 356 196 L430 132 C452 113 478 112 490 128 C502 145 486 160 470 170 C452 182 462 198 482 196 C506 194 520 212 506 228 L462 262 C446 274 430 270 412 284 L330 350 C302 372 268 368 250 348 C238 336 218 342 202 336 C182 328 178 308 192 302 C198 300 204 300 210 296 Z",
+      "points": [
+        {
+          "at": 0.06,
+          "kind": "braking",
+          "title": "Sainte Dévote (Turn 1)",
+          "text": "A tight right-hander straight after the start. Everyone arrives together on lap one, so it's the best overtaking chance of the whole race. Notice how cautious everybody is."
+        },
+        {
+          "at": 0.27,
+          "kind": "corner",
+          "title": "Casino Square",
+          "text": "After a climb up the hill, the track crests and drops into the square. The cars go light and bumpy here. Precision matters more than bravery."
+        },
+        {
+          "at": 0.4,
+          "kind": "corner",
+          "title": "The hairpin",
+          "text": "The slowest corner on the calendar. Drivers use full steering lock, and teams sometimes have to modify the steering just for this corner."
+        },
+        {
+          "at": 0.58,
+          "kind": "strategy",
+          "title": "The tunnel",
+          "text": "Flat out, curving, and from bright sunlight into darkness and back again. The exit braking zone into the chicane is the one realistic place to try a pass."
+        },
+        {
+          "at": 0.82,
+          "kind": "corner",
+          "title": "Swimming pool",
+          "text": "A quick left-right flick past the harbour pool, between barriers that forgive nothing. Watch the onboard footage: the walls are millimetres away."
+        },
+        {
+          "at": 0.95,
+          "kind": "strategy",
+          "title": "Pit entry & track position",
+          "text": "Because overtaking is so hard, races here are often decided by qualifying and by pit-stop timing. A well-timed Safety Car stop is gold."
+        }
+      ],
+      "sections": [
+        {
+          "label": "The climb to the Casino",
+          "from": 0.02,
+          "to": 0.3,
+          "text": "Uphill from Sainte Dévote, through Massenet and into Casino Square."
+        },
+        {
+          "label": "Down to the hairpin",
+          "from": 0.3,
+          "to": 0.45,
+          "text": "Downhill, bumpy, and into the slowest corner of the season."
+        },
+        {
+          "label": "Tunnel to chicane",
+          "from": 0.5,
+          "to": 0.68,
+          "text": "The only properly fast part of the lap, ending in the main braking zone."
+        },
+        {
+          "label": "Harbour & Rascasse",
+          "from": 0.72,
+          "to": 1.0,
+          "text": "Tight, walled, and unforgiving, all the way back to the line."
+        }
+      ],
+      "research": "Monaco has been on the calendar since the championship's early years. The narrow streets and short lap make overtaking extremely rare, so qualifying is unusually important. [Placeholder: Sarah to add sources.]",
+      "experience": "[Placeholder for Sarah's own Monaco experience: where you stood, what it sounded like, what surprised you. This box is only for first-hand experience.]",
+      "sources": []
+    },
+    {
+      "slug": "monza",
+      "name": "Autodromo Nazionale Monza",
+      "place": "Monza, Italy",
+      "tags": [
+        "high-speed"
+      ],
+      "overtaking": 0,
+      "lengthKm": 5.793,
+      "laps": 53,
+      "lastChecked": "Placeholder: Sarah to verify",
+      "hook": "The 'Temple of Speed'. Long straights, heavy braking, and the loudest crowd of the year.",
+      "path": "M120 320 L300 320 C312 320 316 308 326 308 C336 308 340 320 352 320 L460 320 C520 320 548 290 528 248 L478 156 C462 126 436 108 400 104 L360 100 C346 99 342 110 330 110 C318 110 316 100 302 100 L176 108 C128 112 92 150 92 200 L96 286 C98 306 106 320 120 320 Z",
+      "points": [
+        {
+          "at": 0.12,
+          "kind": "braking",
+          "title": "First chicane",
+          "text": "After the longest flat-out run of the lap, drivers brake from top speed into a tight chicane. Lap-one chaos guaranteed, and the classic overtaking spot."
+        },
+        {
+          "at": 0.42,
+          "kind": "corner",
+          "title": "The Lesmos",
+          "text": "Two quick right-handers where a good exit sets up the run down the back straight."
+        },
+        {
+          "at": 0.62,
+          "kind": "braking",
+          "title": "Second chicane",
+          "text": "Another hard braking zone. If someone got a good tow on the straight, they'll try a move here."
+        },
+        {
+          "at": 0.88,
+          "kind": "corner",
+          "title": "The Parabolica",
+          "text": "A long, sweeping final corner onto the main straight. Exit speed here decides how you'll defend all the way to the first chicane."
+        },
+        {
+          "at": 0.97,
+          "kind": "strategy",
+          "title": "Low downforce",
+          "text": "Teams strip wings back for straight-line speed, so the cars slide more in corners. A one-stop race is common because tyre wear is usually manageable."
+        }
+      ],
+      "sections": [
+        {
+          "label": "The main straight & first chicane",
+          "from": 0.9,
+          "to": 1.14,
+          "text": "Out of the Parabolica, full speed past the pits, then hard on the brakes."
+        },
+        {
+          "label": "Back half",
+          "from": 0.4,
+          "to": 0.7,
+          "text": "Lesmos, the back straight and the second chicane."
+        }
+      ],
+      "research": "Monza is one of the oldest permanent circuits in the world, and the fastest lap of the season usually happens here. [Placeholder: Sarah to add sources.]",
+      "experience": null,
+      "sources": []
+    },
+    {
+      "slug": "silverstone",
+      "name": "Silverstone Circuit",
+      "place": "Silverstone, United Kingdom",
+      "tags": [
+        "high-speed",
+        "weather"
+      ],
+      "overtaking": 1,
+      "lengthKm": 5.891,
+      "laps": 52,
+      "lastChecked": "Placeholder: Sarah to verify",
+      "hook": "A former airfield with some of the fastest, most satisfying corners anywhere, and very British weather.",
+      "path": "M140 300 L260 312 C300 316 320 300 340 290 L440 250 C480 234 520 250 530 220 C540 190 510 176 490 160 L430 110 C410 94 384 98 370 116 C356 134 330 130 316 116 L276 80 C254 60 222 64 210 88 C200 108 220 120 214 140 C208 160 176 158 150 170 C108 190 96 230 100 262 C104 288 118 298 140 300 Z",
+      "points": [
+        {
+          "at": 0.08,
+          "kind": "corner",
+          "title": "Copse",
+          "text": "A very fast right-hander taken with barely a lift in modern cars. It's a real test of commitment."
+        },
+        {
+          "at": 0.22,
+          "kind": "corner",
+          "title": "Maggotts & Becketts",
+          "text": "A rapid left-right-left-right sequence. If you only watch one onboard lap all year, make it this one."
+        },
+        {
+          "at": 0.42,
+          "kind": "braking",
+          "title": "Stowe",
+          "text": "At the end of the long straight. A classic spot for a move into the braking zone."
+        },
+        {
+          "at": 0.7,
+          "kind": "braking",
+          "title": "Brooklands & Luffield",
+          "text": "Slower corners where drivers can set up passes and defend."
+        },
+        {
+          "at": 0.9,
+          "kind": "strategy",
+          "title": "Weather",
+          "text": "Showers come and go, sometimes on one part of the track only. Strategists stare at the radar all afternoon."
+        }
+      ],
+      "sections": [
+        {
+          "label": "Maggotts–Becketts–Chapel",
+          "from": 0.16,
+          "to": 0.32,
+          "text": "The high-speed direction changes that everyone raves about."
+        }
+      ],
+      "research": "Silverstone hosted the first round of the first-ever World Championship in 1950. [Placeholder: Sarah to add sources.]",
+      "experience": "[Placeholder: has Sarah been? Add your experience here, or set this to null.]",
+      "sources": []
+    },
+    {
+      "slug": "spa",
+      "name": "Circuit de Spa-Francorchamps",
+      "place": "Stavelot, Belgium",
+      "tags": [
+        "high-speed",
+        "weather"
+      ],
+      "overtaking": 0,
+      "lengthKm": 7.004,
+      "laps": 44,
+      "lastChecked": "Placeholder: Sarah to verify",
+      "hook": "Long, hilly, gorgeous, and capable of raining on half the track while the other half stays dry.",
+      "path": "M150 120 C130 110 120 130 134 144 C150 160 176 150 196 170 C216 190 220 220 250 226 L430 250 C470 256 500 280 520 260 C540 240 520 210 500 200 L420 160 C400 150 404 130 424 126 C444 122 460 104 450 86 C440 70 410 76 390 84 L250 136 C220 148 200 132 180 124 C170 120 160 124 150 120 Z",
+      "points": [
+        {
+          "at": 0.04,
+          "kind": "braking",
+          "title": "La Source",
+          "text": "A tight hairpin straight after the start. Lap-one contact is a tradition nobody asked for."
+        },
+        {
+          "at": 0.14,
+          "kind": "corner",
+          "title": "Eau Rouge & Raidillon",
+          "text": "A dip and a steep climb through a left-right-left, taken almost flat. It's one of the most famous corners in racing."
+        },
+        {
+          "at": 0.3,
+          "kind": "strategy",
+          "title": "Kemmel straight",
+          "text": "A long uphill drag where cars use the tow and the overtaking aids. Expect passes into the next corner."
+        },
+        {
+          "at": 0.62,
+          "kind": "corner",
+          "title": "Pouhon",
+          "text": "A fast double-left downhill. It's a great place to see who has a well-balanced car."
+        },
+        {
+          "at": 0.92,
+          "kind": "braking",
+          "title": "The final chicane",
+          "text": "The last chance to pass, or to get tangled up trying."
+        }
+      ],
+      "sections": [
+        {
+          "label": "La Source to Les Combes",
+          "from": 0.0,
+          "to": 0.36,
+          "text": "Hairpin, Eau Rouge, the long Kemmel straight, then heavy braking."
+        }
+      ],
+      "research": "At around seven kilometres it's the longest lap on the calendar, and weather can differ dramatically from one end to the other. [Placeholder: Sarah to add sources.]",
+      "experience": null,
+      "sources": []
+    },
+    {
+      "slug": "singapore",
+      "name": "Marina Bay Street Circuit",
+      "place": "Singapore",
+      "tags": [
+        "street",
+        "night",
+        "technical"
+      ],
+      "overtaking": 2,
+      "lengthKm": 4.94,
+      "laps": 62,
+      "lastChecked": "Placeholder: Sarah to verify",
+      "hook": "A night race under floodlights. Hot, humid, long and bumpy, and Safety Cars are practically guaranteed.",
+      "path": "M120 300 L330 300 C350 300 356 284 372 284 L470 284 C500 284 510 262 500 244 L470 196 C460 178 476 164 494 160 C514 154 516 128 496 120 L380 92 C360 88 350 104 334 104 L250 104 C232 104 226 120 210 124 L150 140 C120 148 120 176 140 186 C158 196 152 214 132 222 C104 234 96 270 104 288 C108 296 114 300 120 300 Z",
+      "points": [
+        {
+          "at": 0.06,
+          "kind": "braking",
+          "title": "Turn 1 complex",
+          "text": "A tight left-right-left at the end of the start straight. Lap one is always busy."
+        },
+        {
+          "at": 0.4,
+          "kind": "strategy",
+          "title": "Safety Car territory",
+          "text": "Walls everywhere mean incidents bring out the Safety Car, which can flip the strategy completely. Teams plan for it."
+        },
+        {
+          "at": 0.6,
+          "kind": "corner",
+          "title": "Around the bay",
+          "text": "Long, slow sequences under the lights. Physically draining for drivers in the humidity."
+        },
+        {
+          "at": 0.85,
+          "kind": "braking",
+          "title": "Final sector",
+          "text": "Tight corners near the end of the lap. Defending here is easier than attacking."
+        }
+      ],
+      "sections": [
+        {
+          "label": "Start straight & Turn 1",
+          "from": 0.92,
+          "to": 1.1,
+          "text": "The best overtaking chance on the lap."
+        }
+      ],
+      "research": "Run at night under floodlights, it's one of the most physically demanding races of the season. [Placeholder: Sarah to add sources.]",
+      "experience": null,
+      "sources": []
+    },
+    {
+      "slug": "suzuka",
+      "name": "Suzuka Circuit",
+      "place": "Suzuka, Japan",
+      "tags": [
+        "technical",
+        "high-speed"
+      ],
+      "overtaking": 2,
+      "lengthKm": 5.807,
+      "laps": 53,
+      "lastChecked": "Placeholder: Sarah to verify",
+      "hook": "A figure-of-eight with a bridge, and a set of S-curves that drivers adore.",
+      "path": "M100 300 L240 300 C300 300 360 200 400 160 C430 130 470 110 500 130 C530 150 520 190 500 220 C480 250 460 270 430 262 L260 160 C230 142 200 130 170 140 C130 155 120 200 140 230 C160 260 120 280 100 300 Z",
+      "points": [
+        {
+          "at": 0.08,
+          "kind": "braking",
+          "title": "Turn 1",
+          "text": "A fast, downhill first corner. Brave lines on lap one."
+        },
+        {
+          "at": 0.2,
+          "kind": "corner",
+          "title": "The S-curves",
+          "text": "A rhythm of linked left-right bends. Get the first one wrong and the whole sequence falls apart."
+        },
+        {
+          "at": 0.33,
+          "kind": "corner",
+          "title": "The crossover",
+          "text": "The track crosses over itself on a bridge, which is what makes it a figure-of-eight."
+        },
+        {
+          "at": 0.65,
+          "kind": "corner",
+          "title": "Spoon",
+          "text": "A long double-apex left. A good exit gives a run down the back straight."
+        },
+        {
+          "at": 0.86,
+          "kind": "corner",
+          "title": "130R",
+          "text": "A very fast left-hander, taken flat in modern cars, and still thrilling to watch."
+        },
+        {
+          "at": 0.95,
+          "kind": "braking",
+          "title": "Final chicane",
+          "text": "The main late-lap overtaking chance."
+        }
+      ],
+      "sections": [
+        {
+          "label": "The S-curves",
+          "from": 0.12,
+          "to": 0.32,
+          "text": "The famous flowing sequence after Turn 1."
+        }
+      ],
+      "research": "Suzuka is one of very few figure-of-eight circuits, and many drivers name it among their favourites. [Placeholder: Sarah to add sources.]",
+      "experience": null,
+      "sources": []
+    }
+  ]
+}

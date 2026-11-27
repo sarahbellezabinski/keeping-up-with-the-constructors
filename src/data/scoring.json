@@ -1,0 +1,17 @@
+{
+  "_readme": "Points rules used by the 'How could this change?' calculator and Pit Wall's points widget. Sarah: check these at the start of every season.",
+  "season": 2026,
+  "race": [25, 18, 15, 12, 10, 8, 6, 4, 2, 1],
+  "sprint": [8, 7, 6, 5, 4, 3, 2, 1],
+  "rules": [
+    "Grand Prix: top ten score 25, 18, 15, 12, 10, 8, 6, 4, 2, 1.",
+    "Sprint: top eight score 8 down to 1.",
+    "No bonus point for fastest lap (it was dropped from 2025).",
+    "Constructors' points = both drivers' points added together."
+  ],
+  "assumptions": [
+    "Only the next Grand Prix is simulated. No sprint, penalties or disqualifications.",
+    "Drivers you don't set are assumed to score nothing.",
+    "It's a scenario, not a prediction."
+  ]
+}

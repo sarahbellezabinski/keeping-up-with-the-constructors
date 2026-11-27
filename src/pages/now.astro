@@ -1,0 +1,751 @@
+---
+import Base from '../layouts/Base.astro';
+import Illustrative from '../components/Illustrative.astro';
+import w from '../data/now/weekend.json';
+import realPeople from '../data/people.json';
+import sampleRoster from '../data/now/sample-roster.json';
+import circuits from '../data/circuits.json';
+import scoring from '../data/scoring.json';
+
+// A sample weekend uses its own fictional roster, so no made-up results are pinned on real drivers.
+const people: any = w.isSample ? sampleRoster : realPeople;
+
+const driver = Object.fromEntries(people.drivers.map((d) => [d.slug, d]));
+const team = Object.fromEntries(people.teams.map((t) => [t.slug, t]));
+const dName = (s: string) => driver[s]?.name ?? s;
+const dTeam = (s: string) => team[driver[s]?.team];
+const code = (s: string) => dName(s).split(' ')[1]?.slice(0, 3).toUpperCase() ?? s.slice(0, 3).toUpperCase();
+const circuit = circuits.circuits.find((c) => c.slug === w.event.circuit)!;
+const podium = w.race.results.filter((r) => r.pos && r.pos <= 3);
+const statusLabel = (s: string) => (s === 'final' ? 'Final' : 'Provisional');
+const iso = (s: string) => s;
+const labelText: Record<string, string> = { official: 'Official announcement', reported: 'Reported development', opinion: 'Opinion', unconfirmed: 'Unconfirmed' };
+const ctx = { race: w.event.name, round: `${w.event.round} of ${w.event.of}`, season: w.event.season, latestSession: w.sessions[w.sessions.length - 1].name, sessionStatus: w.race.status, updated: w.race.updated, sample: w.isSample };
+const clientData = { w, people: { drivers: people.drivers, teams: people.teams }, scoring };
+---
+<Base page="now" title="The Paddock, Right Now" description="Who's ahead, what just happened, and why everyone is discussing it." context={ctx}>
+  <header class="page-head now-head">
+    <div class="wrap">
+      <p class="kicker">The Paddock, Right Now · Round {w.event.round} of {w.event.of}</p>
+      <h1>The Paddock, <em>Right Now</em></h1>
+      <p class="lede">Who's ahead, what just happened, and why everyone is discussing it.</p>
+      {w.isSample && <p class="placeholder-note">Sample weekend: fictional drivers and results so the page can be built and tested. Sarah will replace this with a verified weekend briefing.</p>}
+      <div class="now-tools">
+        <button class="spoiler-switch" role="switch" aria-checked="false" data-spoiler-switch>
+          <span class="spoiler-switch__track" aria-hidden="true"><span class="spoiler-switch__knob"></span></span>
+          <span><strong>Spoiler switch</strong> <span class="small muted" data-spoiler-state>Results visible</span></span>
+        </button>
+        <button class="btn btn--pink" data-briefing-open>I missed the weekend <span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- This weekend panel -->
+  <section class="wrap" id="weekend" data-pw-section="weekend">
+    <div class="tw" data-tw>
+      <div class="tw__event">
+        <svg viewBox="0 0 600 400" class="tw__outline" aria-hidden="true"><path d={circuit.path} fill="none" stroke="#242424" stroke-width="18" stroke-linejoin="round" /><circle cx={circuit.path.match(/M\s*([\d.]+)/)?.[1]} cy={circuit.path.match(/M\s*[\d.]+[ ,]([\d.]+)/)?.[1]} r="22" fill="#A52D39" /></svg>
+        <div>
+          <p class="mono tw__k">This weekend · Season {w.event.season}</p>
+          <p class="tw__name">{w.event.name}</p>
+          <p class="small muted">{w.event.circuitName}</p>
+        </div>
+      </div>
+      <ol class="tw__phases mono" data-tw-phases aria-label="Where we are in the weekend">
+        <li data-phase="practice">Practice</li><li data-phase="qualifying">Qualifying</li><li data-phase="race">Race day</li><li data-phase="debrief">Debrief</li>
+      </ol>
+      <div class="tw__now" data-tw-now aria-live="polite"></div>
+    </div>
+    <details class="tw__sessions">
+      <summary class="small">Full schedule in your time zone</summary>
+      <ul class="mono small" data-tw-sessions></ul>
+    </details>
+  </section>
+
+  <!-- Qualifying -->
+  <section class="section now-sec" id="qualifying" data-pw-section="qualifying">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">Saturday</p><h2>Qualifying</h2></div>
+        <p class="stamp mono"><span class={`label ${w.qualifying.status === 'final' ? 'label--ink' : 'label--outline-cherry'}`}>{statusLabel(w.qualifying.status)}</span> Updated <time datetime={w.qualifying.updated} data-local>{w.qualifying.updated}</time></p>
+      </div>
+      <div class="spoiler" data-spoiler>
+        <div class="spoiler__content">
+          <div class="view-tabs">
+            <div class="tabs" role="tablist" aria-label="Qualifying views">
+              <button class="tab" role="tab" aria-selected="true" data-qview="order" aria-controls="q-order"><span class="tab-num">Q</span>Qualifying order</button>
+              <button class="tab" role="tab" aria-selected="false" data-qview="grid" aria-controls="q-grid"><span class="tab-num">GR</span>Starting grid</button>
+            </div>
+            <button class="btn btn--small" data-show-grid>Show me the grid</button>
+          </div>
+          <div id="q-order" data-qpanel="order" role="tabpanel">
+            <div class="timing-wrap">
+              <table class="timing-table">
+                <thead><tr><th>Pos</th><th>Driver</th><th>Team</th><th>Best lap</th><th>Gap</th></tr></thead>
+                <tbody>
+                  {w.qualifying.results.map((r) => {
+                    const best = r.q3 ?? r.q2 ?? r.q1;
+                    const toSec = (t: string) => { const [m, s] = t.split(':'); return Number(m) * 60 + Number(s); };
+                    const pole = toSec(w.qualifying.results[0].q3!);
+                    return (
+                      <tr class:list={[{ 'is-out': !r.q3 }]}>
+                        <td class="pos">{r.pos}</td>
+                        <td><span class="team-pip" style={`background:${dTeam(r.driver).accent}`}></span>{dName(r.driver)}</td>
+                        <td class="muted">{dTeam(r.driver).name}</td>
+                        <td>{best}</td>
+                        <td>{r.pos === 1 ? 'POLE' : `+${(toSec(best) - pole).toFixed(3)}`}<span class="stage-out">{!r.q2 ? 'OUT Q1' : !r.q3 ? 'OUT Q2' : ''}</span></td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <div class="stages">
+              {w.qualifying.stages.map((s) => (
+                <details class="expander">
+                  <summary><span><span class="mono stage-id">{s.id}</span> What happened in {s.id}</span></summary>
+                  <div class="expander__body"><p>{s.summary}</p>{s.cutoff && <p class="mono small muted">Cut-off time: {s.cutoff}</p>}</div>
+                </details>
+              ))}
+            </div>
+            <p class="small muted">{w.event.sampleGridNote}</p>
+          </div>
+          <div id="q-grid" data-qpanel="grid" role="tabpanel" hidden>
+            <p class="grid-explain">This is the order they'll actually <strong>start</strong> the race in. It can differ from qualifying because of penalties.</p>
+            <svg class="grid-svg" viewBox="0 0 640 380" data-grid-svg role="img" aria-label="Illustrated starting grid"></svg>
+            <ul class="grid-notes">
+              {w.grid.entries.filter((e) => e.note).map((e) => (
+                <li><span class="label label--outline-cherry">Qualified P{e.qualified} → starts P{e.pos}</span> <strong>{dName(e.driver)}</strong>: {e.note}</li>
+              ))}
+            </ul>
+            <p class="stamp mono small"><span class={`label ${w.grid.status === 'final' ? 'label--ink' : 'label--outline-cherry'}`}>{statusLabel(w.grid.status)} grid</span> Updated <time datetime={w.grid.updated} data-local>{w.grid.updated}</time></p>
+          </div>
+        </div>
+        <div class="spoiler__cover"><div class="spoiler__chequer" aria-hidden="true"></div><p class="spoiler__msg">Your race debrief is waiting.</p><p class="small muted">Qualifying results are hidden.</p><button class="btn btn--small" data-reveal>Reveal qualifying</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Race -->
+  <section class="section now-sec now-sec--alt" id="race" data-pw-section="race">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">Sunday · {w.race.laps} laps</p><h2>The race</h2></div>
+        <p class="stamp mono"><span class={`label ${w.race.status === 'final' ? 'label--ink' : 'label--outline-cherry'}`}>{statusLabel(w.race.status)}</span> Updated <time datetime={w.race.updated} data-local>{w.race.updated}</time></p>
+      </div>
+      {w.race.status !== 'final' && <p class="small muted">Provisional means the stewards could still change something. We'll mark it final once the classification is confirmed.</p>}
+      <div class="spoiler" data-spoiler>
+        <div class="spoiler__content">
+          <div class="race-grid">
+            <div>
+              <svg class="podium" viewBox="0 0 420 230" role="img" aria-label={`Podium: 1st ${dName(podium[0].driver)}, 2nd ${dName(podium[1].driver)}, 3rd ${dName(podium[2].driver)}`}>
+                {[[podium[1], 30, 120, '2'], [podium[0], 150, 90, '1'], [podium[2], 270, 140, '3']].map(([r, x, y, n]: any) => (
+                  <g>
+                    <rect x={x} y={y} width="120" height={230 - y} fill={n === '1' ? '#A52D39' : n === '2' ? '#E6E3DF' : '#F1DCE0'} />
+                    <text x={x + 60} y={y + 34} text-anchor="middle" font-family="Playfair Display, serif" font-size="28" fill={n === '1' ? '#FAF7F2' : '#242424'}>{n}</text>
+                    <g transform={`translate(${x + 60} ${y - 14})`}><g transform="scale(1.6) translate(-13 -7)"><path d="M1 4.5h3l3-1.5h9l6 2.5h3v3h-3l-6 2.5h-9l-3-1.5h-3z" fill={dTeam(r.driver).accent} stroke="#242424" stroke-width=".4" /><rect x="3" y="0.5" width="5" height="3" rx="1" fill="#242424" /><rect x="3" y="10.5" width="5" height="3" rx="1" fill="#242424" /><rect x="17" y="1" width="4.5" height="2.6" rx="1" fill="#242424" /><rect x="17" y="10.4" width="4.5" height="2.6" rx="1" fill="#242424" /></g></g>
+                    <text x={x + 60} y={y + 58} text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill={n === '1' ? '#FAF7F2' : '#242424'}>{code(r.driver)}</text>
+                  </g>
+                ))}
+                {Array.from({ length: 14 }).map((_, i) => <rect x={150 + (i % 7) * 10} y={30 + Math.floor(i / 7) * 10} width="10" height="10" fill={(i + Math.floor(i / 7)) % 2 ? '#FAF7F2' : '#242424'} />)}
+              </svg>
+              <ol class="podium-names">
+                {podium.map((r) => <li><span class="mono">P{r.pos}</span> {dName(r.driver)} <span class="muted small">{dTeam(r.driver).name}</span></li>)}
+              </ol>
+            </div>
+            <aside class="moments">
+              <p class="kicker">Sarah's recap</p>
+              <h3>The race in three moments</h3>
+              <ol>
+                {w.threeMoments.map((m) => <li><span class="mono moment-lap">{m.lap}</span><strong>{m.title}</strong><p class="small">{m.text}</p></li>)}
+              </ol>
+            </aside>
+          </div>
+          <h3 class="class-h">Full classification</h3>
+          <p class="small muted">Tap a driver to read how their afternoon went.</p>
+          <div class="timing-wrap">
+            <table class="timing-table classification">
+              <thead><tr><th>Pos</th><th>Driver</th><th>Grid</th><th>+/−</th><th>Time / status</th><th>Pts</th></tr></thead>
+              <tbody>
+                {w.race.results.map((r, i) => {
+                  const delta = r.pos ? r.grid - r.pos : null;
+                  return (
+                    <>
+                      <tr class="cl-row">
+                        <td class="pos">{r.pos ?? 'DNF'}</td>
+                        <td><button class="cl-btn" aria-expanded="false" aria-controls={`story-${i}`} data-story={i}><span class="team-pip" style={`background:${dTeam(r.driver).accent}`}></span>{dName(r.driver)} <span class="cl-chev" aria-hidden="true">+</span></button>{r.penalty && <span class="label label--outline-cherry pen">Penalty</span>}</td>
+                        <td>{r.grid}</td>
+                        <td class:list={['delta', { up: delta && delta > 0, down: delta && delta < 0 }]}>{delta === null ? '—' : delta > 0 ? `▲${delta}` : delta < 0 ? `▼${-delta}` : '='}</td>
+                        <td>{r.gap}</td>
+                        <td>{r.points || ''}</td>
+                      </tr>
+                      <tr class="cl-story" id={`story-${i}`} hidden><td colspan="6"><div class="cl-story__in"><p>{r.story}</p>{r.penalty && <p class="small"><strong>Penalty:</strong> {r.penalty}</p>}<p class="mono small muted">Status: {r.status}</p></div></td></tr>
+                    </>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="spoiler__cover"><div class="spoiler__chequer" aria-hidden="true"></div><p class="spoiler__msg">Your race debrief is waiting.</p><p class="small muted">The podium, classification and recap are covered.</p><button class="btn btn--small" data-reveal>Reveal the race</button></div>
+      </div>
+      <p class="mono small muted sources">Based on: {w.sources.map((s, i) => <>{i > 0 && ' · '}<a href={s.url}>{s.label}</a></>)}</p>
+    </div>
+  </section>
+
+  <!-- Championship -->
+  <section class="section now-sec" id="championship" data-pw-section="championship">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="kicker">After round {w.championship.afterRound} · {w.championship.remainingRaces} races left</p><h2>Who's fighting for what?</h2></div>
+        <p class="stamp mono"><span class="label label--outline-cherry">{statusLabel(w.championship.status)}</span> Updated <time datetime={w.championship.updated} data-local>{w.championship.updated}</time></p>
+      </div>
+      <p class="muted" style="max-width:60ch">Not one giant table: the individual battles worth following, chosen by Sarah. The title fight matters, but so does the fight for sixth.</p>
+      <div class="tabs" role="tablist" aria-label="Championship">
+        <button class="tab" role="tab" aria-selected="true" data-ctab="drivers"><span class="tab-num">DRV</span>Drivers</button>
+        <button class="tab" role="tab" aria-selected="false" data-ctab="constructors"><span class="tab-num">CON</span>Constructors</button>
+      </div>
+      <div class="spoiler" data-spoiler>
+        <div class="spoiler__content">
+          <div class="battles" data-battles></div>
+          <details class="rules">
+            <summary class="small">Scoring rules used on this page</summary>
+            <ul class="small">{scoring.rules.map((r) => <li>{r}</li>)}</ul>
+          </details>
+        </div>
+        <div class="spoiler__cover"><div class="spoiler__chequer" aria-hidden="true"></div><p class="spoiler__msg">Your race debrief is waiting.</p><p class="small muted">Championship changes would give the result away.</p><button class="btn btn--small" data-reveal>Reveal the standings</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conversation -->
+  <section class="section now-sec now-sec--alt" id="conversation" data-pw-section="conversation">
+    <div class="wrap">
+      <p class="kicker">The Paddock Conversation</p>
+      <h2>What everyone's talking about</h2>
+      <p class="muted" style="max-width:62ch">Every card says what kind of story it is. Sarah's opinions live in the blush boxes. Rumours about people's private lives aren't part of this, ever.</p>
+      <div class="label-key">
+        {Object.entries(labelText).map(([k, v]) => <span class={`label news-${k}`}>{v}</span>)}
+      </div>
+      <div class="spoiler" data-spoiler>
+        <div class="spoiler__content">
+          <ul class="convo" role="list">
+            {w.conversation.map((c, i) => (
+              <li class="convo-card">
+                <div class="convo-card__top"><span class={`label news-${c.label}`}>{labelText[c.label]}</span><time class="mono small muted" datetime={c.date}>{c.date}</time></div>
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+                {c.sarah && <aside class="sarahs-take"><p>{c.sarah}</p></aside>}
+                {c.source && <p class="mono small muted">Source: <a href={c.source.url}>{c.source.label}</a></p>}
+                <button class="btn btn--ghost btn--small ctx-btn" aria-expanded="false" aria-controls={`ctx-${i}`} data-ctx>Wait, give me the context</button>
+                <dl class="ctx" id={`ctx-${i}`} hidden>
+                  <div><dt>What happened previously</dt><dd>{c.context.previously}</dd></div>
+                  <div><dt>Why it matters</dt><dd>{c.context.matters}</dd></div>
+                  <div><dt>What's still unresolved</dt><dd>{c.context.unresolved}</dd></div>
+                </dl>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="spoiler__cover"><div class="spoiler__chequer" aria-hidden="true"></div><p class="spoiler__msg">Your race debrief is waiting.</p><p class="small muted">Headlines can spoil the result.</p><button class="btn btn--small" data-reveal>Reveal the conversation</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Briefing modal -->
+  <dialog class="briefing" data-briefing aria-labelledby="briefing-title">
+    <div class="briefing__head">
+      <p class="mono" id="briefing-title">I missed the weekend · {w.event.name}</p>
+      <button class="briefing__close" data-briefing-close aria-label="Close briefing">×</button>
+    </div>
+    <svg class="briefing__track" viewBox="0 0 400 40" aria-hidden="true">
+      <path d="M20 20 H360" stroke="#CFCCC8" stroke-width="2" />
+      <path data-b-done d="M20 20 H360" stroke="#A52D39" stroke-width="2" stroke-dasharray="0 999" />
+      {[0, 1, 2, 3].map((i) => <circle data-b-cp={i} cx={20 + i * 113.3} cy="20" r="6" fill="#FAF7F2" stroke="#242424" stroke-width="1.5" />)}
+      <g transform="translate(368 6)">{Array.from({ length: 12 }).map((_, i) => <rect x={(i % 4) * 6} y={Math.floor(i / 4) * 6} width="6" height="6" fill={(i + Math.floor(i / 4)) % 2 ? '#FAF7F2' : '#242424'} />)}<rect x="-2" y="0" width="1.6" height="30" fill="#A52D39" /></g>
+      <g data-b-car transform="translate(20 20)"><g transform="translate(-13 -7)"><path d="M1 4.5h3l3-1.5h9l6 2.5h3v3h-3l-6 2.5h-9l-3-1.5h-3z" fill="#A52D39" /><rect x="3" y="0.5" width="5" height="3" rx="1" fill="#242424" /><rect x="3" y="10.5" width="5" height="3" rx="1" fill="#242424" /><rect x="17" y="1" width="4.5" height="2.6" rx="1" fill="#242424" /><rect x="17" y="10.4" width="4.5" height="2.6" rx="1" fill="#242424" /></g></g>
+    </svg>
+    <div class="briefing__slides" data-b-slides tabindex="0" aria-roledescription="carousel">
+      {w.briefing.map((s, i) => (
+        <section class="briefing__slide" aria-roledescription="slide" aria-label={`${i + 1} of 4: ${s.title}`}>
+          <p class="mono briefing__n">{String(i + 1).padStart(2, '0')} / 04</p>
+          <h2>{s.title}</h2>
+          <p>{s.text}</p>
+          <a href={s.link} class="text-btn" data-briefing-link>Read the fuller explanation →</a>
+        </section>
+      ))}
+    </div>
+    <div class="briefing__nav">
+      <button class="btn btn--ghost btn--small" data-b-prev>← Back</button>
+      <span class="mono small muted" data-b-count>1 / 4</span>
+      <button class="btn btn--small" data-b-next>Next →</button>
+    </div>
+    <div class="briefing__spoil" data-b-spoil hidden>
+      <div class="spoiler__chequer" aria-hidden="true"></div>
+      <p class="spoiler__msg">Your race debrief is waiting.</p>
+      <p class="small muted">This briefing includes results. Your spoiler switch is on.</p>
+      <button class="btn btn--small" data-b-reveal>Show me anyway</button>
+    </div>
+  </dialog>
+
+  <script type="application/json" data-now set:html={JSON.stringify(clientData)} />
+</Base>
+
+<style>
+  .now-head { padding-bottom: 20px; }
+  .now-tools { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 20px; }
+  .spoiler-switch { display: inline-flex; align-items: center; gap: 12px; background: var(--white); border: 1px solid var(--silver); border-radius: 999px; padding: 8px 16px 8px 8px; cursor: pointer; font: inherit; color: var(--ink); text-align: left; }
+  .spoiler-switch__track { width: 44px; height: 26px; border-radius: 999px; background: var(--silver-light); position: relative; transition: background .2s; flex: none; }
+  .spoiler-switch__knob { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--white); box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .25s var(--ease); background-image: conic-gradient(#242424 0 25%, #fff 0 50%, #242424 0 75%, #fff 0); background-size: 8px 8px; }
+  .spoiler-switch[aria-checked="true"] .spoiler-switch__track { background: var(--cherry); }
+  .spoiler-switch[aria-checked="true"] .spoiler-switch__knob { transform: translateX(18px); }
+
+  /* This weekend panel */
+  .tw { display: grid; grid-template-columns: auto 1fr auto; gap: 20px 28px; align-items: center; padding: 16px 20px; background: var(--white); border: 1px solid var(--silver); border-left: 4px solid var(--cherry); border-radius: var(--radius); box-shadow: inset 0 -3px 0 var(--pink); }
+  @media (max-width: 900px) { .tw { grid-template-columns: 1fr; } }
+  .tw__event { display: flex; align-items: center; gap: 14px; }
+  .tw__outline { width: 64px; height: 44px; flex: none; }
+  .tw__k { font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--cherry); margin: 0; }
+  .tw__name { font-family: var(--font-serif); font-size: 1.4rem; margin: 0; line-height: 1.2; }
+  .tw__event .small { margin: 0; }
+  .tw__phases { list-style: none; display: flex; gap: 0; padding: 0; margin: 0; font-size: .68rem; letter-spacing: .1em; text-transform: uppercase; justify-self: center; }
+  .tw__phases li { padding: 6px 10px; border: 1px solid var(--silver); color: var(--ink-soft); background: var(--ivory); }
+  .tw__phases li + li { border-left: 0; }
+  .tw__phases li:first-child { border-radius: 6px 0 0 6px; }
+  .tw__phases li:last-child { border-radius: 0 6px 6px 0; }
+  .tw__phases li.is-past { color: var(--ink); background: var(--pink-soft); }
+  .tw__phases li.is-now { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+  .tw__now { font-size: .92rem; max-width: 340px; }
+  .tw__now :global(p) { margin: 0; }
+  .tw__now :global(.tw-stamp) { font-family: var(--font-mono); font-size: .7rem; color: var(--ink-soft); margin-top: 4px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .tw__sessions { margin-top: 10px; }
+  .tw__sessions summary { cursor: pointer; color: var(--cherry); }
+  .tw__sessions ul { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; }
+  .tw__sessions :global(li) { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .now-sec { scroll-margin-top: 70px; }
+  .now-sec--alt { background: var(--ivory-deep); }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  .sec-head h2 { margin: 0; }
+  .stamp { display: flex; gap: 8px; align-items: center; font-size: .72rem; color: var(--ink-soft); margin: 0; flex-wrap: wrap; }
+
+  /* Spoiler cover */
+  .spoiler { position: relative; }
+  .spoiler__cover { display: none; }
+  :global(html.spoilers-hidden) .spoiler:not(.is-revealed) .spoiler__content { visibility: hidden; max-height: 260px; overflow: hidden; }
+  :global(html.spoilers-hidden) .spoiler:not(.is-revealed) .spoiler__cover, .spoiler.is-lifting .spoiler__cover { display: flex; }
+  .spoiler__cover, .briefing__spoil { position: absolute; inset: 0; z-index: 2; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; padding: 24px; background: var(--white); border: 1px solid var(--silver); border-radius: var(--radius); overflow: hidden; transition: transform .8s var(--ease), opacity .8s; }
+  .spoiler__chequer { position: absolute; left: 0; right: 0; top: 0; height: 28px; background: repeating-conic-gradient(#242424 0 25%, #FAF7F2 0 50%) 0 0 / 14px 14px; opacity: .9; }
+  .spoiler__chequer::after { content: ""; position: absolute; left: 0; right: 0; top: 28px; height: 4px; border-top: 1px solid var(--cherry); border-bottom: 1px solid var(--cherry); }
+  .spoiler__msg { font-family: var(--font-serif); font-size: 1.6rem; margin: 8px 0 0; }
+  .spoiler.is-lifting .spoiler__cover { transform: translateY(-110%) rotate(-2deg); opacity: 0; }
+
+  .view-tabs { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+  .timing-wrap { overflow-x: auto; background: var(--white); border: 1px solid var(--silver-light); border-radius: var(--radius); padding: 6px 12px; }
+  .timing-table .pos { font-weight: 600; width: 44px; }
+  .timing-table tr.is-out td { color: var(--ink-soft); }
+  .team-pip { display: inline-block; width: 4px; height: 14px; border-radius: 2px; margin-right: 10px; vertical-align: -2px; }
+  .stage-out { margin-left: 10px; font-size: .62rem; color: var(--cherry); letter-spacing: .08em; }
+  .stages { margin: 20px 0; }
+  .stages summary { font-size: 1.1rem !important; }
+  .stage-id { display: inline-grid; place-items: center; background: var(--ink); color: var(--ivory); border-radius: 4px; padding: 2px 6px; margin-right: 8px; font-size: .75rem; }
+  .grid-explain { max-width: 60ch; }
+  .grid-svg { width: 100%; height: auto; display: block; background: #2C2B2A; border-radius: var(--radius); }
+  .grid-notes { list-style: none; padding: 0; margin: 14px 0; }
+  .grid-notes li { margin-bottom: 8px; font-size: .95rem; }
+
+  .race-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+  @media (max-width: 860px) { .race-grid { grid-template-columns: 1fr; } }
+  .podium { width: 100%; max-width: 460px; height: auto; display: block; }
+  .podium-names { list-style: none; padding: 0; margin: 12px 0 0; }
+  .podium-names li { padding: 6px 0; border-bottom: 1px solid var(--silver-light); }
+  .podium-names .mono { color: var(--cherry); margin-right: 8px; }
+  .moments { background: var(--white); border-radius: var(--radius); padding: 20px 22px; border: 1px solid var(--silver-light); }
+  .moments ol { list-style: none; padding: 0; margin: 0; counter-reset: m; }
+  .moments li { padding: 12px 0 0; border-top: 1px solid var(--silver-light); margin-top: 12px; }
+  .moments li:first-child { border-top: 0; margin-top: 0; }
+  .moment-lap { display: inline-block; background: var(--pink); color: var(--cherry-dark); font-size: .68rem; padding: 2px 8px; border-radius: 4px; margin-right: 8px; }
+  .moments p { margin: .4em 0 0; }
+  .class-h { margin-top: 40px; }
+  .cl-btn { all: unset; cursor: pointer; display: inline-flex; align-items: center; }
+  .cl-btn:focus-visible { outline: 2px solid var(--cherry); outline-offset: 2px; }
+  .cl-btn:hover { color: var(--cherry); }
+  .cl-chev { margin-left: 8px; color: var(--cherry); transition: transform .2s; }
+  .cl-btn[aria-expanded="true"] .cl-chev { transform: rotate(45deg); }
+  .pen { margin-left: 8px; font-size: .58rem; }
+  .delta.up { color: #2E7D4F; }
+  .delta.down { color: var(--cherry); }
+  .cl-story td { background: var(--pink-soft); }
+  .cl-story__in { font-family: var(--font-sans); font-size: .95rem; padding: 4px 4px; max-width: 70ch; }
+  .cl-story__in p { margin: .2em 0 .5em; }
+  .sources { margin-top: 16px; }
+
+  .battles { display: grid; gap: 20px; margin-top: 20px; }
+  .battles :global(.battle) { background: var(--white); border: 1px solid var(--silver-light); border-radius: var(--radius); padding: 20px 22px; }
+  .battles :global(.battle.is-spot) { border-color: var(--cherry); box-shadow: 0 0 0 3px var(--pink); }
+  .battles :global(.battle__top) { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+  .battles :global(.battle__title) { font-family: var(--font-serif); font-size: 1.4rem; margin: 0; }
+  .battles :global(.battle__gap) { font-family: var(--font-mono); font-size: .8rem; }
+  .battles :global(.battle__gap strong) { font-size: 1.3rem; color: var(--cherry); }
+  .battles :global(.lanes) { width: 100%; height: auto; display: block; margin: 10px 0; }
+  .battles :global(.battle__note) { font-weight: 500; }
+  .battles :global(.battle__facts) { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 20px; font-size: .9rem; margin: 10px 0; }
+  .battles :global(.battle__facts span) { display: block; font-family: var(--font-mono); font-size: .64rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+  .battles :global(.calc) { margin-top: 12px; border-top: 1px solid var(--silver-light); padding-top: 10px; }
+  .battles :global(.calc summary) { cursor: pointer; color: var(--cherry); font-weight: 500; }
+  .battles :global(.calc__grid) { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+  .battles :global(.calc label) { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: .92rem; background: var(--ivory); padding: 8px 10px; border-radius: 8px; }
+  .battles :global(.calc select) { font: 500 .9rem var(--font-mono); padding: 4px 6px; border-radius: 6px; border: 1px solid var(--silver); background: var(--white); }
+  .battles :global(.calc__out) { background: var(--ink); color: var(--ivory); border-radius: 10px; padding: 12px 14px; font-family: var(--font-mono); font-size: .82rem; }
+  .battles :global(.calc__out p) { margin: 0 0 4px; }
+  .battles :global(.calc__rules) { font-size: .82rem; color: var(--ink-soft); }
+  .battles :global(.calc__rules ul) { margin: 4px 0; padding-left: 1.1em; }
+  .rules { margin-top: 16px; }
+  .rules summary { cursor: pointer; color: var(--cherry); }
+
+  .label-key { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 20px; }
+  :global(.news-official) { background: var(--ink) !important; color: var(--ivory) !important; border-color: var(--ink) !important; }
+  :global(.news-reported) { border-color: var(--ink) !important; color: var(--ink) !important; }
+  :global(.news-opinion) { background: var(--pink) !important; border-color: var(--pink) !important; color: var(--cherry-dark) !important; }
+  :global(.news-unconfirmed) { border-style: dashed !important; color: var(--ink-soft) !important; }
+  .convo { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; }
+  @media (max-width: 420px) { .convo { grid-template-columns: 1fr; } }
+  .convo-card { background: var(--white); border: 1px solid var(--silver-light); border-radius: var(--radius); padding: 20px 22px; display: flex; flex-direction: column; }
+  .convo-card__top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .convo-card h3 { font-size: 1.3rem; }
+  .convo-card .sarahs-take { margin: 8px 0 14px; }
+  .ctx-btn { align-self: flex-start; margin-top: auto; }
+  .ctx { margin: 14px 0 0; padding: 14px; background: var(--ivory); border-radius: 10px; font-size: .92rem; }
+  .ctx div + div { margin-top: 10px; }
+  .ctx dt { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--cherry); }
+  .ctx dd { margin: 2px 0 0; }
+
+  .briefing { border: 0; padding: 0; width: min(560px, calc(100vw - 24px)); border-radius: 16px; background: var(--ivory); color: var(--ink); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .5); overflow: hidden; }
+  .briefing::backdrop { background: rgba(36, 36, 36, .5); }
+  .briefing__head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: var(--ink); color: var(--ivory); }
+  .briefing__head p { margin: 0; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+  .briefing__close { background: none; border: 0; color: var(--ivory); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+  .briefing__track { width: 100%; height: 48px; display: block; padding: 4px 16px 0; overflow: visible; }
+  .briefing__slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .briefing__slides::-webkit-scrollbar { display: none; }
+  .briefing__slide { flex: 0 0 100%; scroll-snap-align: start; padding: 12px 28px 8px; min-height: 220px; }
+  .briefing__n { color: var(--cherry); font-size: .72rem; }
+  .briefing__nav { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px 18px; }
+  .briefing__spoil { top: 56px; border-radius: 0; border: 0; }
+  .briefing { position: fixed; }
+</style>
+
+<script>
+  import { carGroup, motionOK, chequeredFlourish, easeInOut } from '../scripts/motion';
+  const { w, people, scoring } = JSON.parse(document.querySelector('[data-now]')!.textContent!);
+  const driver: Record<string, any> = Object.fromEntries(people.drivers.map((d: any) => [d.slug, d]));
+  const team: Record<string, any> = Object.fromEntries(people.teams.map((t: any) => [t.slug, t]));
+  const html = document.documentElement;
+
+  /* ---------- Local times ---------- */
+  const fmtTime = (iso: string, opts: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) => new Date(iso).toLocaleString(undefined, opts);
+  document.querySelectorAll<HTMLTimeElement>('time[data-local]').forEach((t) => (t.textContent = fmtTime(t.dateTime)));
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+  /* ---------- This weekend panel ---------- */
+  // ?now=2026-11-21T10:00:00Z lets Sarah preview the panel at any point in the weekend.
+  const qp = new URLSearchParams(location.search).get('now');
+  const now = qp ? new Date(qp) : new Date();
+  const sessions = w.sessions.map((s: any) => ({ ...s, t: new Date(s.start) }));
+  const phaseOf = (id: string) => (id.startsWith('fp') ? 'practice' : id === 'quali' ? 'qualifying' : 'race');
+  const upcoming = sessions.find((s: any) => s.t > now);
+  const lastDone = [...sessions].reverse().find((s: any) => s.t <= now);
+  const raceStart = sessions.find((s: any) => s.id === 'race').t;
+  let phase: string;
+  if (!lastDone) phase = 'before';
+  else if (!upcoming && now.getTime() - raceStart.getTime() > 3 * 3600e3) phase = 'debrief';
+  else phase = phaseOf((upcoming && upcoming.t.toDateString() === now.toDateString() ? upcoming : lastDone).id);
+  const order = ['practice', 'qualifying', 'race', 'debrief'];
+  document.querySelectorAll<HTMLElement>('[data-phase]').forEach((li) => {
+    const i = order.indexOf(li.dataset.phase!), p = order.indexOf(phase);
+    li.classList.toggle('is-now', i === p);
+    li.classList.toggle('is-past', p > i);
+    if (i === p) li.setAttribute('aria-current', 'step');
+  });
+  const twNow = document.querySelector<HTMLElement>('[data-tw-now]')!;
+  const statusTag = (s: string) => `<span class="label ${s === 'final' ? 'label--ink' : 'label--outline-cherry'}">${s === 'final' ? 'Final' : 'Provisional'}</span>`;
+  function renderTw() {
+    const hidden = html.classList.contains('spoilers-hidden');
+    if (upcoming && (phase !== 'debrief')) {
+      const prev = lastDone ? `<p class="small muted" style="margin-top:6px">Latest: ${lastDone.name}${hidden ? ' (result hidden)' : ` · ${lastDone.summary}`}</p>` : '';
+      twNow.innerHTML = `<p><strong>Next: ${upcoming.name}</strong></p><p class="tw-stamp">Starts ${fmtTime(upcoming.start)} · your time (${tz})</p>${prev}`;
+    } else if (lastDone) {
+      const nx = w.next ? `<p class="small muted" style="margin-top:6px">Next up: ${w.next.name}, from ${fmtTime(w.next.firstSession, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })} your time</p>` : '';
+      twNow.innerHTML = `<p><strong>${lastDone.name}:</strong> ${hidden ? 'result hidden by your spoiler switch.' : lastDone.summary}</p><p class="tw-stamp">${statusTag(lastDone.status)} Updated ${fmtTime(lastDone.updated)}</p>${nx}`;
+    }
+  }
+  document.querySelector('[data-tw-sessions]')!.innerHTML = sessions.map((s: any) => `<li><span style="min-width:120px">${s.name}</span><span>${fmtTime(s.start)}</span><span>${s.t <= now ? statusTag(s.status) : '<span class="label">Scheduled</span>'}</span></li>`).join('') + `<li class="muted">Times shown in ${tz}.</li>`;
+
+  /* ---------- Spoiler switch ---------- */
+  const sw = document.querySelector<HTMLButtonElement>('[data-spoiler-switch]')!;
+  const swState = document.querySelector('[data-spoiler-state]')!;
+  const applySpoilers = (on: boolean) => {
+    html.classList.toggle('spoilers-hidden', on);
+    sw.setAttribute('aria-checked', String(on));
+    swState.textContent = on ? 'Results hidden' : 'Results visible';
+    document.querySelectorAll<HTMLElement>('[data-spoiler]').forEach((s) => {
+      if (on) s.classList.remove('is-revealed');
+      s.querySelector('.spoiler__content')!.setAttribute('aria-hidden', String(on && !s.classList.contains('is-revealed')));
+    });
+    renderTw();
+  };
+  let spoilOn = false;
+  try { spoilOn = localStorage.getItem('spoilers-hidden') === '1'; } catch {}
+  applySpoilers(spoilOn);
+  sw.addEventListener('click', () => {
+    spoilOn = !spoilOn;
+    try { localStorage.setItem('spoilers-hidden', spoilOn ? '1' : '0'); } catch {}
+    applySpoilers(spoilOn);
+  });
+  const onReveal: Array<(el: HTMLElement) => void> = [];
+  document.querySelectorAll<HTMLButtonElement>('[data-reveal]').forEach((b) => b.addEventListener('click', () => {
+    const s = b.closest<HTMLElement>('[data-spoiler]')!;
+    s.classList.add('is-revealed', 'is-lifting');
+    s.querySelector('.spoiler__content')!.setAttribute('aria-hidden', 'false');
+    setTimeout(() => s.classList.remove('is-lifting'), motionOK() ? 850 : 0);
+    onReveal.forEach((f) => f(s));
+  }));
+  const isVisible = (el: Element) => !html.classList.contains('spoilers-hidden') || !!el.closest('.is-revealed');
+
+  /* ---------- Qualifying views & illustrated grid ---------- */
+  const gridSvg = document.querySelector<SVGSVGElement>('[data-grid-svg]')!;
+  const slot = (p: number) => ({ x: 560 - Math.floor((p - 1) / 2) * 88 - ((p - 1) % 2) * 44, y: (p - 1) % 2 === 0 ? 110 : 250 });
+  const qPos: Record<string, number> = Object.fromEntries(w.qualifying.results.map((r: any) => [r.driver, r.pos]));
+  let gridHTML = `<path d="M600 40 V340" stroke="#FAF7F2" stroke-width="3" stroke-dasharray="8 8"/><text x="606" y="30" font-family="JetBrains Mono, monospace" font-size="11" fill="#FAF7F2">START</text>`;
+  for (let p = 1; p <= w.grid.entries.length; p++) { const s = slot(p); gridHTML += `<path d="M${s.x + 24} ${s.y - 20} h-14 M${s.x + 24} ${s.y + 20} h-14 M${s.x + 24} ${s.y - 20} v40" stroke="#FAF7F2" stroke-width="2" fill="none" opacity=".6"/>`; }
+  w.grid.entries.forEach((e: any) => {
+    const d = driver[e.driver], t = team[d.team];
+    const code = d.name.split(' ')[1].slice(0, 3).toUpperCase();
+    gridHTML += `<g data-gcar="${e.driver}" data-from="${e.qualified}" data-to="${e.pos}"><g>${carGroup(t.accent === '#242424' ? '#5A5655' : t.accent, '#111', 1.7)}</g><rect x="-24" y="-44" width="48" height="18" rx="3" fill="${e.note ? '#A52D39' : '#FAF7F2'}"/><text y="-31" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600" fill="${e.note ? '#FAF7F2' : '#242424'}">P${e.pos} ${code}</text>${e.note ? `<text y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#F1DCE0">QUALI P${e.qualified}</text>` : ''}</g>`;
+  });
+  gridSvg.innerHTML = gridHTML;
+  const gcars = [...gridSvg.querySelectorAll<SVGGElement>('[data-gcar]')];
+  const placeG = (g: SVGGElement, p: number) => { const s = slot(p); g.setAttribute('transform', `translate(${s.x} ${s.y})`); };
+  gcars.forEach((g) => placeG(g, Number(g.dataset.to)));
+  function animateGrid() {
+    // Cars start in qualifying order, then shuffle into their real grid slots (penalties visible)
+    if (!motionOK()) { gcars.forEach((g) => placeG(g, Number(g.dataset.to))); return; }
+    const t0 = performance.now(), dur = 1400;
+    gcars.forEach((g) => placeG(g, Number(g.dataset.from)));
+    const step = (now: number) => {
+      const k = easeInOut(Math.min(1, Math.max(0, (now - t0 - 400) / dur)));
+      gcars.forEach((g) => {
+        const a = slot(Number(g.dataset.from)), b = slot(Number(g.dataset.to));
+        g.setAttribute('transform', `translate(${a.x + (b.x - a.x) * k} ${a.y + (b.y - a.y) * k})`);
+      });
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  const qTabs = [...document.querySelectorAll<HTMLButtonElement>('[data-qview]')];
+  const showQ = (v: string) => {
+    qTabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.qview === v)));
+    document.querySelectorAll<HTMLElement>('[data-qpanel]').forEach((p) => (p.hidden = p.dataset.qpanel !== v));
+    if (v === 'grid') animateGrid();
+  };
+  qTabs.forEach((t) => t.addEventListener('click', () => showQ(t.dataset.qview!)));
+  document.querySelector('[data-show-grid]')!.addEventListener('click', () => showQ('grid'));
+
+  /* ---------- Classification stories ---------- */
+  document.querySelectorAll<HTMLButtonElement>('[data-story]').forEach((b) => b.addEventListener('click', () => {
+    const row = document.getElementById(b.getAttribute('aria-controls')!)!;
+    const open = row.hidden;
+    row.hidden = !open;
+    b.setAttribute('aria-expanded', String(open));
+  }));
+
+  /* ---------- Championship battles ---------- */
+  const battlesEl = document.querySelector<HTMLElement>('[data-battles]')!;
+  const nameOf = (type: string, id: string) => (type === 'drivers' ? driver[id].name : team[id].name);
+  const colorOf = (type: string, id: string) => { const c = type === 'drivers' ? team[driver[id].team].accent : team[id].accent; return c; };
+  const standings = (type: string, which: 'before' | 'after') => Object.entries(w.championship[type][which] as Record<string, number>).sort((a, b) => b[1] - a[1]);
+  const posIn = (type: string, which: 'before' | 'after', id: string) => standings(type, which).findIndex(([k]) => k === id) + 1;
+  const pts = scoring.race as number[];
+  const posOptions = Array.from({ length: 10 }, (_, i) => `<option value="${i + 1}">P${i + 1} · ${pts[i]} pts</option>`).join('') + '<option value="0">P11+ / DNF · 0 pts</option>';
+
+  function lanesSVG(type: string, ids: string[]) {
+    const vals = ids.flatMap((id) => [w.championship[type].before[id], w.championship[type].after[id]]);
+    const lo = Math.min(...vals), hi = Math.max(...vals), pad = Math.max(6, (hi - lo) * 0.15);
+    const W = 640, L = 150, R = 30, laneH = 46;
+    const x = (v: number) => L + ((v - (lo - pad)) / (hi + pad - (lo - pad))) * (W - L - R);
+    const H = ids.length * laneH + 26;
+    let s = `<svg class="lanes" viewBox="0 0 ${W} ${H}" role="img" aria-label="${ids.map((id) => `${nameOf(type, id)}: ${w.championship[type].after[id]} points`).join(', ')}">`;
+    ids.forEach((id, i) => {
+      const y = 18 + i * laneH + laneH / 2;
+      const col = colorOf(type, id);
+      s += `<line x1="${L}" x2="${W - R}" y1="${y + 12}" y2="${y + 12}" stroke="#E6E3DF" stroke-width="2"/><line x1="${L}" x2="${W - R}" y1="${y - 12}" y2="${y - 12}" stroke="#E6E3DF" stroke-width="1" stroke-dasharray="4 6"/>`;
+      s += `<text x="0" y="${y + 4}" font-family="DM Sans, sans-serif" font-size="13" fill="#242424">${nameOf(type, id)}</text>`;
+      s += `<g data-lane-car="${id}" data-from="${x(w.championship[type].before[id])}" data-to="${x(w.championship[type].after[id])}" data-y="${y}" transform="translate(${x(w.championship[type].after[id])} ${y})">${carGroup(col === '#242424' ? '#3a3a3a' : col, '#111', 1.4)}<text y="-16" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#242424" data-lane-pts>${w.championship[type].after[id]}</text></g>`;
+    });
+    s += `<text x="${W - R}" y="${H - 2}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#5A5655">SPACED BY POINTS →</text></svg>`;
+    return s;
+  }
+
+  function battleHTML(b: any, idx: number) {
+    const { type, ids } = b;
+    const after = w.championship[type].after, before = w.championship[type].before;
+    const sorted = [...ids].sort((a: string, c: string) => after[c] - after[a]);
+    const gapA = after[sorted[0]] - after[sorted[1]];
+    const sortedB = [...ids].sort((a: string, c: string) => before[c] - before[a]);
+    const gapB = Math.abs(before[sortedB[0]] - before[sortedB[1]]);
+    const swapped = sortedB[0] !== sorted[0];
+    const note = swapped ? `They swapped places this weekend: ${nameOf(type, sorted[0])} is now ahead.` : gapA < gapB ? `The gap narrowed this weekend: ${gapB} → ${gapA} points.` : gapA > gapB ? `The gap grew this weekend: ${gapB} → ${gapA} points.` : `No change in the gap this weekend.`;
+    const chaser = sorted[sorted.length - 1];
+    const leader = sorted[0];
+    const leaderPos = posIn(type, 'after', leader);
+    const above = standings(type, 'after')[leaderPos - 2];
+    const remaining = w.championship.remainingRaces;
+    const perEntity = type === 'drivers' ? pts[0] : pts[0] + pts[1];
+    const moves = ids.map((id: string) => `${nameOf(type, id)} +${after[id] - before[id]}`).join(' · ');
+    const reach = above ? `${nameOf(type, leader)} is ${above[1] - after[leader]} pts behind P${leaderPos - 1} (${nameOf(type, above[0])}).` : `${nameOf(type, leader)} leads the championship.`;
+    const calcRows = type === 'drivers'
+      ? ids.map((id: string) => `<label>${nameOf(type, id)} <select data-calc="${id}">${posOptions}</select></label>`).join('')
+      : ids.flatMap((tid: string) => team[tid].drivers.map((d: string) => `<label>${driver[d].name} <span class="mono small muted">${team[tid].name}</span><select data-calc="${d}" data-team="${tid}">${posOptions}</select></label>`)).join('');
+    return `<article class="battle ${b.spotlight ? 'is-spot' : ''}" data-battle="${idx}" data-type="${type}">
+      <div class="battle__top"><div>${b.spotlight ? '<span class="label label--start">Sarah\'s spotlight</span> ' : ''}<span class="label">${type === 'drivers' ? 'Drivers' : 'Constructors'} · for ${b.for}</span><h3 class="battle__title">${b.title}</h3></div>
+      <p class="battle__gap">Gap <strong>${gapA}</strong> pts</p></div>
+      ${lanesSVG(type, sorted)}
+      <p class="battle__note" data-gap-note>${note}</p>
+      <div class="battle__facts">
+        <div><span>Recent movement (this weekend)</span>${moves}</div>
+        <div><span>Next position within reach</span>${reach}</div>
+        <div><span>Still available</span>${remaining} races · up to ${remaining * perEntity} pts each</div>
+      </div>
+      ${b.sarahNote ? `<aside class="sarahs-take"><p>${b.sarahNote}</p></aside>` : ''}
+      <details class="calc">
+        <summary>How could this change? <span class="label" style="margin-left:6px">Scenario</span></summary>
+        <p class="small">Pick hypothetical finishing positions at the next race and watch the points recalculate.</p>
+        <div class="calc__grid">${calcRows}</div>
+        <div class="calc__out" data-calc-out aria-live="polite"></div>
+        <div class="calc__rules"><strong>Scoring used:</strong> ${pts.join(', ')} for P1–P10.<ul>${scoring.assumptions.map((a: string) => `<li>${a}</li>`).join('')}</ul></div>
+      </details>
+    </article>`;
+  }
+
+  function wireCalc(el: HTMLElement, b: any) {
+    const { type, ids } = b;
+    const out = el.querySelector<HTMLElement>('[data-calc-out]')!;
+    const selects = [...el.querySelectorAll<HTMLSelectElement>('[data-calc]')];
+    // sensible defaults: keep current order
+    selects.forEach((s, i) => (s.value = String(Math.min(10, i + 1))));
+    const run = () => {
+      const add: Record<string, number> = {};
+      selects.forEach((s) => {
+        const p = Number(s.value);
+        const key = type === 'drivers' ? s.dataset.calc! : s.dataset.team!;
+        add[key] = (add[key] || 0) + (p ? pts[p - 1] : 0);
+      });
+      const taken = selects.map((s) => s.value).filter((v) => v !== '0');
+      const clash = new Set(taken).size !== taken.length;
+      const res = ids.map((id: string) => ({ id, total: w.championship[type].after[id] + (add[id] || 0), add: add[id] || 0 })).sort((a: any, c: any) => c.total - a.total);
+      const gap = res[0].total - res[1].total;
+      out.innerHTML = `${res.map((r: any, i: number) => `<p>${i + 1}. ${nameOf(type, r.id)}: ${w.championship[type].after[r.id]} + ${r.add} = <strong>${r.total}</strong></p>`).join('')}<p style="color:#F1DCE0">→ Gap would be ${gap} pts${gap === 0 ? ' (level!)' : ''}, with ${w.championship.remainingRaces - 1} races left after that.</p>${clash ? '<p style="color:#F1DCE0">Two cars can\'t finish in the same position. Pick different places.</p>' : ''}<p style="opacity:.7">SCENARIO ONLY · NOT A PREDICTION</p>`;
+    };
+    selects.forEach((s) => s.addEventListener('change', run));
+    run();
+  }
+
+  const animated = new Set<string>();
+  function animateLanes(scope: HTMLElement) {
+    if (!isVisible(scope)) return;
+    scope.querySelectorAll<SVGGElement>('[data-lane-car]').forEach((g) => {
+      const key = g.closest('[data-battle]')!.getAttribute('data-battle') + ':' + g.dataset.laneCar + ':' + g.closest('[data-type]')!.getAttribute('data-type');
+      if (animated.has(key)) return;
+      animated.add(key);
+      const from = Number(g.dataset.from), to = Number(g.dataset.to), y = Number(g.dataset.y);
+      if (!motionOK()) return;
+      const t0 = performance.now();
+      const step = (n: number) => {
+        const k = easeInOut(Math.min(1, (n - t0) / 1300));
+        g.setAttribute('transform', `translate(${from + (to - from) * k} ${y})`);
+        if (k < 1) requestAnimationFrame(step);
+      };
+      g.setAttribute('transform', `translate(${from} ${y})`);
+      setTimeout(() => requestAnimationFrame(step), 250);
+    });
+  }
+  function renderBattles(type: string) {
+    const list = w.championship.battles.map((b: any, i: number) => ({ b, i })).filter(({ b }: any) => b.type === type);
+    battlesEl.innerHTML = list.map(({ b, i }: any) => battleHTML(b, i)).join('');
+    list.forEach(({ b, i }: any) => wireCalc(battlesEl.querySelector(`[data-battle="${i}"]`)!, b));
+    observeBattles();
+  }
+  let io: IntersectionObserver | null = null;
+  function observeBattles() {
+    io?.disconnect();
+    io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) animateLanes(e.target as HTMLElement); }), { threshold: 0.4 });
+    battlesEl.querySelectorAll('[data-battle]').forEach((b) => io!.observe(b));
+  }
+  const cTabs = [...document.querySelectorAll<HTMLButtonElement>('[data-ctab]')];
+  cTabs.forEach((t) => t.addEventListener('click', () => { cTabs.forEach((x) => x.setAttribute('aria-selected', String(x === t))); renderBattles(t.dataset.ctab!); }));
+  renderBattles('drivers');
+  onReveal.push((s) => { if (s.contains(battlesEl)) battlesEl.querySelectorAll<HTMLElement>('[data-battle]').forEach((b) => animateLanes(b)); });
+
+  /* ---------- Context buttons ---------- */
+  document.querySelectorAll<HTMLButtonElement>('[data-ctx]').forEach((b) => b.addEventListener('click', () => {
+    const el = document.getElementById(b.getAttribute('aria-controls')!)!;
+    el.hidden = !el.hidden;
+    b.setAttribute('aria-expanded', String(!el.hidden));
+    b.textContent = el.hidden ? 'Wait, give me the context' : 'Got it, hide the context';
+  }));
+
+  /* ---------- I missed the weekend ---------- */
+  const dlg = document.querySelector<HTMLDialogElement>('[data-briefing]')!;
+  const slides = dlg.querySelector<HTMLElement>('[data-b-slides]')!;
+  const bcar = dlg.querySelector<SVGGElement>('[data-b-car]')!;
+  const bdone = dlg.querySelector<SVGPathElement>('[data-b-done]')!;
+  const count = dlg.querySelector('[data-b-count]')!;
+  const prev = dlg.querySelector<HTMLButtonElement>('[data-b-prev]')!;
+  const next = dlg.querySelector<HTMLButtonElement>('[data-b-next]')!;
+  const spoil = dlg.querySelector<HTMLElement>('[data-b-spoil]')!;
+  let cur = 0, carX = 20, finished = false;
+  const N = 4;
+  const cpX = (i: number) => 20 + i * 113.3;
+  function moveCar(to: number) {
+    const from = carX;
+    if (!motionOK()) { carX = to; bcar.setAttribute('transform', `translate(${to} 20)`); bdone.setAttribute('stroke-dasharray', `${to - 20} 999`); return; }
+    const t0 = performance.now();
+    const step = (n: number) => {
+      const k = easeInOut(Math.min(1, (n - t0) / 600));
+      carX = from + (to - from) * k;
+      bcar.setAttribute('transform', `translate(${carX} 20)`);
+      bdone.setAttribute('stroke-dasharray', `${carX - 20} 999`);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  function go(i: number, scroll = true) {
+    cur = Math.max(0, Math.min(N - 1, i));
+    if (scroll) slides.scrollTo({ left: cur * slides.clientWidth, behavior: motionOK() ? 'smooth' : 'auto' });
+    count.textContent = `${cur + 1} / ${N}`;
+    prev.disabled = cur === 0;
+    next.textContent = cur === N - 1 ? 'Finish 🏁' : 'Next →';
+    dlg.querySelectorAll<SVGCircleElement>('[data-b-cp]').forEach((c) => c.setAttribute('fill', Number(c.dataset.bCp) <= cur ? '#A52D39' : '#FAF7F2'));
+    moveCar(cpX(cur));
+  }
+  let scrollT: number | undefined;
+  slides.addEventListener('scroll', () => { clearTimeout(scrollT); scrollT = window.setTimeout(() => { const i = Math.round(slides.scrollLeft / slides.clientWidth); if (i !== cur) go(i, false); }, 80); });
+  prev.addEventListener('click', () => go(cur - 1));
+  next.addEventListener('click', () => {
+    if (cur === N - 1) {
+      moveCar(368);
+      if (!finished) { finished = true; setTimeout(() => chequeredFlourish('All caught up!'), 500); }
+      setTimeout(() => dlg.close(), motionOK() ? 1400 : 0);
+    } else go(cur + 1);
+  });
+  slides.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+  dlg.querySelectorAll('[data-briefing-link]').forEach((a) => a.addEventListener('click', () => dlg.close()));
+  document.querySelector('[data-briefing-open]')!.addEventListener('click', () => {
+    spoil.hidden = !html.classList.contains('spoilers-hidden');
+    dlg.showModal();
+    carX = 20; go(0);
+  });
+  dlg.querySelector('[data-b-reveal]')!.addEventListener('click', () => { spoil.hidden = true; slides.focus(); });
+  dlg.querySelector('[data-briefing-close]')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+</script>

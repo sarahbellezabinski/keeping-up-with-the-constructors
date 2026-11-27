@@ -1,0 +1,10 @@
+---
+/** A tiny car moving along a fine line above the article text. */
+interface Props { target?: string }
+const { target = '[data-read-target]' } = Astro.props;
+---
+<div class="read-progress" data-read-progress={target} aria-hidden="true">
+  <div class="read-progress__line"></div>
+  <div class="read-progress__done"></div>
+  <div class="read-progress__car"></div>
+</div>

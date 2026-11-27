@@ -1,0 +1,125 @@
+---
+/**
+ * Small original spot illustrations for topic cards.
+ * kind: tyres | pitboard | flag | grid | stopwatch | points | flags | pitlane | weekend | circuit
+ */
+interface Props { kind: string; size?: number }
+const { kind, size = 120 } = Astro.props;
+const C = '#A52D39', I = '#242424', P = '#F1DCE0', S = '#CFCCC8', V = '#FAF7F2';
+---
+<svg class="spot" viewBox="0 0 120 120" width={size} height={size} aria-hidden="true">
+  {kind === 'tyres' && (
+    <g>
+      <ellipse cx="60" cy="100" rx="40" ry="6" fill={P} />
+      {[0, 1, 2].map((i) => (
+        <g transform={`translate(0 ${-i * 22})`}>
+          <ellipse cx="60" cy="92" rx="34" ry="10" fill={I} />
+          <rect x="26" y="78" width="68" height="14" fill={I} />
+          <ellipse cx="60" cy="78" rx="34" ry="10" fill="#333" />
+          <ellipse cx="60" cy="78" rx="26" ry="7" fill="none" stroke={i === 0 ? '#F4F2EE' : i === 1 ? '#E8B92E' : '#D63A45'} stroke-width="2" />
+          <ellipse cx="60" cy="78" rx="12" ry="3.4" fill={S} />
+        </g>
+      ))}
+    </g>
+  )}
+  {kind === 'pitboard' && (
+    <g>
+      <rect x="56" y="70" width="6" height="44" fill={S} />
+      <rect x="18" y="14" width="84" height="62" rx="4" fill={I} />
+      <rect x="22" y="18" width="76" height="54" rx="2" fill="none" stroke={V} stroke-opacity=".25" />
+      <text x="30" y="36" fill={V} font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">P3</text>
+      <text x="70" y="36" fill={C} font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">+1.2</text>
+      <text x="30" y="60" fill={P} font-family="JetBrains Mono, monospace" font-size="16" font-weight="600">BOX</text>
+      <text x="78" y="60" fill={V} font-family="JetBrains Mono, monospace" font-size="9">L23</text>
+    </g>
+  )}
+  {kind === 'flag' && (
+    <g>
+      <ellipse cx="44" cy="108" rx="22" ry="4" fill={P} />
+      <rect x="28" y="12" width="4" height="96" rx="2" fill={C} />
+      <path d="M32 16 C50 8 66 26 96 16 L96 66 C66 76 50 58 32 66 Z" fill={V} stroke={I} stroke-width="1.5" />
+      <clipPath id="flagclip"><path d="M32 16 C50 8 66 26 96 16 L96 66 C66 76 50 58 32 66 Z" /></clipPath>
+      <g clip-path="url(#flagclip)">
+        {Array.from({ length: 30 }).map((_, n) => {
+          const r = Math.floor(n / 6), c = n % 6;
+          return (r + c) % 2 === 0 ? <rect x={32 + c * 11} y={8 + r * 13} width="11" height="13" fill={I} /> : null;
+        })}
+      </g>
+    </g>
+  )}
+  {kind === 'grid' && (
+    <g>
+      <rect x="20" y="6" width="80" height="108" rx="6" fill="#EDEAE5" />
+      <path d="M60 6v108" stroke={V} stroke-width="1.5" stroke-dasharray="6 6" />
+      <rect x="20" y="16" width="80" height="4" fill={I} />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <g transform={`translate(${i % 2 ? 72 : 34} ${30 + i * 13})`}>
+          <path d="M-8 0h16" stroke={V} stroke-width="2" />
+          <g transform="rotate(-90) translate(-13 -7)">
+            <path d="M1 4.5h3l3-1.5h9l6 2.5h3v3h-3l-6 2.5h-9l-3-1.5h-3z" fill={i === 0 ? C : i === 3 ? I : '#8E8A86'} />
+          </g>
+        </g>
+      ))}
+    </g>
+  )}
+  {kind === 'stopwatch' && (
+    <g>
+      <rect x="54" y="6" width="12" height="10" rx="2" fill={I} />
+      <circle cx="60" cy="66" r="44" fill={V} stroke={I} stroke-width="3" />
+      <circle cx="60" cy="66" r="36" fill={P} />
+      <path d="M60 66 L60 36" stroke={I} stroke-width="3" stroke-linecap="round" />
+      <path d="M60 66 L80 76" stroke={C} stroke-width="3" stroke-linecap="round" />
+      <path d="M60 30 A36 36 0 0 1 94 56" fill="none" stroke={C} stroke-width="4" />
+      <circle cx="60" cy="66" r="4" fill={I} />
+    </g>
+  )}
+  {kind === 'points' && (
+    <g>
+      <rect x="10" y="74" width="30" height="36" fill={S} />
+      <rect x="45" y="56" width="30" height="54" fill={C} />
+      <rect x="80" y="86" width="30" height="24" fill={P} />
+      <text x="25" y="96" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill={I}>18</text>
+      <text x="60" y="82" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill={V} font-weight="600">25</text>
+      <text x="95" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill={I}>15</text>
+      <path d="M50 22h20v10a10 10 0 0 1-20 0z" fill="#E8B92E" stroke={I} stroke-width="1.5" />
+      <path d="M57 42h6v6h-6z M52 48h16v4h-16z" fill={I} />
+    </g>
+  )}
+  {kind === 'flags' && (
+    <g>
+      {[['#E8B92E', 16], ['#2F6DB5', 46], ['#D63A45', 76]].map(([col, x]) => (
+        <g>
+          <rect x={x as number} y="20" width="3" height="88" rx="1.5" fill={I} />
+          <path d={`M${(x as number) + 3} 22 h26 v20 h-26z`} fill={col as string} />
+        </g>
+      ))}
+    </g>
+  )}
+  {kind === 'pitlane' && (
+    <g>
+      <path d="M10 40 H110" stroke={I} stroke-width="14" />
+      <path d="M10 40 H110" stroke={V} stroke-width="1" stroke-dasharray="6 6" />
+      <path d="M20 47 C40 70 50 76 60 76 C70 76 80 70 100 47" fill="none" stroke={S} stroke-width="10" />
+      <rect x="50" y="84" width="20" height="16" fill={P} />
+      <g transform="translate(60 76)"><g transform="translate(-13 -7)"><path d="M1 4.5h3l3-1.5h9l6 2.5h3v3h-3l-6 2.5h-9l-3-1.5h-3z" fill={C} /></g></g>
+      <g transform="translate(86 40)"><g transform="translate(-13 -7)"><path d="M1 4.5h3l3-1.5h9l6 2.5h3v3h-3l-6 2.5h-9l-3-1.5h-3z" fill="#8E8A86" /></g></g>
+    </g>
+  )}
+  {kind === 'weekend' && (
+    <g font-family="JetBrains Mono, monospace" font-size="9">
+      {['FRI', 'SAT', 'SUN'].map((d, i) => (
+        <g transform={`translate(${12 + i * 34} 26)`}>
+          <rect width="28" height="70" rx="4" fill={i === 2 ? C : i === 1 ? P : V} stroke={I} stroke-width="1.2" />
+          <text x="14" y="16" text-anchor="middle" fill={i === 2 ? V : I}>{d}</text>
+          <path d="M6 30h16M6 40h16M6 50h10" stroke={i === 2 ? V : I} stroke-opacity=".5" />
+        </g>
+      ))}
+    </g>
+  )}
+  {kind === 'circuit' && (
+    <g>
+      <path d="M24 88 L80 88 C100 88 104 70 92 62 C82 55 84 40 96 36 C108 32 104 16 88 16 L44 16 C26 16 20 30 30 42 C38 52 30 62 22 66 C12 72 12 88 24 88 Z" fill="none" stroke={I} stroke-width="5" stroke-linejoin="round" />
+      <path d="M48 82v12" stroke={C} stroke-width="3" />
+    </g>
+  )}
+</svg>

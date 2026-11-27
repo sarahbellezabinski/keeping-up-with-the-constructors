@@ -1,0 +1,17 @@
+{
+  "_readme": "Site-wide settings. 'siteName' is a placeholder until Sarah picks a name.",
+  "siteName": "Sarah's Paddock",
+  "owner": "Sarah",
+  "tagline": "F1, explained by a friend who got obsessed first.",
+  "season": 2026,
+  "nav": [
+    { "label": "Start Here", "href": "/start-here" },
+    { "label": "Race Weekend", "href": "/race-weekend" },
+    { "label": "Strategy Lab", "href": "/strategy-lab" },
+    { "label": "Circuits", "href": "/circuits" },
+    { "label": "People", "href": "/people" },
+    { "label": "Race Notes", "href": "/notes" },
+    { "label": "Glossary", "href": "/glossary" },
+    { "label": "Right Now", "href": "/now", "highlight": true }
+  ]
+}
