@@ -7,12 +7,24 @@ An Astro site. Every page is pre-rendered to static HTML. The only server code i
 ```bash
 npm install
 npm run dev          # http://localhost:4321
-npm run build && npm start   # production (Node server, serves pages and /api/pitwall)
+npm run build        # production build for Netlify (pages in dist/, Pit Wall as a Netlify Function)
 ```
 
 `npm run build:preview` makes a self-contained static copy in `dist-preview/client` (used for the shareable claude.ai preview; Pit Wall runs in offline mode there).
 
 Pit Wall needs `ANTHROPIC_API_KEY` in the server's environment (see `.env.example`). Without a key it still works in **offline mode**, answering from the glossary.
+
+## Putting it online (Netlify)
+
+The site is set up for Netlify's free plan (`netlify.toml` holds the settings).
+
+1. Sign up at https://app.netlify.com using **Sign up with GitHub**.
+2. Click **Add new project → Import an existing project → GitHub**, and pick `keeping-up-with-the-constructors`.
+3. Netlify reads the settings from `netlify.toml`; just click **Deploy**.
+4. Your site appears at an address like `something.netlify.app` (rename it under **Site configuration → Change site name**, or add your own domain later).
+5. Optional, for live Pit Wall answers: create an API key at https://console.anthropic.com, then in Netlify go to **Site configuration → Environment variables → Add a variable**, name it `ANTHROPIC_API_KEY`, paste the key, save, and choose **Deploys → Trigger deploy**. API usage is billed by Anthropic.
+
+Every change pushed to GitHub redeploys the site automatically.
 
 ## Where things live
 

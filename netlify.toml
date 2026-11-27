@@ -1,0 +1,8 @@
+# Netlify settings. Add ANTHROPIC_API_KEY under Site configuration ->
+# Environment variables to switch Pit Wall from offline mode to live answers.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

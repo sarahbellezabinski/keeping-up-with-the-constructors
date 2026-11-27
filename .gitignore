@@ -4,3 +4,4 @@ dist/
 .env
 dist-preview/
 keeping-up-with-the-constructors.zip
+.netlify/
