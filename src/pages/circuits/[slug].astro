@@ -75,10 +75,6 @@ const kindLabel: Record<string, string> = { corner: 'Corner', braking: 'Braking 
       <p>{c.research}</p>
       {c.sources.length > 0 && <ul class="small">{c.sources.map((s: any) => <li><a href={s.url}>{s.label}</a></li>)}</ul>}
     </div>
-    <div class="voice voice--sarah">
-      <p class="kicker">Sarah's own experience</p>
-      {c.experience ? <p>{c.experience}</p> : <p class="muted">I haven't been here (yet!). Everything on this page comes from research, not first-hand experience.</p>}
-    </div>
   </section>
 
   {essay && (
@@ -119,7 +115,7 @@ const kindLabel: Record<string, string> = { corner: 'Corner', braking: 'Braking 
   .points-list li { display: flex; gap: 14px; border-top: 1px solid var(--silver); padding-top: 12px; }
   .points-list .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--board); color: var(--on-board); flex: none; }
   .points-list p { margin: .4em 0 0; }
-  .two-voices { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; }
+  .two-voices { display: grid; grid-template-columns: minmax(0, 760px); gap: 24px; margin-top: 56px; }
   @media (max-width: 760px) { .two-voices { grid-template-columns: 1fr; } }
   .voice { border-radius: var(--radius); padding: 22px 24px; }
   .voice--research { background: var(--white); border: 1px solid var(--silver-light); }

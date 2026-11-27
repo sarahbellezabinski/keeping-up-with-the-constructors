@@ -1,9 +1,27 @@
 {
   "_readme": "Start Here guide. Each block has a 'depth': 1 = shown to everyone (five-minute version), 2 = added for 'I'm watching this weekend', 3 = added for 'Explain everything'. Blocks above the reader's chosen depth fold away behind a 'Show the fuller version' button, so nothing is ever hidden for good. Block 'html' may contain links; glossary links (/glossary#slug) become popovers.",
   "levels": [
-    { "id": "five", "label": "I have five minutes", "num": "05", "depth": 1, "blurb": "Just the essentials. You'll know enough to follow along." },
-    { "id": "weekend", "label": "I'm watching this weekend", "num": "WE", "depth": 2, "blurb": "The essentials, plus what to look for during the race itself." },
-    { "id": "everything", "label": "Explain everything", "num": "ALL", "depth": 3, "blurb": "The full guided tour, with the whys and the nerdy bits." }
+    {
+      "id": "five",
+      "label": "I have five minutes",
+      "num": "05",
+      "depth": 1,
+      "blurb": "Just the essentials. You'll know enough to follow along."
+    },
+    {
+      "id": "weekend",
+      "label": "I'm watching this weekend",
+      "num": "WE",
+      "depth": 2,
+      "blurb": "The essentials, plus what to look for during the race itself."
+    },
+    {
+      "id": "everything",
+      "label": "Explain everything",
+      "num": "ALL",
+      "depth": 3,
+      "blurb": "The full guided tour, with the whys and the nerdy bits."
+    }
   ],
   "sections": [
     {
@@ -11,11 +29,26 @@
       "checkpoint": "Teams",
       "question": "What do the teams actually do?",
       "blocks": [
-        { "depth": 1, "html": "<p>Formula 1 is a team sport pretending to be an individual one. Each team designs and builds its own car, and fields <strong>two drivers</strong>. So every car on the grid is different, and a brilliant driver in a slow car can't simply win on talent.</p>" },
-        { "depth": 1, "html": "<p>The two teammates drive identical machinery, which makes your teammate the only truly fair comparison you have. That's why teammate battles get so spicy.</p>" },
-        { "depth": 2, "html": "<p>During a race the team is constantly talking to the driver over the radio. The strategists on the <a href=\"/glossary#pit-wall\">pit wall</a> decide when to stop for tyres, and the mechanics perform the <a href=\"/glossary#pit-stop\">pit stop</a> itself in around two to three seconds.</p>" },
-        { "depth": 3, "html": "<p>Behind those two cars are hundreds of people: aerodynamicists, engineers, data analysts, factory staff, logistics crews moving the whole operation around the world. A spending cap limits how much teams can spend, which is supposed to keep the bigger teams from simply out-spending everyone.</p>" },
-        { "depth": 3, "html": "<aside class=\"my-take\"><p>[Placeholder: Sarah's opinion.] The moment I realised F1 was about teams as much as drivers, the whole sport made more sense to me. Pick a team to follow, not just a driver. You'll get twice the drama.</p></aside>" }
+        {
+          "depth": 1,
+          "html": "<p>Formula 1 is a team sport pretending to be an individual one. Each team designs and builds its own car, and fields <strong>two drivers</strong>. So every car on the grid is different, and a brilliant driver in a slow car can't simply win on talent.</p>"
+        },
+        {
+          "depth": 1,
+          "html": "<p>The two teammates drive identical machinery, which makes your teammate the only truly fair comparison you have. That's why teammate battles get so spicy.</p>"
+        },
+        {
+          "depth": 2,
+          "html": "<p>During a race the team is constantly talking to the driver over the radio. The strategists on the <a href=\"/glossary#pit-wall\">pit wall</a> decide when to stop for tyres, and the mechanics perform the <a href=\"/glossary#pit-stop\">pit stop</a> itself in around two to three seconds.</p>"
+        },
+        {
+          "depth": 3,
+          "html": "<p>Behind those two cars are hundreds of people: aerodynamicists, engineers, data analysts, factory staff, logistics crews moving the whole operation around the world. A spending cap limits how much teams can spend, which is supposed to keep the bigger teams from simply out-spending everyone.</p>"
+        },
+        {
+          "depth": 3,
+          "html": "<aside class=\"my-take\"><p>One of the cool things about F1 is that you've got teams fighting <em>and</em> drivers fighting. Twice the drama! Teams want to do what's best for the <a href=\"/glossary#constructors-championship\">WCC</a>, but every driver dreams of the <a href=\"/glossary#drivers-championship\">WDC</a>…</p></aside>"
+        }
       ]
     },
     {
@@ -23,12 +56,30 @@
       "checkpoint": "Weekend",
       "question": "How does a race weekend work?",
       "blocks": [
-        { "depth": 1, "html": "<p>A Grand Prix weekend has three parts: <strong>practice</strong> (Friday, sometimes Saturday), <strong>qualifying</strong> (Saturday) and <strong>the race</strong> (Sunday).</p>" },
-        { "depth": 1, "html": "<p><a href=\"/glossary#qualifying\">Qualifying</a> decides the starting order. The fastest qualifier starts at the front, in <a href=\"/glossary#pole-position\">pole position</a>.</p>" },
-        { "depth": 2, "html": "<p>Qualifying is a knockout in three rounds: the slowest cars drop out of Q1, more drop out in Q2, and the fastest ten fight for pole in Q3. It's very tense, because one small mistake can cost a whole weekend.</p>" },
-        { "depth": 2, "html": "<p>Some weekends are <a href=\"/glossary#sprint\">sprint</a> weekends, with a short extra race on Saturday. <a href=\"/race-weekend\">The Race Weekend guide</a> covers both formats.</p>" },
-        { "depth": 3, "html": "<p>Practice looks like nothing is happening, but teams are testing setups, gathering tyre data and running long stints to predict how the race will go. Watch for drivers running heavy fuel loads: slower laps, but valuable information.</p>" },
-        { "depth": 3, "html": "<p>Where a driver qualifies isn't always where they start. A <a href=\"/glossary#grid-penalty\">grid penalty</a> can move them back, which is why the starting grid and qualifying results are shown separately on <a href=\"/now\">The Paddock, Right Now</a>.</p>" }
+        {
+          "depth": 1,
+          "html": "<p>A Grand Prix weekend has three parts: <strong>practice</strong> (Friday, sometimes Saturday), <strong>qualifying</strong> (Saturday) and <strong>the race</strong> (Sunday).</p>"
+        },
+        {
+          "depth": 1,
+          "html": "<p><a href=\"/glossary#qualifying\">Qualifying</a> decides the starting order. The fastest qualifier starts at the front, in <a href=\"/glossary#pole-position\">pole position</a>.</p>"
+        },
+        {
+          "depth": 2,
+          "html": "<p>Qualifying is a knockout in three rounds: the slowest cars drop out of Q1, more drop out in Q2, and the fastest ten fight for pole in Q3. It's very tense, because one small mistake can cost a whole weekend.</p>"
+        },
+        {
+          "depth": 2,
+          "html": "<p>Some weekends are <a href=\"/glossary#sprint\">sprint</a> weekends, with a short extra race on Saturday. <a href=\"/race-weekend\">The Race Weekend guide</a> covers both formats.</p>"
+        },
+        {
+          "depth": 3,
+          "html": "<p>Practice looks like nothing is happening, but teams are testing setups, gathering tyre data and running long stints to predict how the race will go. Watch for drivers running heavy fuel loads: slower laps, but valuable information.</p>"
+        },
+        {
+          "depth": 3,
+          "html": "<p>Where a driver qualifies isn't always where they start. A <a href=\"/glossary#grid-penalty\">grid penalty</a> can move them back, which is why the starting grid and qualifying results are shown separately on <a href=\"/now\">The Paddock, Right Now</a>.</p>"
+        }
       ]
     },
     {
@@ -36,11 +87,26 @@
       "checkpoint": "Points",
       "question": "What are drivers competing for?",
       "blocks": [
-        { "depth": 1, "html": "<p>Points. The top ten finishers in each race score points: 25 for a win, then 18, 15, 12, 10, 8, 6, 4, 2, 1. Add them up across the season and the driver with the most becomes World Champion.</p>" },
-        { "depth": 1, "html": "<p>There are two championships: the <a href=\"/glossary#drivers-championship\">Drivers' Championship</a> and the <a href=\"/glossary#constructors-championship\">Constructors' Championship</a> for teams.</p>" },
-        { "depth": 2, "html": "<p>That's why a driver in a midfield car celebrates finishing ninth: two points can decide where their team finishes in the constructors' table, and that's worth a lot of money.</p>" },
-        { "depth": 3, "html": "<p>Consistency often beats brilliance. A driver who finishes second every race beats one who wins half the races and crashes out of the rest. A <a href=\"/glossary#dnf\">DNF</a> scores nothing at all.</p>" },
-        { "depth": 3, "html": "<p>Want to play with the maths? The <a href=\"/now#championship\">\"How could this change?\" calculator</a> lets you invent finishing positions and watch the standings shift.</p>" }
+        {
+          "depth": 1,
+          "html": "<p>Points. The top ten finishers in each race score points: 25 for a win, then 18, 15, 12, 10, 8, 6, 4, 2, 1. Add them up across the season and the driver with the most becomes World Champion.</p>"
+        },
+        {
+          "depth": 1,
+          "html": "<p>There are two championships: the <a href=\"/glossary#drivers-championship\">Drivers' Championship</a> and the <a href=\"/glossary#constructors-championship\">Constructors' Championship</a> for teams.</p>"
+        },
+        {
+          "depth": 2,
+          "html": "<p>That's why a driver in a midfield car celebrates finishing ninth: two points can decide where their team finishes in the constructors' table, and that's worth a lot of money.</p>"
+        },
+        {
+          "depth": 3,
+          "html": "<p>Consistency often beats brilliance. A driver who finishes second every race beats one who wins half the races and crashes out of the rest. A <a href=\"/glossary#dnf\">DNF</a> scores nothing at all.</p>"
+        },
+        {
+          "depth": 3,
+          "html": "<p>Want to play with the maths? The <a href=\"/now#championship\">\"How could this change?\" calculator</a> lets you invent finishing positions and watch the standings shift.</p>"
+        }
       ]
     },
     {
@@ -49,12 +115,30 @@
       "question": "What should I watch once the lights go out?",
       "demo": true,
       "blocks": [
-        { "depth": 1, "html": "<p>The start is chaos in the best way. Twenty-odd cars accelerate together and then all try to fit through the first corner at once. Positions change more in the first ten seconds than in the next ten laps.</p>" },
-        { "depth": 1, "html": "<p>Then watch for three things: <strong>who's gaining</strong> (look at the gaps on the timing graphic), <strong>pit stops</strong> (who stops first, and do they come out ahead?), and <strong>the flags</strong>. A <a href=\"/glossary#safety-car\">Safety Car</a> can shuffle everything.</p>" },
-        { "depth": 2, "html": "<p>Pit stops are where races are quietly won. If a car pits and then sets very fast laps on fresh tyres, it's attempting an <a href=\"/glossary#undercut\">undercut</a>. Watch whether the rival responds the next lap.</p>" },
-        { "depth": 2, "html": "<p>Tyres fade as they wear: this is called <a href=\"/glossary#deg\">degradation</a>. A driver who looks unbeatable at lap 10 can be in trouble by lap 25. Look at the coloured tyre markers on the graphics to see who's on what.</p>" },
-        { "depth": 3, "html": "<p>Keep an eye on the battles further down the order, not just the lead. A fight for tenth often has more overtaking than the front. The <a href=\"/strategy-lab\">Strategy Lab</a> lets you try calling a race yourself.</p>" },
-        { "depth": 3, "html": "<aside class=\"my-take\"><p>[Placeholder: Sarah's opinion.] My unpopular advice: during the first few laps, ignore the leader and watch the midfield. That's where the fun is.</p></aside>" }
+        {
+          "depth": 1,
+          "html": "<p>The start is chaos in the best way. Twenty-odd cars accelerate together and then all try to fit through the first corner at once. Positions change more in the first ten seconds than in the next ten laps.</p>"
+        },
+        {
+          "depth": 1,
+          "html": "<p>Then watch for three things: <strong>who's gaining</strong> (look at the gaps on the timing graphic), <strong>pit stops</strong> (who stops first, and do they come out ahead?), and <strong>the flags</strong>. A <a href=\"/glossary#safety-car\">Safety Car</a> can shuffle everything.</p>"
+        },
+        {
+          "depth": 2,
+          "html": "<p>Pit stops are where races are quietly won. If a car pits and then sets very fast laps on fresh tyres, it's attempting an <a href=\"/glossary#undercut\">undercut</a>. Watch whether the rival responds the next lap.</p>"
+        },
+        {
+          "depth": 2,
+          "html": "<p>Tyres fade as they wear: this is called <a href=\"/glossary#deg\">degradation</a>. A driver who looks unbeatable at lap 10 can be in trouble by lap 25. Look at the coloured tyre markers on the graphics to see who's on what.</p>"
+        },
+        {
+          "depth": 3,
+          "html": "<p>Keep an eye on the battles further down the order, not just the lead. A fight for tenth often has more overtaking than the front. The <a href=\"/strategy-lab\">Strategy Lab</a> lets you try calling a race yourself.</p>"
+        },
+        {
+          "depth": 3,
+          "html": "<aside class=\"my-take\"><p>Pay attention to the midfield! Especially on the first few laps. That's where the real fun is…</p></aside>"
+        }
       ]
     }
   ],
@@ -62,9 +146,18 @@
     "title": "You're race-ready.",
     "text": "That's the foundations covered. Next time the lights go out, you'll know what you're looking at. Not everything (no one knows everything), but enough to enjoy it.",
     "next": [
-      { "label": "The race weekend, session by session", "href": "/race-weekend" },
-      { "label": "Try calling a strategy", "href": "/strategy-lab" },
-      { "label": "Things commentators say constantly", "href": "/glossary#commentators" }
+      {
+        "label": "The race weekend, session by session",
+        "href": "/race-weekend"
+      },
+      {
+        "label": "Try calling a strategy",
+        "href": "/strategy-lab"
+      },
+      {
+        "label": "Things commentators say constantly",
+        "href": "/glossary#commentators"
+      }
     ]
   }
 }

@@ -7,7 +7,9 @@
       "short": "The innermost point of a corner, the spot where a driver's line touches the inside.",
       "example": "\"She clipped the apex perfectly\" means she got as close to the inside of the corner as she wanted to.",
       "deeper": "Drivers don't always aim for the geometric middle of a corner. A 'late apex' sacrifices a little speed going in so the car is straighter, and faster, coming out. That matters most before a long straight.",
-      "tags": ["driving"]
+      "tags": [
+        "driving"
+      ]
     },
     {
       "slug": "box",
@@ -15,7 +17,10 @@
       "short": "Radio code for 'come into the pits this lap'.",
       "example": "When you hear \"box, box\" on the team radio, the driver is about to pit.",
       "deeper": "It comes from the German 'Boxenstopp' (pit stop). It's also short and hard to mishear over a screaming engine. Teams sometimes say it as a bluff when rivals are listening.",
-      "tags": ["strategy", "radio"],
+      "tags": [
+        "strategy",
+        "radio"
+      ],
       "commentator": true
     },
     {
@@ -24,7 +29,9 @@
       "short": "The teams' championship. Both of a team's drivers add their points together.",
       "example": "A team can win the Constructors' title even if neither of its drivers wins the Drivers' title.",
       "deeper": "This one decides prize money, so teams care about it enormously, sometimes more than the glamorous Drivers' title. It's why a fight for sixth place in the constructors' standings can be worth millions.",
-      "tags": ["championship"],
+      "tags": [
+        "championship"
+      ],
       "startHere": true
     },
     {
@@ -33,7 +40,10 @@
       "short": "The turbulent air coming off the car in front. It makes the following car lose grip in corners.",
       "example": "\"He's stuck in dirty air\" means he's close enough to struggle but not close enough to pass.",
       "deeper": "Modern cars get much of their grip from air pushed over and under them. Chuck turbulence at that system and the car slides, its tyres overheat and the driver drops back. Following closely through fast corners is hard work.",
-      "tags": ["driving", "aero"],
+      "tags": [
+        "driving",
+        "aero"
+      ],
       "commentator": true
     },
     {
@@ -41,8 +51,11 @@
       "term": "DRS",
       "short": "Drag Reduction System: a flap in the rear wing that opened on straights to help a chasing car overtake. It was used until the end of 2025.",
       "example": "In older races you'll hear \"he's within a second, so he gets DRS next lap.\"",
-      "deeper": "If you were within one second of the car ahead at a detection point, you could open your rear wing on the next straight for a speed boost. The 2026 rules retired it in favour of movable aerodynamics on every car and an extra electrical-energy boost for the chasing driver. (Sarah: check the current season's wording before publishing.)",
-      "tags": ["overtaking", "rules"]
+      "deeper": "If you were within one second of the car ahead at a detection point, you could open your rear wing on the next straight for a speed boost. The 2026 rules retired it in favour of movable aerodynamics on every car and an extra electrical-energy boost for the chasing driver.",
+      "tags": [
+        "overtaking",
+        "rules"
+      ]
     },
     {
       "slug": "deg",
@@ -50,7 +63,10 @@
       "short": "How quickly a tyre loses performance as it wears and heats up.",
       "example": "\"The deg is high today\" means tyres are fading fast, so expect more pit stops.",
       "deeper": "Degradation usually builds steadily and then, at some point, falls off a cliff. Strategy is mostly the art of guessing where that cliff is. Hot track temperatures and aggressive driving usually make it worse.",
-      "tags": ["tyres", "strategy"],
+      "tags": [
+        "tyres",
+        "strategy"
+      ],
       "commentator": true
     },
     {
@@ -58,7 +74,9 @@
       "term": "Drivers' Championship",
       "short": "The individual title. Whoever scores the most points across the season becomes World Champion.",
       "example": "A driver can win a title without winning the most races: consistent second places add up.",
-      "tags": ["championship"],
+      "tags": [
+        "championship"
+      ],
       "startHere": true
     },
     {
@@ -67,7 +85,9 @@
       "short": "A slow lap before the start. Drivers warm their tyres and brakes and then line back up on the grid.",
       "example": "The weaving you see before the start is drivers scrubbing heat into their tyres.",
       "deeper": "No overtaking is allowed. Cars that stall or have problems may have to start from the pit lane or the back. Once everyone is back in their grid box, the start lights sequence begins.",
-      "tags": ["race start"],
+      "tags": [
+        "race start"
+      ],
       "startHere": true
     },
     {
@@ -76,7 +96,10 @@
       "short": "A punishment that moves a driver back a number of places on the starting grid.",
       "example": "She qualified third but has a five-place grid penalty, so she starts eighth.",
       "deeper": "Grid penalties often come from using more engine parts than the season allowance, or from a driving offence at the previous race. This is why qualifying order and the starting grid can be different lists.",
-      "tags": ["rules", "qualifying"],
+      "tags": [
+        "rules",
+        "qualifying"
+      ],
       "startHere": true
     },
     {
@@ -84,7 +107,9 @@
       "term": "Pole position",
       "short": "First place on the starting grid, earned by setting the fastest time in qualifying.",
       "example": "\"Pole\" is the best seat in the house: no one in front of you into the first corner.",
-      "tags": ["qualifying"],
+      "tags": [
+        "qualifying"
+      ],
       "startHere": true
     },
     {
@@ -93,7 +118,9 @@
       "short": "The start of the race. Five red lights come on one by one, then all go out together, and the cars go.",
       "example": "\"It's lights out and away we go!\" Expect to hear this every single race.",
       "deeper": "The gap between the fifth light and lights out is deliberately random, so nobody can time a jump start. Move before the lights go out and you'll get a penalty.",
-      "tags": ["race start"],
+      "tags": [
+        "race start"
+      ],
       "startHere": true,
       "commentator": true
     },
@@ -103,14 +130,18 @@
       "short": "'Closed park.' Rules that stop teams making major changes to the car between qualifying and the race.",
       "example": "If a team breaks parc fermé to change the setup, the driver usually has to start from the pit lane.",
       "deeper": "The idea is that you race the car you qualified. It stops teams building a special qualifying-only car and then swapping everything overnight.",
-      "tags": ["rules"]
+      "tags": [
+        "rules"
+      ]
     },
     {
       "slug": "pit-lane",
       "term": "Pit lane",
       "short": "The road beside the main straight where cars stop at their garages for tyres and repairs.",
       "example": "There's a speed limit, so every trip through the pit lane costs about 20 seconds compared with staying out.",
-      "tags": ["strategy"],
+      "tags": [
+        "strategy"
+      ],
       "startHere": true
     },
     {
@@ -119,7 +150,9 @@
       "short": "A stop in the pit lane to change tyres (and sometimes the front wing). The stationary part takes about two to three seconds.",
       "example": "The stop itself is quick. The real cost is the slow drive through the pit lane.",
       "deeper": "Refuelling has been banned since 2010, so modern stops are almost always about tyres. In a dry race you must use at least two different compounds, so almost everyone stops at least once.",
-      "tags": ["strategy"],
+      "tags": [
+        "strategy"
+      ],
       "startHere": true
     },
     {
@@ -127,7 +160,9 @@
       "term": "Pit window",
       "short": "The range of laps when stopping makes strategic sense.",
       "example": "\"The pit window opens around lap 18\" means teams expect stops from roughly then.",
-      "tags": ["strategy"],
+      "tags": [
+        "strategy"
+      ],
       "commentator": true
     },
     {
@@ -136,7 +171,10 @@
       "short": "A road car that leads the field at reduced speed while an incident is cleared. No overtaking.",
       "example": "When the Safety Car comes out, gaps shrink and pitting suddenly becomes cheap.",
       "deeper": "Because everyone is going slowly, a pit stop under the Safety Car costs much less time than usual. That's why you'll see a stampede into the pits, and why a Safety Car at the 'wrong' moment can wreck a perfect strategy.",
-      "tags": ["flags", "strategy"],
+      "tags": [
+        "flags",
+        "strategy"
+      ],
       "startHere": true
     },
     {
@@ -144,14 +182,19 @@
       "term": "Virtual Safety Car (VSC)",
       "short": "Like a Safety Car, but without the car: every driver must slow to a set pace, and gaps stay roughly the same.",
       "example": "A VSC makes pitting cheaper too, though usually not by as much as a full Safety Car.",
-      "tags": ["flags", "strategy"]
+      "tags": [
+        "flags",
+        "strategy"
+      ]
     },
     {
       "slug": "red-flag",
       "term": "Red flag",
       "short": "The session is stopped. Every car returns slowly to the pit lane.",
       "example": "In qualifying, a red flag in the final minutes can stop drivers finishing their last lap.",
-      "tags": ["flags"],
+      "tags": [
+        "flags"
+      ],
       "startHere": true
     },
     {
@@ -159,21 +202,27 @@
       "term": "Yellow flag",
       "short": "Danger ahead: slow down, no overtaking in that section.",
       "example": "A yellow in qualifying can spoil everyone's lap behind the incident.",
-      "tags": ["flags"]
+      "tags": [
+        "flags"
+      ]
     },
     {
       "slug": "blue-flag",
       "term": "Blue flag",
       "short": "Shown to a car about to be lapped: let the faster car through.",
       "example": "Backmarkers see blue flags a lot. Ignoring them gets a penalty.",
-      "tags": ["flags"]
+      "tags": [
+        "flags"
+      ]
     },
     {
       "slug": "chequered-flag",
       "term": "Chequered flag",
       "short": "The black-and-white flag that ends the session or race.",
       "example": "The race leader takes the chequered flag first; everyone else finishes their lap behind them.",
-      "tags": ["flags"],
+      "tags": [
+        "flags"
+      ],
       "startHere": true
     },
     {
@@ -182,7 +231,9 @@
       "short": "The timed session that decides the starting order. It's split into three knockout rounds: Q1, Q2 and Q3.",
       "example": "The slowest cars drop out after Q1 and Q2; the fastest ten fight for pole in Q3.",
       "deeper": "Each round is a short window where drivers try to set one perfect lap. The exact number knocked out each round depends on how many cars are on the grid. Lap times can be deleted for exceeding track limits, which is why a 'provisional pole' can vanish.",
-      "tags": ["qualifying"],
+      "tags": [
+        "qualifying"
+      ],
       "startHere": true
     },
     {
@@ -191,14 +242,19 @@
       "short": "A short Saturday race, roughly a third of a Grand Prix distance, held at selected weekends. It carries fewer points.",
       "example": "On a sprint weekend there's less practice and more racing.",
       "deeper": "The top eight in a sprint score points (8 down to 1). Sprint weekends have their own qualifying session, so there are two separate grids that weekend.",
-      "tags": ["weekend"]
+      "tags": [
+        "weekend"
+      ]
     },
     {
       "slug": "stint",
       "term": "Stint",
       "short": "The stretch of laps a driver does on one set of tyres.",
       "example": "\"A long first stint on the hards\" means they started on hard tyres and stayed out a long time.",
-      "tags": ["strategy", "tyres"],
+      "tags": [
+        "strategy",
+        "tyres"
+      ],
       "commentator": true
     },
     {
@@ -207,7 +263,9 @@
       "short": "Dry tyres come in softer (faster, wear quickly) and harder (slower, last longer) versions. At a race they're labelled Soft (red), Medium (yellow) and Hard (white).",
       "example": "A red-walled tyre is the soft: great for one fast lap, less great for 30.",
       "deeper": "There are also Intermediates (green) for damp tracks and full Wets (blue) for heavy rain. The tyre supplier picks which three dry compounds are brought to each race, so 'soft' at one track might be harder than 'soft' at another.",
-      "tags": ["tyres"],
+      "tags": [
+        "tyres"
+      ],
       "startHere": true
     },
     {
@@ -215,7 +273,9 @@
       "term": "Track position",
       "short": "Simply being physically ahead on the road, which matters because overtaking is hard.",
       "example": "\"They're prioritising track position\" means they'd rather stay ahead on older tyres than pit and risk getting stuck behind someone.",
-      "tags": ["strategy"],
+      "tags": [
+        "strategy"
+      ],
       "commentator": true
     },
     {
@@ -223,7 +283,10 @@
       "term": "Track limits",
       "short": "Cars must keep at least part of the car within the white lines. Go fully beyond them and the lap time can be deleted.",
       "example": "\"Lap time deleted, track limits\": the reason a brilliant qualifying lap disappears.",
-      "tags": ["rules", "qualifying"],
+      "tags": [
+        "rules",
+        "qualifying"
+      ],
       "commentator": true
     },
     {
@@ -232,7 +295,9 @@
       "short": "Pitting before the rival ahead, then using your fresh tyres to go faster while they're still on old ones, so you're ahead once they stop.",
       "example": "She was 2 seconds behind, pitted first, set a fast lap on new tyres, and was ahead when he came out of the pits.",
       "deeper": "The undercut works when new tyres are much faster than old ones and the out-lap traffic is clear. It fails when tyres need several laps to warm up, which is when the overcut can work instead.",
-      "tags": ["strategy"],
+      "tags": [
+        "strategy"
+      ],
       "commentator": true
     },
     {
@@ -240,28 +305,36 @@
       "term": "Overcut",
       "short": "The opposite of the undercut: staying out longer than your rival and using clear air to gain time while they're on cold new tyres.",
       "example": "He stayed out four laps longer, flew in clean air, and came out of the pits ahead.",
-      "tags": ["strategy"]
+      "tags": [
+        "strategy"
+      ]
     },
     {
       "slug": "out-lap",
       "term": "Out-lap",
       "short": "The first lap after leaving the pits. Tyres are cold, so it's often slow.",
       "example": "\"A great out-lap\" is how undercuts are won.",
-      "tags": ["strategy"]
+      "tags": [
+        "strategy"
+      ]
     },
     {
       "slug": "in-lap",
       "term": "In-lap",
       "short": "The lap on which a driver comes into the pits.",
       "example": "Teams ask for a flat-out in-lap to make the stop as quick as possible.",
-      "tags": ["strategy"]
+      "tags": [
+        "strategy"
+      ]
     },
     {
       "slug": "delta",
       "term": "Delta",
       "short": "A time difference, often relative to a target time or another driver.",
       "example": "\"Keep the delta positive\" under a VSC means: don't go faster than the allowed pace.",
-      "tags": ["timing"],
+      "tags": [
+        "timing"
+      ],
       "commentator": true
     },
     {
@@ -269,7 +342,10 @@
       "term": "Purple sector",
       "short": "The fastest time anyone has set in that part of the lap so far in the session. Green means a personal best.",
       "example": "\"Purple in sector one!\" means a lap is on for something special.",
-      "tags": ["timing", "qualifying"],
+      "tags": [
+        "timing",
+        "qualifying"
+      ],
       "commentator": true
     },
     {
@@ -277,14 +353,18 @@
       "term": "Sector",
       "short": "Every lap is split into three timed sections, so you can see where a driver is gaining or losing.",
       "example": "Fast in sector one and slow in sector three often means the tyres are overheating.",
-      "tags": ["timing"]
+      "tags": [
+        "timing"
+      ]
     },
     {
       "slug": "lift-and-coast",
       "term": "Lift and coast",
       "short": "Lifting off the throttle slightly before braking to save fuel, energy or brakes.",
       "example": "If a driver is mysteriously slower without being under attack, they might be told to lift and coast.",
-      "tags": ["driving"],
+      "tags": [
+        "driving"
+      ],
       "commentator": true
     },
     {
@@ -292,28 +372,38 @@
       "term": "Tow (slipstream)",
       "short": "Following closely on a straight to use the hole in the air that the car ahead punches. It means less drag and more speed.",
       "example": "In qualifying, teammates sometimes give each other a tow on the long straights.",
-      "tags": ["driving", "aero"]
+      "tags": [
+        "driving",
+        "aero"
+      ]
     },
     {
       "slug": "pit-wall",
       "term": "Pit wall",
       "short": "Where the team's strategists sit during a session, watching data and making the calls.",
       "example": "\"The pit wall made the call\" means the strategy team decided, not the driver.",
-      "tags": ["strategy", "team"]
+      "tags": [
+        "strategy",
+        "team"
+      ]
     },
     {
       "slug": "backmarker",
       "term": "Backmarker",
       "short": "A car near the back of the field, often about to be lapped.",
       "example": "Leaders lose time if they get stuck behind backmarkers who don't move over quickly.",
-      "tags": ["race"]
+      "tags": [
+        "race"
+      ]
     },
     {
       "slug": "dnf",
       "term": "DNF",
       "short": "Did Not Finish. The car retired from the race.",
       "example": "A DNF scores zero points, which is why reliability wins championships.",
-      "tags": ["results"],
+      "tags": [
+        "results"
+      ],
       "startHere": true
     },
     {
@@ -321,14 +411,18 @@
       "term": "Provisional result",
       "short": "The result before the stewards have finished checking everything. It can still change.",
       "example": "A post-race penalty can change a provisional podium, so we label results until they're final.",
-      "tags": ["results"]
+      "tags": [
+        "results"
+      ]
     },
     {
       "slug": "stewards",
       "term": "Stewards",
       "short": "The officials who investigate incidents and hand out penalties.",
       "example": "\"Noted by the stewards\" means an incident is being looked at, with no decision yet.",
-      "tags": ["rules"],
+      "tags": [
+        "rules"
+      ],
       "commentator": true
     },
     {
@@ -336,28 +430,80 @@
       "term": "Time penalty",
       "short": "Seconds added to a driver's race time (often 5 or 10), served at a pit stop or added at the end.",
       "example": "She crossed the line fourth but dropped to sixth after her five-second penalty.",
-      "tags": ["rules"]
+      "tags": [
+        "rules"
+      ]
     },
     {
       "slug": "pit-lane-start",
       "term": "Pit-lane start",
       "short": "Starting the race from the pit exit instead of the grid, usually after the car was changed under parc fermé.",
       "example": "A pit-lane starter joins once the whole field has gone past.",
-      "tags": ["race start"]
+      "tags": [
+        "race start"
+      ]
     }
   ],
   "phrases": [
-    { "phrase": "\"It's lights out and away we go!\"", "meaning": "The race has started. You will hear this every race and it will eventually become emotional for you.", "term": "lights-out" },
-    { "phrase": "\"He's got a gap to the car behind.\"", "meaning": "He's far enough ahead that he could pit and still come out in front of that car.", "term": "pit-stop" },
-    { "phrase": "\"The tyres have fallen off a cliff.\"", "meaning": "The tyres were fading gradually and have now suddenly lost lots of grip. A pit stop is coming.", "term": "deg" },
-    { "phrase": "\"That's a purple sector.\"", "meaning": "The fastest anyone has gone through that part of the lap so far. Sit up straight.", "term": "purple-sector" },
-    { "phrase": "\"She's stuck in dirty air.\"", "meaning": "She's close behind but losing grip in the turbulence, so she can't quite attack.", "term": "dirty-air" },
-    { "phrase": "\"They've gone for the undercut.\"", "meaning": "They pitted first to try to jump the car ahead using fresh tyres.", "term": "undercut" },
-    { "phrase": "\"Lap time deleted.\"", "meaning": "The driver went too far beyond the white lines, so the lap doesn't count.", "term": "track-limits" },
-    { "phrase": "\"Box, box.\"", "meaning": "Pit this lap.", "term": "box" },
-    { "phrase": "\"The incident has been noted.\"", "meaning": "The stewards have seen it. Nothing has been decided yet.", "term": "stewards" },
-    { "phrase": "\"It's all about track position here.\"", "meaning": "Overtaking is hard at this circuit, so being ahead matters more than having faster tyres.", "term": "track-position" },
-    { "phrase": "\"He's managing his tyres.\"", "meaning": "He's deliberately going a bit slower to make his tyres last. It's not that he can't go faster.", "term": "stint" },
-    { "phrase": "\"Within the pit window.\"", "meaning": "We've reached the laps where stopping makes sense.", "term": "pit-window" }
+    {
+      "phrase": "\"It's lights out and away we go!\"",
+      "meaning": "The race has started. You will hear this every race and it will eventually become emotional for you.",
+      "term": "lights-out"
+    },
+    {
+      "phrase": "\"He's got a gap to the car behind.\"",
+      "meaning": "He's far enough ahead that he could pit and still come out in front of that car.",
+      "term": "pit-stop"
+    },
+    {
+      "phrase": "\"The tyres have fallen off a cliff.\"",
+      "meaning": "The tyres were fading gradually and have now suddenly lost lots of grip. A pit stop is coming.",
+      "term": "deg"
+    },
+    {
+      "phrase": "\"That's a purple sector.\"",
+      "meaning": "The fastest anyone has gone through that part of the lap so far. Sit up straight.",
+      "term": "purple-sector"
+    },
+    {
+      "phrase": "\"She's stuck in dirty air.\"",
+      "meaning": "She's close behind but losing grip in the turbulence, so she can't quite attack.",
+      "term": "dirty-air"
+    },
+    {
+      "phrase": "\"They've gone for the undercut.\"",
+      "meaning": "They pitted first to try to jump the car ahead using fresh tyres.",
+      "term": "undercut"
+    },
+    {
+      "phrase": "\"Lap time deleted.\"",
+      "meaning": "The driver went too far beyond the white lines, so the lap doesn't count.",
+      "term": "track-limits"
+    },
+    {
+      "phrase": "\"Box, box.\"",
+      "meaning": "Pit this lap.",
+      "term": "box"
+    },
+    {
+      "phrase": "\"The incident has been noted.\"",
+      "meaning": "The stewards have seen it. Nothing has been decided yet.",
+      "term": "stewards"
+    },
+    {
+      "phrase": "\"It's all about track position here.\"",
+      "meaning": "Overtaking is hard at this circuit, so being ahead matters more than having faster tyres.",
+      "term": "track-position"
+    },
+    {
+      "phrase": "\"He's managing his tyres.\"",
+      "meaning": "He's deliberately going a bit slower to make his tyres last. It's not that he can't go faster.",
+      "term": "stint"
+    },
+    {
+      "phrase": "\"Within the pit window.\"",
+      "meaning": "We've reached the laps where stopping makes sense.",
+      "term": "pit-window"
+    }
   ]
 }

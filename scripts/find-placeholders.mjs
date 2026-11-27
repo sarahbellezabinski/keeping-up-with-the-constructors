@@ -19,12 +19,12 @@ const add = (page, url, file, where, now) => {
 
 // Site name
 const site = read('data/site.json');
-add('Whole site', '/', 'src/data/site.json', 'siteName: pick the site name', site.siteName);
+if (/sarah's paddock/i.test(site.siteName)) add('Whole site', '/', 'src/data/site.json', 'siteName: pick the site name', site.siteName);
 
 // Homepage
 const home = read('data/home.json');
-home.welcome.paragraphs.forEach((p, i) => isTodo(p) && add('Homepage', '/', 'src/data/home.json', `welcome.paragraphs[${i}] (your intro)`, p));
-if (/placeholder/i.test(home.welcome.signoff)) add('Homepage', '/', 'src/data/home.json', 'welcome.signoff', home.welcome.signoff);
+home.welcome?.paragraphs.forEach((p, i) => isTodo(p) && add('Homepage', '/', 'src/data/home.json', `welcome.paragraphs[${i}] (your intro)`, p));
+if (home.welcome && /placeholder/i.test(home.welcome.signoff)) add('Homepage', '/', 'src/data/home.json', 'welcome.signoff', home.welcome.signoff);
 
 // Start Here
 const sh = read('data/start-here.json');
@@ -44,12 +44,10 @@ ci.circuits.forEach((c) => {
   const url = `/circuits/${c.slug}`;
   if (isTodo(c.lastChecked)) add(`Circuit: ${c.name}`, url, 'src/data/circuits.json', 'lastChecked: verify length and laps, then put the date', c.lastChecked);
   if (isTodo(c.research)) add(`Circuit: ${c.name}`, url, 'src/data/circuits.json', 'research: add sources', c.research);
-  if (!c.sources?.length) add(`Circuit: ${c.name}`, url, 'src/data/circuits.json', 'sources: add links to your research', null);
-  if (c.experience == null) add(`Circuit: ${c.name}`, url, 'src/data/circuits.json', 'experience: your first-hand experience (optional, leave null if you haven\'t been)', null);
-  else if (isTodo(c.experience)) add(`Circuit: ${c.name}`, url, 'src/data/circuits.json', 'experience: your first-hand experience', c.experience);
+  if (!c.sources?.length) add(`Circuit: ${c.name}`, url, 'src/data/circuits.json', 'sources: links to your research (optional)', null);
 });
 const essays = path.join(root, 'content/circuits');
-for (const f of fs.readdirSync(essays)) {
+for (const f of fs.existsSync(essays) ? fs.readdirSync(essays) : []) {
   const txt = fs.readFileSync(path.join(essays, f), 'utf8');
   if (/placeholder/i.test(txt)) add(`Circuit essay: ${f.replace('.md', '')}`, `/circuits/${f.replace('.md', '')}`, `src/content/circuits/${f}`, 'the whole personal essay', 'Placeholder essay with writing prompts');
 }
@@ -89,7 +87,6 @@ w.sessions.filter((s) => /not entered/i.test(s.summary)).forEach((s) => add('The
 w.race.results.filter((r) => r.gap === '—').length && add('The Paddock, Right Now', '/now', nowFile, `race gaps: ${w.race.results.filter((r) => r.gap === '—').length} finishers still show "—"`, null);
 w.qualifying.results.filter((r) => !r.time).length && add('The Paddock, Right Now', '/now', nowFile, `qualifying times: ${w.qualifying.results.filter((r) => !r.time).length} drivers still show "—"`, null);
 if (!w.next.firstSession) add('The Paddock, Right Now', '/now', nowFile, `next.firstSession: start time of the ${w.next.name}`, null);
-add('The Paddock, Right Now', '/now', nowFile, 'threeMoments: "The race in three moments" is a factual draft, so rewrite it in your voice', w.threeMoments.map((m) => m.title).join(' · '));
 w.championship.battles.forEach((b) => isTodo(b.sarahNote) && add('The Paddock, Right Now', '/now', nowFile, `battle "${b.title}": Sarah's take`, b.sarahNote));
 w.conversation.forEach((c) => isTodo(c.sarah) && add('The Paddock, Right Now', '/now', nowFile, `"${c.title}": Sarah's take`, c.sarah));
 w.conversation.filter((c) => !c.sarah).forEach((c) => add('The Paddock, Right Now', '/now', nowFile, `"${c.title}": Sarah's take (optional)`, null));

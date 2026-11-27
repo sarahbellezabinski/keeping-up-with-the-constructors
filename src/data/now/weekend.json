@@ -676,8 +676,7 @@
           "max-verstappen",
           "lewis-hamilton"
         ],
-        "for": "P2",
-        "sarahNote": "[Sarah's take placeholder] The title's gone, but second place is still very much worth having."
+        "for": "P2"
       },
       {
         "type": "drivers",
@@ -688,8 +687,7 @@
           "charles-leclerc"
         ],
         "for": "P4",
-        "spotlight": true,
-        "sarahNote": "[Sarah's take placeholder] Russell and Norris are level on points, with Leclerc lurking just behind. This is the one to watch in the last two races."
+        "spotlight": true
       },
       {
         "type": "constructors",
@@ -709,8 +707,7 @@
           "ferrari",
           "red-bull"
         ],
-        "for": "P2",
-        "sarahNote": "[Sarah's take placeholder] Ferrari look comfortable for second, though Las Vegas didn't help."
+        "for": "P2"
       }
     ]
   },
@@ -724,7 +721,7 @@
         "label": "Sky Sports",
         "url": "https://www.skysports.com/f1/news/13615083/las-vegas-gp-max-verstappen-wins-wild-race-as-ferraris-lewis-hamilton-and-charles-leclerc-collide-again"
       },
-      "sarah": "[Placeholder: Sarah's take on the Ferrari clash.]",
+      "sarah": "This conflict has been building up for the whole season! Right off the bat in Australia, these two were fighting to beat each other. They've collided in Monza, Mexico, and now again in Vegas. Tensions have been building, especially on Lewis's end, and Fred Vasseur, the team principal, is calling the conflicts \"unacceptable\". Interesting...\n\nLooking forward to seeing how this resolves for the team and especially for Ferrari's golden boy, who's in quite a bit of heat right now.",
       "context": {
         "previously": "This wasn't the first time the Ferrari teammates had made contact this season. Sky Sports described them as colliding 'again'.",
         "matters": "Team boss Fred Vasseur called the collision 'unacceptable' and said it showed a lack of respect for the team. Leclerc said he'd 'accept the blame' and felt embarrassed for Ferrari, while Hamilton called his own penalty 'really harsh'.",
@@ -740,7 +737,7 @@
         "label": "ESPN",
         "url": "https://www.espn.com/racing/f1/story/_/id/50562576/verstappen-russell-feud-f1-las-vegas"
       },
-      "sarah": "[Placeholder: Sarah's take on the Max and George drama.]",
+      "sarah": "Max certainly has the ability to \"walk the walk and talk the talk\". In my opinion, his comments towards George were quite harsh, but it seems that nothing serious has come out of the conflicts. Interested to see where this goes for the final two races of the season!",
       "context": {
         "previously": "The rivalry goes back to 2024, when their feud escalated after an incident in qualifying.",
         "matters": "Mercedes boss Toto Wolff calls the rivalry 'a good factor' for F1 entertainment, and it now rolls straight into the Qatar weekend.",

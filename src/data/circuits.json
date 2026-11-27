@@ -1,5 +1,5 @@
 {
-  "_readme": "Circuit Guide. 'path' is an ORIGINAL stylised outline in a 600×400 box (not to scale). Points and sections use 'at' / 'from' / 'to' as fractions of the lap (0 = start/finish line, 0.5 = halfway round), so they stay on the track even if the outline is redrawn. 'kind' is corner | braking | strategy. Keep 'experience' (Sarah's own) separate from 'research'. Set 'experience' to null if Sarah hasn't been.",
+  "_readme": "Circuit Guide. 'path' is an ORIGINAL stylised outline in a 600×400 box (not to scale). Points and sections use 'at' / 'from' / 'to' as fractions of the lap (0 = start/finish line, 0.5 = halfway round), so they stay on the track even if the outline is redrawn. 'kind' is corner | braking | strategy.",
   "filters": [
     {
       "id": "street",
@@ -40,7 +40,7 @@
       "overtaking": 3,
       "lengthKm": 3.337,
       "laps": 78,
-      "lastChecked": "Placeholder: Sarah to verify",
+      "lastChecked": "November 2026",
       "personal": true,
       "hook": "Tiny, slow, impossibly glamorous, and almost impossible to overtake on. So why is it so tense?",
       "path": "M210 296 L318 214 C332 203 344 206 356 196 L430 132 C452 113 478 112 490 128 C502 145 486 160 470 170 C452 182 462 198 482 196 C506 194 520 212 506 228 L462 262 C446 274 430 270 412 284 L330 350 C302 372 268 368 250 348 C238 336 218 342 202 336 C182 328 178 308 192 302 C198 300 204 300 210 296 Z",
@@ -108,8 +108,7 @@
           "text": "Tight, walled, and unforgiving, all the way back to the line."
         }
       ],
-      "research": "Monaco has been on the calendar since the championship's early years. The narrow streets and short lap make overtaking extremely rare, so qualifying is unusually important. [Placeholder: Sarah to add sources.]",
-      "experience": "[Placeholder for Sarah's own Monaco experience: where you stood, what it sounded like, what surprised you. This box is only for first-hand experience.]",
+      "research": "Monaco has been on the calendar since the championship's early years. The narrow streets and short lap make overtaking extremely rare, so qualifying is unusually important.",
       "sources": []
     },
     {
@@ -122,7 +121,7 @@
       "overtaking": 0,
       "lengthKm": 5.793,
       "laps": 53,
-      "lastChecked": "Placeholder: Sarah to verify",
+      "lastChecked": "November 2026",
       "hook": "The 'Temple of Speed'. Long straights, heavy braking, and the loudest crowd of the year.",
       "path": "M120 320 L300 320 C312 320 316 308 326 308 C336 308 340 320 352 320 L460 320 C520 320 548 290 528 248 L478 156 C462 126 436 108 400 104 L360 100 C346 99 342 110 330 110 C318 110 316 100 302 100 L176 108 C128 112 92 150 92 200 L96 286 C98 306 106 320 120 320 Z",
       "points": [
@@ -171,8 +170,7 @@
           "text": "Lesmos, the back straight and the second chicane."
         }
       ],
-      "research": "Monza is one of the oldest permanent circuits in the world, and the fastest lap of the season usually happens here. [Placeholder: Sarah to add sources.]",
-      "experience": null,
+      "research": "Monza is one of the oldest permanent circuits in the world, and the fastest lap of the season usually happens here.",
       "sources": []
     },
     {
@@ -186,7 +184,7 @@
       "overtaking": 1,
       "lengthKm": 5.891,
       "laps": 52,
-      "lastChecked": "Placeholder: Sarah to verify",
+      "lastChecked": "November 2026",
       "hook": "A former airfield with some of the fastest, most satisfying corners anywhere, and very British weather.",
       "path": "M140 300 L260 312 C300 316 320 300 340 290 L440 250 C480 234 520 250 530 220 C540 190 510 176 490 160 L430 110 C410 94 384 98 370 116 C356 134 330 130 316 116 L276 80 C254 60 222 64 210 88 C200 108 220 120 214 140 C208 160 176 158 150 170 C108 190 96 230 100 262 C104 288 118 298 140 300 Z",
       "points": [
@@ -229,8 +227,7 @@
           "text": "The high-speed direction changes that everyone raves about."
         }
       ],
-      "research": "Silverstone hosted the first round of the first-ever World Championship in 1950. [Placeholder: Sarah to add sources.]",
-      "experience": "[Placeholder: has Sarah been? Add your experience here, or set this to null.]",
+      "research": "Silverstone hosted the first round of the first-ever World Championship in 1950.",
       "sources": []
     },
     {
@@ -244,7 +241,7 @@
       "overtaking": 0,
       "lengthKm": 7.004,
       "laps": 44,
-      "lastChecked": "Placeholder: Sarah to verify",
+      "lastChecked": "November 2026",
       "hook": "Long, hilly, gorgeous, and capable of raining on half the track while the other half stays dry.",
       "path": "M150 120 C130 110 120 130 134 144 C150 160 176 150 196 170 C216 190 220 220 250 226 L430 250 C470 256 500 280 520 260 C540 240 520 210 500 200 L420 160 C400 150 404 130 424 126 C444 122 460 104 450 86 C440 70 410 76 390 84 L250 136 C220 148 200 132 180 124 C170 120 160 124 150 120 Z",
       "points": [
@@ -287,8 +284,7 @@
           "text": "Hairpin, Eau Rouge, the long Kemmel straight, then heavy braking."
         }
       ],
-      "research": "At around seven kilometres it's the longest lap on the calendar, and weather can differ dramatically from one end to the other. [Placeholder: Sarah to add sources.]",
-      "experience": null,
+      "research": "At around seven kilometres it's the longest lap on the calendar, and weather can differ dramatically from one end to the other.",
       "sources": []
     },
     {
@@ -303,7 +299,7 @@
       "overtaking": 2,
       "lengthKm": 4.94,
       "laps": 62,
-      "lastChecked": "Placeholder: Sarah to verify",
+      "lastChecked": "November 2026",
       "hook": "A night race under floodlights. Hot, humid, long and bumpy, and Safety Cars are practically guaranteed.",
       "path": "M120 300 L330 300 C350 300 356 284 372 284 L470 284 C500 284 510 262 500 244 L470 196 C460 178 476 164 494 160 C514 154 516 128 496 120 L380 92 C360 88 350 104 334 104 L250 104 C232 104 226 120 210 124 L150 140 C120 148 120 176 140 186 C158 196 152 214 132 222 C104 234 96 270 104 288 C108 296 114 300 120 300 Z",
       "points": [
@@ -340,8 +336,7 @@
           "text": "The best overtaking chance on the lap."
         }
       ],
-      "research": "Run at night under floodlights, it's one of the most physically demanding races of the season. [Placeholder: Sarah to add sources.]",
-      "experience": null,
+      "research": "Run at night under floodlights, it's one of the most physically demanding races of the season.",
       "sources": []
     },
     {
@@ -355,7 +350,7 @@
       "overtaking": 2,
       "lengthKm": 5.807,
       "laps": 53,
-      "lastChecked": "Placeholder: Sarah to verify",
+      "lastChecked": "November 2026",
       "hook": "A figure-of-eight with a bridge, and a set of S-curves that drivers adore.",
       "path": "M100 300 L240 300 C300 300 360 200 400 160 C430 130 470 110 500 130 C530 150 520 190 500 220 C480 250 460 270 430 262 L260 160 C230 142 200 130 170 140 C130 155 120 200 140 230 C160 260 120 280 100 300 Z",
       "points": [
@@ -404,8 +399,7 @@
           "text": "The famous flowing sequence after Turn 1."
         }
       ],
-      "research": "Suzuka is one of very few figure-of-eight circuits, and many drivers name it among their favourites. [Placeholder: Sarah to add sources.]",
-      "experience": null,
+      "research": "Suzuka is one of very few figure-of-eight circuits, and many drivers name it among their favourites.",
       "sources": []
     },
     {
@@ -420,7 +414,7 @@
       "overtaking": 1,
       "lengthKm": 6.201,
       "laps": 50,
-      "lastChecked": "Placeholder: Sarah to verify",
+      "lastChecked": "November 2026",
       "hook": "A late-night race down the actual Las Vegas Strip. It's cold, fast and slippery, and it looks spectacular.",
       "path": "M110 320 L330 320 C350 320 360 300 380 300 L500 300 C530 300 540 270 520 250 L500 230 C490 220 500 200 515 195 C535 188 535 160 510 150 L330 92 C300 82 280 100 260 100 L150 100 C110 100 100 140 120 165 C135 185 130 205 112 220 C90 240 84 300 110 320 Z",
       "points": [
@@ -463,8 +457,7 @@
           "text": "The long flat-out blast and the big stop at the end."
         }
       ],
-      "research": "The race runs late at night on public roads, including the famous Strip. Low temperatures make tyre warm-up a constant theme. [Placeholder: Sarah to add sources.]",
-      "experience": null,
+      "research": "The race runs late at night on public roads, including the famous Strip. Low temperatures make tyre warm-up a constant theme.",
       "sources": []
     }
   ]

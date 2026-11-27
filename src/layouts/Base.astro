@@ -99,10 +99,11 @@ const pitwallContext = { page, title: title ?? 'Home', path, season: site.season
 
   .site-header { position: sticky; top: 0; z-index: 50; background: rgba(18, 13, 16, .86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--silver-light); }
   .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; }
-  .brand { display: inline-flex; align-items: center; gap: .6em; text-decoration: none; color: var(--ink); }
-  .brand__name { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 500; font-style: italic; letter-spacing: -0.01em; }
+  .brand__mark { flex: none; display: inline-flex; }
+  .brand { margin-right: 20px; flex: none; display: inline-flex; align-items: center; gap: .6em; text-decoration: none; color: var(--ink); }
+  .brand__name { white-space: nowrap; font-family: var(--font-serif); font-size: 1.2rem; font-weight: 500; font-style: italic; letter-spacing: -0.01em; }
   .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px; }
-  .site-nav a { display: inline-flex; align-items: center; gap: .45em; padding: .45em .7em; border-radius: 6px; color: var(--ink); text-decoration: none; font-size: .92rem; font-weight: 500; white-space: nowrap; }
+  .site-nav a { display: inline-flex; align-items: center; gap: .45em; padding: .45em .6em; border-radius: 6px; color: var(--ink); text-decoration: none; font-size: .92rem; font-weight: 500; white-space: nowrap; }
   .site-nav a:hover { background: var(--pink-soft); color: var(--ink); }
   .site-nav a.is-current { background: var(--board); color: var(--on-board); }
   .site-nav a.is-highlight:not(.is-current) { color: var(--cherry); }
@@ -111,7 +112,7 @@ const pitwallContext = { page, title: title ?? 'Home', path, season: site.season
   .saved-count { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; border-radius: 4px; background: var(--pink); color: var(--cherry-dark); font-size: .7rem; }
   .nav-toggle { display: none; }
 
-  @media (max-width: 1080px) {
+  @media (max-width: 1320px) {
     .nav-toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--silver); border-radius: 10px; background: var(--white); cursor: pointer; }
     .nav-toggle__bars, .nav-toggle__bars::before { display: block; width: 18px; height: 0; border-top: 1.5px solid var(--ink); box-shadow: 0 5px 0 0 var(--ink); position: relative; top: -3px; }
     .nav-toggle__bars::before { content: ""; position: absolute; top: 8.5px; box-shadow: none; }

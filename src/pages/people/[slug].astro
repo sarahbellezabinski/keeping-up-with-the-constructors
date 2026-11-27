@@ -16,7 +16,7 @@ const mate = data.drivers.find((x) => x.team === d.team && x.slug !== d.slug);
         <div><dt>Number</dt><dd>{d.number ? `#${d.number}` : "—"}</dd></div>
         <div><dt>Team</dt><dd><a href={`/people/teams/${team.slug}`}>{team.name}</a></dd></div>
         {mate && <div><dt>Teammate</dt><dd><a href={`/people/${mate.slug}`}>{mate.name}</a></dd></div>}
-        <div><dt>Starts / wins</dt><dd>{d.stats.starts} / {d.stats.wins}</dd></div>
+        {d.stats.starts !== '—' && <div><dt>Starts / wins</dt><dd>{d.stats.starts} / {d.stats.wins}</dd></div>}
       </dl>
     </div>
     <div class="profile__main">

@@ -1,4 +1,4 @@
-# Sarah's Paddock: F1 learning site
+# Keeping Up with the Constructors: F1 learning site
 
 An Astro site. Every page is pre-rendered to static HTML. The only server code is the Pit Wall chat endpoint.
 

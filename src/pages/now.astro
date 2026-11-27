@@ -231,7 +231,7 @@ const clientData = { w, people: { drivers: people.drivers, teams: people.teams }
                 <div class="convo-card__top"><span class={`label news-${c.label}`}>{labelText[c.label]}</span><time class="mono small muted" datetime={c.date}>{c.date}</time></div>
                 <h3>{c.title}</h3>
                 <p>{c.text}</p>
-                {c.sarah && <aside class="sarahs-take"><p>{c.sarah}</p></aside>}
+                {c.sarah && <aside class="sarahs-take">{c.sarah.split(/\n\n+/).map((para: string) => <p>{para}</p>)}</aside>}
                 {c.source && <p class="mono small muted">Source: <a href={c.source.url}>{c.source.label}</a></p>}
                 <button class="btn btn--ghost btn--small ctx-btn" aria-expanded="false" aria-controls={`ctx-${i}`} data-ctx>Wait, give me the context</button>
                 <dl class="ctx" id={`ctx-${i}`} hidden>

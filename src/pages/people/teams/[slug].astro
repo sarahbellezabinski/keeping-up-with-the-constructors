@@ -21,7 +21,7 @@ const drivers = t.drivers.map((s) => data.drivers.find((d) => d.slug === s)!);
       <div class="watch-box"><p class="mono watch-box__h">What to watch</p><p>{t.watch}</p></div>
       <h2 class="h-small">Background</h2>
       <p>{t.background}</p>
-      <p class="mono small muted">Base: {t.base}</p>
+      {t.base && <p class="mono small muted">Base: {t.base}</p>}
       <aside class="sarahs-take"><p>{t.sarah}</p></aside>
     </div>
     <div>
