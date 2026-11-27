@@ -13,7 +13,7 @@ const mate = data.drivers.find((x) => x.team === d.team && x.slug !== d.slug);
     <div class="profile__side">
       <Portrait src={d.portrait} credit={d.portraitCredit} name={d.name} accent={team.accent} number={d.number} size="lg" />
       <dl class="profile__facts mono">
-        <div><dt>Number</dt><dd>#{d.number}</dd></div>
+        <div><dt>Number</dt><dd>{d.number ? `#${d.number}` : "—"}</dd></div>
         <div><dt>Team</dt><dd><a href={`/people/teams/${team.slug}`}>{team.name}</a></dd></div>
         {mate && <div><dt>Teammate</dt><dd><a href={`/people/${mate.slug}`}>{mate.name}</a></dd></div>}
         <div><dt>Starts / wins</dt><dd>{d.stats.starts} / {d.stats.wins}</dd></div>

@@ -176,3 +176,23 @@ if (savedList) {
 }
 
 export { motionOK };
+
+/* ---------- Cute clicker: a tiny confetti burst wherever you click ---------- */
+addEventListener('pointerdown', (e) => {
+  if (!motionOK() || e.pointerType === 'touch' && !(e.target as Element)?.closest?.('button, a')) return;
+  const b = document.createElement('span');
+  b.className = 'click-burst';
+  b.style.left = e.clientX + 'px';
+  b.style.top = e.clientY + 'px';
+  const cols = ['#D6405A', '#F1DCE0', '#FFE7A3', '#FFFFFF'];
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2 + Math.random() * .4, d = 16 + Math.random() * 12;
+    const dot = document.createElement('i');
+    dot.style.background = cols[i % cols.length];
+    dot.style.setProperty('--dx', Math.cos(a) * d + 'px');
+    dot.style.setProperty('--dy', Math.sin(a) * d + 'px');
+    b.appendChild(dot);
+  }
+  document.body.appendChild(b);
+  setTimeout(() => b.remove(), 600);
+}, { passive: true });

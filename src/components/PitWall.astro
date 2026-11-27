@@ -1,4 +1,5 @@
 ---
+import { carMarkup } from "../lib/car";
 /** Pit Wall: the AI race companion. A headset button opens an ivory chat panel. */
 import settings from '../data/pitwall.json';
 import scoring from '../data/scoring.json';
@@ -36,7 +37,7 @@ const boot = {
     <div class="pw-ctx mono" data-pw-ctx></div>
     <div class="pw-log" data-pw-log aria-live="polite"></div>
     <div class="pw-loading" data-pw-loading hidden aria-hidden="true">
-      <svg viewBox="0 0 160 20"><path d="M6 14H154" stroke="#CFCCC8" stroke-width="2" stroke-dasharray="5 5" /><g class="pw-loading__car"><path d="M1 4.5h3l3-1.5h9l6 2.5h3v3h-3l-6 2.5h-9l-3-1.5h-3z" fill="#A52D39" transform="translate(0 3)" /></g></svg>
+      <svg viewBox="0 0 160 20"><path d="M6 14H154" stroke="#6B5961" stroke-width="2" stroke-dasharray="5 5" /><g class="pw-loading__car"><g transform="translate(14 10)" set:html={carMarkup("#C83347", 0.8)} /></g></svg>
       <span class="mono">Checking the data…</span>
     </div>
     <div class="pw-prompts" data-pw-prompts></div>
@@ -57,7 +58,7 @@ const boot = {
 </div>
 
 <style is:global>
-  .pw-fab { position: fixed; right: 20px; bottom: 20px; z-index: 80; display: inline-flex; align-items: center; gap: 8px; height: 56px; padding: 0 18px 0 13px; border-radius: 999px; border: 0; background: var(--cherry); color: var(--ivory); cursor: pointer; box-shadow: 0 10px 30px -10px rgba(165, 45, 57, .7), inset 0 0 0 3px var(--cherry), inset 0 0 0 4px rgba(250, 247, 242, .4); transition: transform .2s var(--ease), background .2s; }
+  .pw-fab { position: fixed; right: 20px; bottom: 20px; z-index: 80; display: inline-flex; align-items: center; gap: 8px; height: 56px; padding: 0 18px 0 13px; border-radius: 999px; border: 0; background: var(--cherry); color: var(--on-board); cursor: pointer; box-shadow: 0 10px 30px -10px rgba(165, 45, 57, .7), inset 0 0 0 3px var(--cherry), inset 0 0 0 4px rgba(250, 247, 242, .4); transition: transform .2s var(--ease), background .2s; }
   .pw-fab:hover { transform: translateY(-2px); background: var(--cherry-dark); }
   .pw-fab__label { font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; }
   .pw-fab__led { fill: rgba(250, 247, 242, .35); transition: fill .4s, filter .4s; }
@@ -81,7 +82,7 @@ const boot = {
   .pw-msg p { margin: 0 0 .55em; }
   .pw-msg p:last-child, .pw-msg ul:last-child { margin-bottom: 0; }
   .pw-msg ul { margin: 0 0 .55em; padding-left: 1.1em; }
-  .pw-msg--user { align-self: flex-end; background: var(--ink); color: var(--ivory); border-bottom-right-radius: 5px; }
+  .pw-msg--user { align-self: flex-end; background: var(--board); color: var(--on-board); border-bottom-right-radius: 5px; }
   .pw-msg--bot { align-self: flex-start; background: var(--white); border: 1px solid var(--silver-light); border-bottom-left-radius: 5px; }
   .pw-msg--bot.is-offline { border-style: dashed; }
   .pw-msg__meta { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 8px; padding-top: 6px; border-top: 1px dashed var(--silver); font: .64rem/1.4 var(--font-mono); color: var(--ink-soft); letter-spacing: .04em; }
@@ -106,7 +107,7 @@ const boot = {
   .pw-input { display: flex; gap: 8px; align-items: flex-end; }
   .pw-input textarea { flex: 1; resize: none; border: 1px solid var(--silver); border-radius: 14px; padding: 10px 12px; font: inherit; font-size: .95rem; background: var(--ivory); color: var(--ink); max-height: 120px; }
   .pw-input textarea:focus { outline: 2px solid var(--cherry); outline-offset: 0; border-color: transparent; }
-  .pw-send { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--cherry); color: var(--ivory); font-size: 1.2rem; cursor: pointer; flex: none; }
+  .pw-send { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--cherry); color: var(--on-board); font-size: 1.2rem; cursor: pointer; flex: none; }
   .pw-foot { margin: 6px 2px 0; font-size: .7rem; color: var(--ink-soft); }
   .pw-foot .text-btn { font-size: .7rem; }
   body.pw-open-mobile { overflow: hidden; }
@@ -116,12 +117,12 @@ const boot = {
   .pw-widget__h { font: .64rem var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cherry); margin: 0 0 8px; display: flex; justify-content: space-between; }
   .pw-tyres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .pw-tyre { display: flex; flex-direction: column; align-items: center; gap: 4px; border: 1px solid var(--silver-light); background: var(--ivory); border-radius: 10px; padding: 8px 4px; cursor: pointer; font: 500 .8rem var(--font-sans); color: var(--ink); }
-  .pw-tyre[aria-expanded="true"] { border-color: var(--ink); background: var(--white); }
+  .pw-tyre[aria-expanded="true"] { border-color: var(--board); background: var(--white); }
   .pw-tyre-info { font-size: .85rem; margin: 8px 0 0; }
   .pw-calc { display: grid; gap: 8px; font-size: .85rem; }
   .pw-calc label { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
   .pw-calc input, .pw-calc select { font: 500 .85rem var(--font-mono); padding: 4px 6px; border: 1px solid var(--silver); border-radius: 6px; width: 92px; background: var(--ivory); }
-  .pw-calc__out { background: var(--ink); color: var(--ivory); border-radius: 8px; padding: 8px 10px; font: .78rem var(--font-mono); }
+  .pw-calc__out { background: var(--board); color: var(--on-board); border-radius: 8px; padding: 8px 10px; font: .78rem var(--font-mono); }
   .pw-calc__rules { font-size: .72rem; color: var(--ink-soft); margin: 0; }
 </style>
 
@@ -267,7 +268,7 @@ const boot = {
         medium: ['Medium', '#E8B92E', 'The all-rounder: decent speed, decent life. A common race-start choice.'],
         hard: ['Hard', '#F4F2EE', 'Slowest at first but lasts longest. Takes a while to warm up after a pit stop.'],
       };
-      w.innerHTML = `<p class="pw-widget__h"><span>The three dry tyres</span><span>Tap one</span></p><div class="pw-tyres">${Object.entries(info).map(([k, [l, c]]) => `<button class="pw-tyre" aria-expanded="false" data-t="${k}"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#242424"/><circle cx="22" cy="22" r="15" fill="none" stroke="${c}" stroke-width="3"/><circle cx="22" cy="22" r="7" fill="#CFCCC8"/></svg>${l}</button>`).join('')}</div><p class="pw-tyre-info" data-ti>Each colour is a different rubber compound. Softer = faster but shorter-lived.</p>`;
+      w.innerHTML = `<p class="pw-widget__h"><span>The three dry tyres</span><span>Tap one</span></p><div class="pw-tyres">${Object.entries(info).map(([k, [l, c]]) => `<button class="pw-tyre" aria-expanded="false" data-t="${k}"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#242424"/><circle cx="22" cy="22" r="15" fill="none" stroke="${c}" stroke-width="3"/><circle cx="22" cy="22" r="7" fill="#6B5961"/></svg>${l}</button>`).join('')}</div><p class="pw-tyre-info" data-ti>Each colour is a different rubber compound. Softer = faster but shorter-lived.</p>`;
       w.querySelectorAll<HTMLButtonElement>('[data-t]').forEach((b) => b.addEventListener('click', () => {
         w.querySelectorAll('[data-t]').forEach((x) => x.setAttribute('aria-expanded', String(x === b)));
         w.querySelector('[data-ti]')!.textContent = info[b.dataset.t!][2];
@@ -275,16 +276,16 @@ const boot = {
     } else if (kind === 'pitstop') {
       w.innerHTML = `<p class="pw-widget__h"><span>Pit stop vs staying out</span><button class="text-btn" style="font-size:.64rem" data-play>Show me</button></p>
         <svg viewBox="0 0 300 120" style="width:100%;height:auto;display:block" role="img" aria-label="Red car pits and loses about 20 seconds; grey car stays out on worn tyres.">
-          <path id="pw-trk" d="M40 40 H260 C285 40 285 90 260 90 H40 C15 90 15 40 40 40 Z" fill="none" stroke="#242424" stroke-width="9"/>
-          <path id="pw-pit" d="M230 90 C220 108 210 108 200 108 H100 C90 108 80 108 70 90" fill="none" stroke="#CFCCC8" stroke-width="6"/>
+          <path id="pw-trk" d="M40 40 H260 C285 40 285 90 260 90 H40 C15 90 15 40 40 40 Z" fill="none" stroke="#4A3B42" stroke-width="9"/>
+          <path id="pw-pit" d="M230 90 C220 108 210 108 200 108 H100 C90 108 80 108 70 90" fill="none" stroke="#6B5961" stroke-width="6"/>
           <rect x="140" y="112" width="20" height="6" fill="#F1DCE0"/>
-          <text x="150" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#5A5655" data-cap>RED PITS · GREY STAYS OUT</text>
+          <text x="150" y="20" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#BBA8B0" data-cap>RED PITS · GREY STAYS OUT</text>
           <g data-a></g><g data-b></g>
         </svg>
         <p class="pw-tyre-info">The stop itself takes about 2–3 seconds, but the slow pit lane costs roughly 20. The payoff is fresh tyres that lap faster afterwards.</p>`;
       const trk = w.querySelector<SVGPathElement>('#pw-trk')!, pit = w.querySelector<SVGPathElement>('#pw-pit')!;
       const a = w.querySelector<SVGGElement>('[data-a]')!, b = w.querySelector<SVGGElement>('[data-b]')!;
-      a.innerHTML = `<g>${carGroup('#A52D39', '#242424', 0.9)}<circle cx="-7" r="2.6" fill="#111" stroke="#E8B92E" stroke-width="1.6" data-ring/></g>`;
+      a.innerHTML = `<g>${carGroup('#D6405A', '#242424', 0.9)}<circle cx="-7" r="2.6" fill="#111" stroke="#E8B92E" stroke-width="1.6" data-ring/></g>`;
       b.innerHTML = `<g>${carGroup('#8E8A86', '#242424', 0.9)}</g>`;
       const A = a.firstElementChild as SVGGElement, B = b.firstElementChild as SVGGElement;
       // Make ids unique-ish if several widgets exist

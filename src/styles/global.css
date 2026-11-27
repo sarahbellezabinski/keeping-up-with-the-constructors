@@ -3,18 +3,23 @@
    ========================================================================== */
 
 :root {
-  /* Palette */
-  --ivory: #FAF7F2;
-  --ivory-deep: #F3EEE6;
-  --cherry: #A52D39;
-  --cherry-dark: #85222D;
-  --pink: #F1DCE0;
-  --pink-soft: #F8ECEE;
-  --ink: #242424;
-  --ink-soft: #5A5655;
-  --silver: #CFCCC8;
-  --silver-light: #E6E3DF;
-  --white: #FFFFFF;
+  /* Palette: night mode. Token names are historical: "ivory" is now the page
+     background, "ink" the main text and "white" the card surface. */
+  color-scheme: dark;
+  --ivory: #120D10;        /* page background (deep aubergine night) */
+  --ivory-deep: #1A1317;   /* alternate sections */
+  --white: #211A1E;        /* cards and panels */
+  --cherry: #D6405A;       /* racing energy: buttons, links, accents */
+  --cherry-dark: #A52D39;  /* the original cherry, for hovers and fills */
+  --pink: #F1DCE0;         /* ballet pink */
+  --pink-soft: #2C1D24;    /* blush-tinted surface */
+  --ink: #F7EEF1;          /* main text */
+  --ink-soft: #BBA8B0;     /* secondary text */
+  --silver: #43363C;       /* borders, diagram lines */
+  --silver-light: #2E2429; /* hairlines */
+  --board: #0A0709;        /* pit boards and timing screens: always black */
+  --on-board: #F7EEF1;
+  --glow: 0 0 0 1px rgba(241, 220, 224, .06), 0 18px 40px -22px rgba(214, 64, 90, .45);
 
   /* Tyre compounds (used by diagrams & the Strategy Lab) */
   --tyre-soft: #D63A45;
@@ -25,7 +30,7 @@
 
   /* Type */
   --font-serif: "Playfair Display", "Didot", Georgia, serif;
-  --font-sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* Layout */
@@ -35,7 +40,7 @@
   --radius: 14px;
   --radius-sm: 8px;
 
-  --shadow: 0 1px 0 rgba(36, 36, 36, 0.04), 0 8px 24px -12px rgba(36, 36, 36, 0.18);
+  --shadow: 0 1px 0 rgba(0, 0, 0, .2), 0 14px 34px -16px rgba(0, 0, 0, .7);
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
@@ -104,7 +109,7 @@ p { margin: 0 0 1em; }
    -------------------------------------------------------------------------- */
 .btn {
   --btn-bg: var(--cherry);
-  --btn-fg: var(--ivory);
+  --btn-fg: var(--on-board);
   --btn-stripe: rgba(250, 247, 242, .55);
   position: relative;
   display: inline-flex; align-items: center; justify-content: center; gap: .55em;
@@ -128,15 +133,15 @@ p { margin: 0 0 1em; }
   border-left: 1px solid var(--btn-stripe);
   border-right: 1px solid var(--btn-stripe);
 }
-.btn:hover { background: var(--cherry-dark); border-color: var(--cherry-dark); color: var(--ivory); transform: translateY(-1px); }
+.btn:hover { background: var(--cherry-dark); border-color: var(--cherry-dark); color: var(--on-board); transform: translateY(-1px); }
 .btn:active { transform: translateY(0); }
-.btn--ghost { --btn-bg: transparent; --btn-fg: var(--ink); --btn-stripe: var(--cherry); border-color: var(--ink); }
-.btn--ghost:hover { background: var(--ink); border-color: var(--ink); --btn-stripe: var(--pink); }
-.btn--pink { --btn-bg: var(--pink); --btn-fg: var(--ink); --btn-stripe: var(--cherry); }
-.btn--pink:hover { background: #E9C9CF; border-color: #E9C9CF; color: var(--ink); }
+.btn--ghost { --btn-bg: transparent; --btn-fg: var(--ink); --btn-stripe: var(--cherry); border-color: var(--ink-soft); }
+.btn--ghost:hover { background: var(--pink); border-color: var(--pink); color: var(--board); --btn-stripe: var(--cherry); }
+.btn--pink { --btn-bg: var(--pink); --btn-fg: var(--board); --btn-stripe: var(--cherry); }
+.btn--pink:hover { background: #FFFFFF; border-color: #FFFFFF; color: var(--board); }
 .btn--small { font-size: .85rem; padding: .55em 1em .55em 1.35em; }
 .btn--small::before { left: .62em; height: .95em; }
-.btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; transform: none !important; }
 .btn .arrow { transition: transform .2s var(--ease); }
 .btn:hover .arrow { transform: translateX(3px); }
 
@@ -176,8 +181,8 @@ p { margin: 0 0 1em; }
   font-size: .72rem;
 }
 .tab:hover { color: var(--ink); }
-.tab[aria-selected="true"], .tab.is-active { background: var(--ink); color: var(--ivory); }
-.tab[aria-selected="true"] .tab-num, .tab.is-active .tab-num { background: var(--cherry); color: var(--ivory); }
+.tab[aria-selected="true"], .tab.is-active { background: var(--pink); color: var(--board); }
+.tab[aria-selected="true"] .tab-num, .tab.is-active .tab-num { background: var(--cherry); color: #FFF4F6; }
 
 /* --------------------------------------------------------------------------
    Cards & labels
@@ -204,9 +209,9 @@ p { margin: 0 0 1em; }
   background: var(--white);
   white-space: nowrap;
 }
-.label--start { background: var(--cherry); border-color: var(--cherry); color: var(--ivory); }
+.label--start { background: var(--cherry); border-color: var(--cherry); color: var(--on-board); }
 .label--pink { background: var(--pink); border-color: var(--pink); color: var(--cherry-dark); }
-.label--ink { background: var(--ink); border-color: var(--ink); color: var(--ivory); }
+.label--ink { background: var(--board); border-color: var(--board); color: var(--on-board); }
 .label--outline-cherry { border-color: var(--cherry); color: var(--cherry); }
 .label--dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
@@ -217,7 +222,7 @@ p { margin: 0 0 1em; }
   border: 1px dashed var(--silver);
   border-radius: var(--radius-sm);
   padding: .8em 1em;
-  background: rgba(255, 255, 255, .6);
+  background: rgba(255, 255, 255, .03);
 }
 .illustrative strong { color: var(--ink); }
 
@@ -256,8 +261,8 @@ p { margin: 0 0 1em; }
 /* Pit board — used for glossary cards and confirmations */
 .pitboard {
   position: relative;
-  background: var(--ink);
-  color: var(--ivory);
+  background: var(--board);
+  color: var(--on-board);
   border-radius: 6px;
   padding: 14px 16px 16px;
   font-family: var(--font-mono);
@@ -290,7 +295,7 @@ p { margin: 0 0 1em; }
 .term-pop {
   position: absolute; z-index: 60;
   width: min(320px, calc(100vw - 32px));
-  background: var(--ink); color: var(--ivory);
+  background: var(--board); color: var(--on-board);
   border-radius: 8px;
   padding: 14px 16px 16px;
   box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(250, 247, 242, .12);
@@ -300,7 +305,7 @@ p { margin: 0 0 1em; }
 .term-pop__title { font-family: var(--font-serif); font-size: 1.25rem; margin: 0 0 .3em; }
 .term-pop p { margin: 0 0 .6em; }
 .term-pop a { color: var(--pink); }
-.term-pop__close { background: none; border: 0; color: var(--ivory); cursor: pointer; font-size: 1.1rem; line-height: 1; padding: 2px 4px; }
+.term-pop__close { background: none; border: 0; color: var(--on-board); cursor: pointer; font-size: 1.1rem; line-height: 1; padding: 2px 4px; }
 
 /* --------------------------------------------------------------------------
    Toast: pit-board confirmation
@@ -369,7 +374,7 @@ html.reduce-motion .pit-toast.is-in { opacity: 1; }
   font: 500 .85rem/1 var(--font-sans); cursor: pointer;
   transition: background .2s, border-color .2s, color .2s;
 }
-.chip[aria-pressed="true"] { background: var(--cherry); border-color: var(--cherry); color: var(--ivory); }
+.chip[aria-pressed="true"] { background: var(--cherry); border-color: var(--cherry); color: var(--on-board); }
 
 details.expander { border-top: 1px solid var(--silver); }
 details.expander:last-of-type { border-bottom: 1px solid var(--silver); }
@@ -413,3 +418,33 @@ html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after 
 }
 
 [hidden] { display: none !important; }
+
+/* --------------------------------------------------------------------------
+   Playful hover: interactive things grow a little, with a springy settle
+   -------------------------------------------------------------------------- */
+:root { --spring: cubic-bezier(.34, 1.56, .64, 1); }
+.btn, .chip, .tab, .text-btn, .pw-chip, .pw-opt, .tyre-btn, .sched__btn, .cl-btn, .pt, .site-nav a, .az a, .gl-card {
+  transition: transform .28s var(--spring), background .2s, color .2s, border-color .2s, box-shadow .2s;
+}
+.btn:hover, .btn:focus-visible { transform: scale(1.07); box-shadow: 0 10px 26px -12px rgba(214, 64, 90, .7); }
+.btn:active { transform: scale(.97); }
+.chip:hover, .tab:hover, .pw-chip:hover, .tyre-btn:hover, .site-nav a:hover, .az a:hover { transform: scale(1.08); }
+.text-btn:hover { transform: scale(1.06); }
+.pw-opt:hover:not([disabled]) { transform: scale(1.03); }
+.gl-card:hover { transform: scale(1.04) rotate(-1deg); }
+html.reduce-motion .btn:hover, html.reduce-motion .chip:hover, html.reduce-motion .tab:hover, html.reduce-motion .gl-card:hover { transform: none; }
+
+/* --------------------------------------------------------------------------
+   Cute cursor: a tiny cherry car points the way; a pink helmet on clickables
+   -------------------------------------------------------------------------- */
+@media (pointer: fine) {
+  html, body { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M3 2 L24 11 L15 13.5 L11.5 22 Z' fill='%23D6405A' stroke='%23FFF4F6' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='13' cy='11' r='2.2' fill='%23FFF4F6'/%3E%3C/svg%3E") 3 2, auto; }
+  a, button, [role="button"], select, summary, label[for], .chip, .tab {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 30 30'%3E%3Ccircle cx='15' cy='15' r='12' fill='%23F1DCE0' stroke='%23D6405A' stroke-width='2'/%3E%3Crect x='7' y='12' width='16' height='7' rx='3.5' fill='%230A0709'/%3E%3Crect x='10' y='13.5' width='5' height='1.8' rx='.9' fill='%23fff'/%3E%3Cpath d='M5 9 Q15 1 25 9' fill='none' stroke='%23D6405A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 15 15, pointer;
+  }
+  input, textarea { cursor: text; }
+}
+.click-burst { position: fixed; z-index: 120; pointer-events: none; width: 0; height: 0; }
+.click-burst i { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; animation: burst .55s cubic-bezier(.2, .7, .2, 1) forwards; }
+.click-burst i:nth-child(3n) { border-radius: 1px; width: 7px; height: 3px; }
+@keyframes burst { from { transform: translate(0, 0) scale(1); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(.3); opacity: 0; } }

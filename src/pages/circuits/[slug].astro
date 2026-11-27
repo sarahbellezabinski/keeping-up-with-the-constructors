@@ -32,9 +32,9 @@ const kindLabel: Record<string, string> = { corner: 'Corner', braking: 'Braking 
   <section class="wrap map-wrap" data-map>
     <div class="map card card--flat">
       <svg viewBox="0 0 600 400" class="map__svg" role="group" aria-label={`Stylised map of ${c.name}. Numbered points can be selected for explanations.`}>
-        <path d={c.path} fill="none" stroke="#F1DCE0" stroke-width="30" stroke-linejoin="round" />
-        <path d={c.path} fill="none" stroke="#242424" stroke-width="10" stroke-linejoin="round" />
-        <path data-hl fill="none" stroke="#A52D39" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
+        <path d={c.path} fill="none" stroke="#3E2933" stroke-width="30" stroke-linejoin="round" />
+        <path d={c.path} fill="none" stroke="#EDE2E6" stroke-width="9" stroke-linejoin="round" />
+        <path data-hl fill="none" stroke="#D6405A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0" />
         <path data-track d={c.path} fill="none" stroke="none" />
         <g data-sf></g>
         <g data-points></g>
@@ -105,10 +105,10 @@ const kindLabel: Record<string, string> = { corner: 'Corner', braking: 'Braking 
   .map__note { margin: 6px 4px 0; }
   .map__svg :global(.pt) { cursor: pointer; outline: none; }
   .map__svg :global(.pt circle) { transition: r .2s, fill .2s; }
-  .map__svg :global(.pt:hover circle), .map__svg :global(.pt:focus-visible circle), .map__svg :global(.pt.is-active circle) { fill: #A52D39; }
+  .map__svg :global(.pt:hover circle), .map__svg :global(.pt:focus-visible circle), .map__svg :global(.pt.is-active circle) { fill: #D6405A; }
   .map__svg :global(.pt:hover text), .map__svg :global(.pt:focus-visible text), .map__svg :global(.pt.is-active text) { fill: #FAF7F2; }
-  .map__svg :global(.pt:focus-visible circle) { stroke: #A52D39; stroke-width: 3; }
-  .point-card { background: var(--ink); color: var(--ivory); border-radius: var(--radius); padding: 20px 22px; min-height: 180px; }
+  .map__svg :global(.pt:focus-visible circle) { stroke: #D6405A; stroke-width: 3; }
+  .point-card { background: var(--board); color: var(--on-board); border-radius: var(--radius); padding: 20px 22px; min-height: 180px; }
   .point-card__kind { color: var(--pink); text-transform: uppercase; letter-spacing: .12em; font-size: .7rem; margin: 0 0 .5em; }
   .point-card__title { font-size: 1.5rem; }
   .point-card p:last-child { margin: 0; }
@@ -117,7 +117,7 @@ const kindLabel: Record<string, string> = { corner: 'Corner', braking: 'Braking 
   .section-row p { margin: .2em 0 0; }
   .points-list ol { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px 32px; }
   .points-list li { display: flex; gap: 14px; border-top: 1px solid var(--silver); padding-top: 12px; }
-  .points-list .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--ivory); flex: none; }
+  .points-list .num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--board); color: var(--on-board); flex: none; }
   .points-list p { margin: .4em 0 0; }
   .two-voices { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; }
   @media (max-width: 760px) { .two-voices { grid-template-columns: 1fr; } }
@@ -137,13 +137,13 @@ const kindLabel: Record<string, string> = { corner: 'Corner', braking: 'Braking 
   const car = root.querySelector<SVGGElement>('[data-car]')!;
   const hl = root.querySelector<SVGPathElement>('[data-hl]')!;
   const card = root.querySelector<HTMLElement>('[data-point-card]')!;
-  car.innerHTML = `<g>${carGroup('#A52D39', '#242424', 1.6)}</g>`;
+  car.innerHTML = `<g>${carGroup('#D6405A', '#242424', 1.6)}</g>`;
   const carInner = car.firstElementChild as SVGGElement;
 
   // Start/finish marker
   const s0 = track.getPointAtLength(0), s1 = track.getPointAtLength(4);
   const ang = Math.atan2(s1.y - s0.y, s1.x - s0.x) * 180 / Math.PI;
-  root.querySelector('[data-sf]')!.innerHTML = `<g transform="translate(${s0.x} ${s0.y}) rotate(${ang})">${[0, 1, 2, 3].map((i) => `<rect x="${(i % 2) * 4 - 4}" y="${Math.floor(i / 2) * 6 - 6}" width="4" height="6" fill="${(i + Math.floor(i / 2)) % 2 ? '#FAF7F2' : '#A52D39'}"/>`).join('')}</g>`;
+  root.querySelector('[data-sf]')!.innerHTML = `<g transform="translate(${s0.x} ${s0.y}) rotate(${ang})">${[0, 1, 2, 3].map((i) => `<rect x="${(i % 2) * 4 - 4}" y="${Math.floor(i / 2) * 6 - 6}" width="4" height="6" fill="${(i + Math.floor(i / 2)) % 2 ? '#FAF7F2' : '#D6405A'}"/>`).join('')}</g>`;
 
   // Numbered points, offset slightly outward from the track
   const cx = 300, cy = 200;
@@ -151,7 +151,7 @@ const kindLabel: Record<string, string> = { corner: 'Corner', braking: 'Braking 
     const pt = track.getPointAtLength((p.at % 1) * T);
     const dx = pt.x - cx, dy = pt.y - cy, d = Math.hypot(dx, dy) || 1;
     const x = pt.x + (dx / d) * 22, y = pt.y + (dy / d) * 22;
-    ptsG.insertAdjacentHTML('beforeend', `<g class="pt" tabindex="0" role="button" aria-label="${i + 1}: ${p.title}" data-pt="${i}" transform="translate(${x} ${y})"><line x1="0" y1="0" x2="${pt.x - x}" y2="${pt.y - y}" stroke="#A52D39" stroke-width="1.5"/><circle r="13" fill="#FAF7F2" stroke="#242424" stroke-width="1.5"/><text text-anchor="middle" dy="4.5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#242424">${i + 1}</text></g>`);
+    ptsG.insertAdjacentHTML('beforeend', `<g class="pt" tabindex="0" role="button" aria-label="${i + 1}: ${p.title}" data-pt="${i}" transform="translate(${x} ${y})"><line x1="0" y1="0" x2="${pt.x - x}" y2="${pt.y - y}" stroke="#D6405A" stroke-width="1.5"/><circle r="13" fill="#FAF7F2" stroke="#242424" stroke-width="1.5"/><text text-anchor="middle" dy="4.5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#242424">${i + 1}</text></g>`);
   });
   const pts = [...ptsG.querySelectorAll<SVGGElement>('.pt')];
   const select = (i: number) => {

@@ -1,19 +1,20 @@
 ---
+import { carMarkup } from "../lib/car";
 import data from '../data/race-start.json';
 const slots = Array.from({ length: 10 }, (_, i) => ({ x: 560 - i * 48, y: i % 2 === 0 ? 166 : 234, p: i + 1 }));
-const colours = ['#A52D39', '#242424', '#8E8A86', '#E7A6B2', '#5A5655', '#C98A3A', '#3D6E8F', '#A52D39', '#B5B1AC', '#242424'];
+const colours = ['#D6405A', '#242424', '#8E8A86', '#E7A6B2', '#BBA8B0', '#C98A3A', '#3D6E8F', '#D6405A', '#B5B1AC', '#242424'];
 ---
 <div class="rs" data-race-start>
   <div class="rs__stage">
     <svg viewBox="0 0 820 380" role="img" aria-labelledby="rs-title" class="rs__svg">
       <title id="rs-title">A simplified starting grid with ten cars, five start lights and the first corner.</title>
-      <rect width="820" height="380" fill="#F3EEE6" />
-      <path d="M0 200 H640" stroke="#E6E3DF" stroke-width="170" />
-      <path d="M600 200 C730 200 768 150 776 60 L780 -20" fill="none" stroke="#E6E3DF" stroke-width="100" />
-      <path d="M0 200 H640" stroke="#2C2B2A" stroke-width="150" />
-      <path d="M600 200 C730 200 768 150 776 60 L780 -20" fill="none" stroke="#2C2B2A" stroke-width="84" />
+      <rect width="820" height="380" fill="#1A1317" />
+      <path d="M0 200 H640" stroke="#3A2C33" stroke-width="170" />
+      <path d="M600 200 C730 200 768 150 776 60 L780 -20" fill="none" stroke="#3A2C33" stroke-width="100" />
+      <path d="M0 200 H640" stroke="#0D090B" stroke-width="150" />
+      <path d="M600 200 C730 200 768 150 776 60 L780 -20" fill="none" stroke="#0D090B" stroke-width="84" />
       <!-- kerbs on T1 -->
-      <path d="M700 262 C760 240 808 190 818 110" fill="none" stroke="#A52D39" stroke-width="7" stroke-dasharray="10 10" />
+      <path d="M700 262 C760 240 808 190 818 110" fill="none" stroke="#D6405A" stroke-width="7" stroke-dasharray="10 10" />
       <path d="M700 262 C760 240 808 190 818 110" fill="none" stroke="#FAF7F2" stroke-width="7" stroke-dasharray="10 10" stroke-dashoffset="10" />
       <!-- grid boxes -->
       {slots.map((s) => <path d={`M${s.x + 22} ${s.y - 16} h-12 M${s.x + 22} ${s.y + 16} h-12 M${s.x + 22} ${s.y - 16} v32`} stroke="#FAF7F2" stroke-width="2" fill="none" opacity=".75" />)}
@@ -21,7 +22,7 @@ const colours = ['#A52D39', '#242424', '#8E8A86', '#E7A6B2', '#5A5655', '#C98A3A
       <g>{Array.from({ length: 30 }).map((_, i) => <rect x={598 + (i % 2) * 6} y={125 + Math.floor(i / 2) * 10} width="6" height="5" fill={(i % 2) ? '#242424' : '#FAF7F2'} transform={`translate(0 ${(Math.floor(i / 2) % 2) * 5})`} />)}</g>
       <!-- turn 1 highlight -->
       <ellipse data-t1 cx="740" cy="140" rx="96" ry="110" fill="#F1DCE0" opacity="0" />
-      <text data-t1-label x="650" y="40" font-family="JetBrains Mono, monospace" font-size="12" fill="#A52D39" opacity="0">TURN 1 · BRAKING ZONE</text>
+      <text data-t1-label x="650" y="40" font-family="JetBrains Mono, monospace" font-size="12" fill="#D6405A" opacity="0">TURN 1 · BRAKING ZONE</text>
       <!-- gantry -->
       <g transform="translate(486 24)">
         <rect x="0" y="0" width="200" height="56" rx="6" fill="#242424" />
@@ -32,41 +33,35 @@ const colours = ['#A52D39', '#242424', '#8E8A86', '#E7A6B2', '#5A5655', '#C98A3A
             <circle data-light={i} cx="0" cy="38" r="8" fill="#3a3a3a" />
           </g>
         ))}
-        <rect x="96" y="56" width="8" height="48" fill="#5A5655" />
+        <rect x="96" y="56" width="8" height="48" fill="#BBA8B0" />
       </g>
       <!-- position labels -->
       <g data-pos-labels opacity="0" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">
         {slots.map((s) => (
           <g transform={`translate(${s.x - 30} ${s.y - 30})`}>
-            <rect width="30" height="16" rx="3" fill={s.p === 1 ? '#A52D39' : '#FAF7F2'} />
+            <rect width="30" height="16" rx="3" fill={s.p === 1 ? '#D6405A' : '#FAF7F2'} />
             <text x="15" y="12" text-anchor="middle" fill={s.p === 1 ? '#FAF7F2' : '#242424'}>P{s.p}</text>
           </g>
         ))}
-        <text x="20" y="108" font-size="11" fill="#5A5655">RACING LINE · MORE GRIP</text>
-        <text x="20" y="300" font-size="11" fill="#5A5655">OTHER SIDE · DUSTIER</text>
+        <text x="20" y="108" font-size="11" fill="#BBA8B0">RACING LINE · MORE GRIP</text>
+        <text x="20" y="300" font-size="11" fill="#BBA8B0">OTHER SIDE · DUSTIER</text>
       </g>
       <!-- cars -->
       <g data-cars>
         {slots.map((s, i) => (
           <g data-car={i} transform={`translate(${s.x} ${s.y})`}>
-            <g transform="scale(1.45) translate(-13 -7)">
-              <rect x="3" y="0.5" width="5" height="3" rx="1" fill="#111" /><rect x="3" y="10.5" width="5" height="3" rx="1" fill="#111" />
-              <rect x="17" y="1" width="4.5" height="2.6" rx="1" fill="#111" /><rect x="17" y="10.4" width="4.5" height="2.6" rx="1" fill="#111" />
-              <path d="M1 4.5h3l3-1.5h9l6 2.5h3v3h-3l-6 2.5h-9l-3-1.5h-3z" fill={colours[i]} stroke={colours[i] === '#242424' ? '#5A5655' : 'none'} stroke-width=".5" />
-              <rect x="0.5" y="3" width="2" height="8" rx="0.6" fill={colours[i]} /><rect x="24" y="3.6" width="1.6" height="6.8" rx="0.6" fill={colours[i]} />
-              <ellipse cx="12" cy="7" rx="2.6" ry="1.7" fill="#FAF7F2" opacity=".85" />
-            </g>
+            <g set:html={carMarkup(colours[i], 1.5)} />
           </g>
         ))}
       </g>
       <!-- formation lap mini-map -->
       <g data-minimap opacity="0" transform="translate(40 24)">
-        <rect width="150" height="80" rx="8" fill="#FAF7F2" stroke="#CFCCC8" />
+        <rect width="150" height="80" rx="8" fill="#FAF7F2" stroke="#6B5961" />
         <path id="rs-mini" d="M30 60 H110 C135 60 135 22 110 22 H44 C20 22 12 60 30 60 Z" fill="none" stroke="#242424" stroke-width="3" />
-        <circle data-mini-dot r="5" fill="#A52D39" cx="30" cy="60" />
-        <text x="75" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#5A5655">FORMATION LAP</text>
+        <circle data-mini-dot r="5" fill="#D6405A" cx="30" cy="60" />
+        <text x="75" y="14" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#BBA8B0">FORMATION LAP</text>
       </g>
-      <text data-status x="20" y="364" font-family="JetBrains Mono, monospace" font-size="12" fill="#5A5655">READY · PRESS "LIGHTS OUT"</text>
+      <text data-status x="20" y="364" font-family="JetBrains Mono, monospace" font-size="12" fill="#BBA8B0">READY · PRESS "LIGHTS OUT"</text>
     </svg>
   </div>
 

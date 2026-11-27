@@ -1,594 +1,795 @@
 {
-  "_readme": "The Paddock, Right Now. MANUALLY UPDATED weekend briefing. Sarah updates this file after each session with verified results and sources. Everything currently here is a FICTIONAL SAMPLE weekend so the page can be built and tested. 'status' is provisional or final. Times are ISO 8601 with time zone (UTC 'Z' is easiest); the page converts them to each reader's local time. Points in 'championship.after' should match the official standings; the page does not recalculate them.",
-  "isSample": true,
+  "_readme": "The Paddock, Right Now. Manually updated weekend briefing. Sarah updates this file after each session with verified results and sources. 'status' is provisional or final. Times are ISO 8601 in UTC; readers see their local time. Values shown as '—' weren't confirmed from sources yet. Points in championship.after should match the official standings: the page doesn't recalculate them, and 'before' = after minus this race's points.",
+  "isSample": false,
+  "verifyNote": "Compiled from news and results sites on 27 Nov 2026 (formula1.com couldn't be opened directly). Sources disagree on parts of the grid and on 14th/15th; check against the official FIA documents and mark sections 'final'.",
   "event": {
-    "name": "Sample Grand Prix",
+    "name": "Las Vegas Grand Prix",
     "round": 21,
-    "of": 24,
+    "of": 23,
     "season": 2026,
-    "circuit": "silverstone",
-    "circuitName": "Silverstone-style sample circuit",
-    "sampleGridNote": "The sample grid has 12 cars, so Q1 and Q2 each eliminate 3."
+    "circuit": "las-vegas",
+    "circuitName": "Las Vegas Strip Circuit",
+    "sampleGridNote": "Qualifying times are shown where published; '—' means we haven't confirmed the time yet."
   },
   "sessions": [
     {
       "id": "fp1",
       "name": "Practice 1",
-      "start": "2026-11-20T11:30:00Z",
+      "start": "2026-11-20T00:30:00Z",
       "status": "final",
-      "updated": "2026-11-20T12:45:00Z",
-      "summary": "Alex Placeholder fastest; most teams focused on long runs."
+      "updated": "2026-11-20T02:00:00Z",
+      "summary": "Practice results not entered."
     },
     {
       "id": "fp2",
       "name": "Practice 2",
-      "start": "2026-11-20T15:00:00Z",
+      "start": "2026-11-20T04:00:00Z",
       "status": "final",
-      "updated": "2026-11-20T16:15:00Z",
-      "summary": "Team Noir quickest on one-lap pace; softs fading fast on long runs."
+      "updated": "2026-11-20T05:30:00Z",
+      "summary": "Practice results not entered."
     },
     {
       "id": "fp3",
       "name": "Practice 3",
-      "start": "2026-11-21T10:30:00Z",
+      "start": "2026-11-21T00:30:00Z",
       "status": "final",
-      "updated": "2026-11-21T11:40:00Z",
-      "summary": "A red flag interrupted the session; Jo Sample topped the times."
+      "updated": "2026-11-21T02:00:00Z",
+      "summary": "Verstappen and Russell clashed over track position, which kicked off the weekend's war of words."
     },
     {
       "id": "quali",
       "name": "Qualifying",
-      "start": "2026-11-21T14:00:00Z",
+      "start": "2026-11-21T04:00:00Z",
       "status": "final",
-      "updated": "2026-11-21T16:30:00Z",
-      "summary": "Pole for Jo Sample, by less than a tenth of a second."
+      "updated": "2026-11-21T06:00:00Z",
+      "summary": "Antonelli was fastest, but a five-place penalty handed pole to Verstappen."
     },
     {
       "id": "race",
       "name": "Race",
-      "start": "2026-11-22T14:00:00Z",
+      "start": "2026-11-22T04:00:00Z",
       "status": "provisional",
-      "updated": "2026-11-22T16:20:00Z",
-      "summary": "Alex Placeholder wins; a Rosé double podium after a well-timed Safety Car stop."
+      "updated": "2026-11-23T12:00:00Z",
+      "summary": "Verstappen won from Norris and Piastri, on a night dominated by the Ferrari clash."
     }
   ],
+  "scheduleNote": "Session start times: Sarah to verify against the official timetable.",
   "next": {
-    "name": "Sample Desert Grand Prix",
-    "firstSession": "2026-12-04T09:30:00Z",
-    "race": "2026-12-06T13:00:00Z"
+    "name": "Qatar Grand Prix",
+    "firstSession": null,
+    "race": null
   },
   "sources": [
     {
-      "label": "Official classification (sample placeholder link)",
-      "url": "#"
+      "label": "Formula1.com race result",
+      "url": "https://www.formula1.com/en/results/2026/races/1300/las-vegas/race-result"
     },
     {
-      "label": "Stewards' decisions (sample placeholder link)",
-      "url": "#"
+      "label": "Formula1.com qualifying",
+      "url": "https://www.formula1.com/en/results/2026/races/1300/las-vegas/qualifying"
+    },
+    {
+      "label": "Wikipedia: 2026 Las Vegas Grand Prix",
+      "url": "https://en.wikipedia.org/wiki/2026_Las_Vegas_Grand_Prix"
+    },
+    {
+      "label": "PlanetF1 results",
+      "url": "https://www.planetf1.com/results/las-vegas-grand-prix"
+    },
+    {
+      "label": "Crash.net standings after Las Vegas",
+      "url": "https://www.crash.net/f1/results/1110733/1/new-f1-championship-standings-after-las-vegas-grand-prix"
     }
   ],
   "qualifying": {
     "status": "final",
-    "updated": "2026-11-21T16:30:00Z",
+    "updated": "2026-11-21T06:00:00Z",
     "results": [
       {
         "pos": 1,
-        "driver": "jo-sample",
-        "q1": "1:28.214",
-        "q2": "1:27.903",
-        "q3": "1:27.412"
+        "driver": "kimi-antonelli",
+        "time": "1:33.893",
+        "out": null
       },
       {
         "pos": 2,
-        "driver": "alex-placeholder",
-        "q1": "1:28.150",
-        "q2": "1:27.880",
-        "q3": "1:27.498"
+        "driver": "max-verstappen",
+        "time": "1:34.151",
+        "out": null
       },
       {
         "pos": 3,
-        "driver": "charlie-standin",
-        "q1": "1:28.402",
-        "q2": "1:28.011",
-        "q3": "1:27.611"
+        "driver": "george-russell",
+        "time": "1:34.224",
+        "out": null
       },
       {
         "pos": 4,
-        "driver": "robin-draft",
-        "q1": "1:28.377",
-        "q2": "1:28.050",
-        "q3": "1:27.702"
+        "driver": "lando-norris",
+        "time": "1:34.244",
+        "out": null
       },
       {
         "pos": 5,
-        "driver": "sam-example",
-        "q1": "1:28.290",
-        "q2": "1:28.102",
-        "q3": "1:27.845"
+        "driver": "isack-hadjar",
+        "time": "1:34.592",
+        "out": null
       },
       {
         "pos": 6,
-        "driver": "max-template",
-        "q1": "1:28.511",
-        "q2": "1:28.199",
-        "q3": "1:28.010"
+        "driver": "arvid-lindblad",
+        "time": "1:34.668",
+        "out": null
       },
       {
         "pos": 7,
-        "driver": "riley-mockup",
-        "q1": "1:28.560",
-        "q2": "1:28.221",
-        "q3": null
+        "driver": "oscar-piastri",
+        "time": "1:34.899",
+        "out": null
       },
       {
         "pos": 8,
-        "driver": "noor-dummy",
-        "q1": "1:28.488",
-        "q2": "1:28.305",
-        "q3": null
+        "driver": "liam-lawson",
+        "time": "1:35.090",
+        "out": null
       },
       {
         "pos": 9,
-        "driver": "ellis-proxy",
-        "q1": "1:28.620",
-        "q2": "1:28.390",
-        "q3": null
+        "driver": "pierre-gasly",
+        "time": "1:35.105",
+        "out": null
       },
       {
         "pos": 10,
-        "driver": "kit-fillin",
-        "q1": "1:28.702",
-        "q2": null,
-        "q3": null
+        "driver": "franco-colapinto",
+        "time": "1:35.314",
+        "out": null
       },
       {
         "pos": 11,
-        "driver": "rowan-tempest",
-        "q1": "1:28.811",
-        "q2": null,
-        "q3": null
+        "driver": "charles-leclerc",
+        "time": "1:35.197",
+        "out": "Q2"
       },
       {
         "pos": 12,
-        "driver": "dani-specimen",
-        "q1": "1:29.034",
-        "q2": null,
-        "q3": null
+        "driver": "lewis-hamilton",
+        "time": null,
+        "out": "Q2"
+      },
+      {
+        "pos": 13,
+        "driver": "nico-hulkenberg",
+        "time": null,
+        "out": "Q2"
+      },
+      {
+        "pos": 14,
+        "driver": "carlos-sainz",
+        "time": null,
+        "out": "Q2"
+      },
+      {
+        "pos": 15,
+        "driver": "gabriel-bortoleto",
+        "time": null,
+        "out": "Q2"
+      },
+      {
+        "pos": 16,
+        "driver": "alexander-albon",
+        "time": null,
+        "out": "Q1"
+      },
+      {
+        "pos": 17,
+        "driver": "rafael-camara",
+        "time": "1:36.220",
+        "out": "Q1"
+      },
+      {
+        "pos": 18,
+        "driver": "sergio-perez",
+        "time": "1:37.383",
+        "out": "Q1"
+      },
+      {
+        "pos": 19,
+        "driver": "fernando-alonso",
+        "time": "1:37.400",
+        "out": "Q1"
+      },
+      {
+        "pos": 20,
+        "driver": "lance-stroll",
+        "time": "1:37.550",
+        "out": "Q1"
+      },
+      {
+        "pos": 21,
+        "driver": "valtteri-bottas",
+        "time": "1:37.601",
+        "out": "Q1"
+      },
+      {
+        "pos": 22,
+        "driver": "oliver-bearman",
+        "time": null,
+        "out": "Q1"
       }
     ],
     "stages": [
       {
         "id": "Q1",
-        "summary": "Kit Fillin, Rowan Tempest and Dani Specimen were knocked out. Kit missed Q2 by less than a tenth after a scruffy final corner.",
-        "cutoff": "1:28.620"
+        "summary": "Out in Q1: Albon, Câmara, Pérez, Alonso, Stroll and Bottas. Bearman didn't set a representative time."
       },
       {
         "id": "Q2",
-        "summary": "Riley Mockup, Noor Dummy and Ellis Proxy were out. Azure were caught out by a late improvement from Max Template.",
-        "cutoff": "1:28.199"
+        "summary": "Both Ferraris were knocked out: Leclerc 11th and Hamilton 12th, ahead of Hülkenberg, Sainz and Bortoleto."
       },
       {
         "id": "Q3",
-        "summary": "Jo Sample snatched pole on the very last lap, 0.086s ahead of Alex Placeholder. Robin Draft qualified fourth but has a grid penalty."
+        "summary": "Antonelli topped Q3 with a 1:33.893, 0.258s clear of Verstappen. His five-place power unit penalty handed pole to Verstappen, with Russell alongside."
       }
     ]
   },
   "grid": {
-    "status": "final",
-    "updated": "2026-11-22T11:00:00Z",
+    "status": "provisional",
+    "updated": "2026-11-21T08:00:00Z",
+    "note": "Worked out from qualifying plus the reported penalties. Sources disagree on a few places (including 5th/6th), so Sarah should check the official starting grid.",
     "entries": [
       {
         "pos": 1,
-        "driver": "jo-sample",
-        "qualified": 1,
-        "note": null
-      },
-      {
-        "pos": 2,
-        "driver": "alex-placeholder",
+        "driver": "max-verstappen",
         "qualified": 2,
         "note": null
       },
       {
-        "pos": 3,
-        "driver": "charlie-standin",
+        "pos": 2,
+        "driver": "george-russell",
         "qualified": 3,
         "note": null
       },
       {
+        "pos": 3,
+        "driver": "lando-norris",
+        "qualified": 4,
+        "note": null
+      },
+      {
         "pos": 4,
-        "driver": "sam-example",
+        "driver": "isack-hadjar",
         "qualified": 5,
         "note": null
       },
       {
         "pos": 5,
-        "driver": "max-template",
+        "driver": "arvid-lindblad",
         "qualified": 6,
         "note": null
       },
       {
         "pos": 6,
-        "driver": "riley-mockup",
-        "qualified": 7,
-        "note": null
+        "driver": "kimi-antonelli",
+        "qualified": 1,
+        "note": "5-place grid penalty for power unit changes"
       },
       {
         "pos": 7,
-        "driver": "noor-dummy",
+        "driver": "liam-lawson",
         "qualified": 8,
         "note": null
       },
       {
         "pos": 8,
-        "driver": "ellis-proxy",
+        "driver": "pierre-gasly",
         "qualified": 9,
         "note": null
       },
       {
         "pos": 9,
-        "driver": "robin-draft",
-        "qualified": 4,
-        "note": "5-place grid penalty: additional power unit components beyond the season allowance"
-      },
-      {
-        "pos": 10,
-        "driver": "kit-fillin",
+        "driver": "franco-colapinto",
         "qualified": 10,
         "note": null
       },
       {
-        "pos": 11,
-        "driver": "rowan-tempest",
+        "pos": 10,
+        "driver": "charles-leclerc",
         "qualified": 11,
         "note": null
       },
       {
-        "pos": 12,
-        "driver": "dani-specimen",
+        "pos": 11,
+        "driver": "lewis-hamilton",
         "qualified": 12,
         "note": null
+      },
+      {
+        "pos": 12,
+        "driver": "nico-hulkenberg",
+        "qualified": 13,
+        "note": null
+      },
+      {
+        "pos": 13,
+        "driver": "gabriel-bortoleto",
+        "qualified": 15,
+        "note": null
+      },
+      {
+        "pos": 14,
+        "driver": "alexander-albon",
+        "qualified": 16,
+        "note": null
+      },
+      {
+        "pos": 15,
+        "driver": "rafael-camara",
+        "qualified": 17,
+        "note": null
+      },
+      {
+        "pos": 16,
+        "driver": "sergio-perez",
+        "qualified": 18,
+        "note": null
+      },
+      {
+        "pos": 17,
+        "driver": "oscar-piastri",
+        "qualified": 7,
+        "note": "10-place grid penalty for exceeding his engine allocation"
+      },
+      {
+        "pos": 18,
+        "driver": "fernando-alonso",
+        "qualified": 19,
+        "note": null
+      },
+      {
+        "pos": 19,
+        "driver": "valtteri-bottas",
+        "qualified": 21,
+        "note": null
+      },
+      {
+        "pos": 20,
+        "driver": "carlos-sainz",
+        "qualified": 14,
+        "note": "10-place grid penalty"
+      },
+      {
+        "pos": 21,
+        "driver": "lance-stroll",
+        "qualified": 20,
+        "note": "10-place grid penalty"
+      },
+      {
+        "pos": 22,
+        "driver": "oliver-bearman",
+        "qualified": 22,
+        "note": "35-place grid penalty (back of the grid)"
       }
     ]
   },
   "race": {
     "status": "provisional",
-    "updated": "2026-11-22T16:20:00Z",
-    "laps": 52,
+    "updated": "2026-11-23T12:00:00Z",
+    "laps": 50,
     "results": [
       {
         "pos": 1,
-        "driver": "alex-placeholder",
-        "grid": 2,
+        "driver": "max-verstappen",
+        "grid": 1,
         "status": "Finished",
-        "gap": "1:31:04.882",
+        "gap": "1:27:39.624",
         "points": 25,
         "penalty": null,
-        "story": "Took the lead when Jo's tyres faded on lap 24, then controlled the restart after the Safety Car. It was a calm, quietly brilliant afternoon, and it stretched the championship lead."
+        "story": "Inherited pole when Antonelli's penalty kicked in, then held off Norris by just over half a second at the flag. It was his fourth win of the season."
       },
       {
         "pos": 2,
-        "driver": "charlie-standin",
+        "driver": "lando-norris",
         "grid": 3,
         "status": "Finished",
-        "gap": "+3.214s",
+        "gap": "+0.639s",
         "points": 18,
         "penalty": null,
-        "story": "Rosé pitted the moment the Safety Car was called on lap 31. That cheap stop jumped Charlie ahead of Jo, and Charlie held on for second."
+        "story": "Started third and finished a whisker behind Verstappen. Every point matters in McLaren's fight with Red Bull for third in the constructors'."
       },
       {
         "pos": 3,
-        "driver": "max-template",
-        "grid": 5,
+        "driver": "oscar-piastri",
+        "grid": 17,
         "status": "Finished",
-        "gap": "+5.880s",
+        "gap": "+1.529s",
         "points": 15,
         "penalty": null,
-        "story": "Same Safety Car call as their teammate, on the next lap. Max gained two places in the pits and defended brilliantly to the flag for a surprise podium."
+        "story": "Started 17th after a 10-place engine penalty and climbed all the way to the podium. Plus fourteen places, and the comeback drive of the night."
       },
       {
         "pos": 4,
-        "driver": "jo-sample",
-        "grid": 1,
+        "driver": "kimi-antonelli",
+        "grid": 6,
         "status": "Finished",
-        "gap": "+8.102s",
+        "gap": "—",
         "points": 12,
         "penalty": null,
-        "story": "Started from pole and led early, but the soft tyres faded faster than expected. Then the Safety Car came at exactly the wrong moment. Fourth place, and a painful one."
+        "story": "The newly crowned World Champion was fastest in qualifying but started sixth because of a power unit penalty. He held off his teammate in the late laps."
       },
       {
         "pos": 5,
-        "driver": "robin-draft",
-        "grid": 9,
+        "driver": "pierre-gasly",
+        "grid": 8,
         "status": "Finished",
-        "gap": "+14.660s",
+        "gap": "—",
         "points": 10,
         "penalty": null,
-        "story": "Started ninth after a five-place grid penalty for extra engine parts, then carved through the field on a long first stint. Plus four places."
+        "story": "A strong night for Alpine: from eighth on the grid to fifth."
       },
       {
         "pos": 6,
-        "driver": "sam-example",
-        "grid": 4,
+        "driver": "franco-colapinto",
+        "grid": 9,
         "status": "Finished",
-        "gap": "+17.031s",
+        "gap": "—",
         "points": 8,
         "penalty": null,
-        "story": "Lost two places at the start and spent much of the race stuck in dirty air. A quiet sixth."
+        "story": "Gave Alpine a double points finish in sixth."
       },
       {
         "pos": 7,
-        "driver": "noor-dummy",
-        "grid": 7,
+        "driver": "lewis-hamilton",
+        "grid": 11,
         "status": "Finished",
-        "gap": "+25.448s",
+        "gap": "—",
         "points": 6,
-        "penalty": null,
-        "story": "A tidy, mistake-free race. Exactly the kind that collects points while faster cars trip up."
+        "penalty": "10-second time penalty (Hamilton called it 'really harsh')",
+        "story": "Collided with teammate Leclerc at Turn 7, picked up a penalty of his own, and still recovered to seventh."
       },
       {
         "pos": 8,
-        "driver": "ellis-proxy",
-        "grid": 8,
+        "driver": "carlos-sainz",
+        "grid": 20,
         "status": "Finished",
-        "gap": "+35.900s",
+        "gap": "—",
         "points": 4,
         "penalty": null,
-        "story": "Amber gambled on a one-stop with a very long final stint, and it held together. Valuable points for the underdogs."
+        "story": "Started near the back after a 10-place grid penalty and fought up to eighth."
       },
       {
         "pos": 9,
-        "driver": "kit-fillin",
-        "grid": 10,
+        "driver": "george-russell",
+        "grid": 2,
         "status": "Finished",
-        "gap": "+38.215s",
+        "gap": "—",
         "points": 2,
         "penalty": null,
-        "story": "Fought Riley for most of the second half and was promoted to ninth by Riley's penalty."
+        "story": "Started second, but a late mistake while trying to pass teammate Antonelli dropped him to ninth. It came on a weekend already full of tension with Verstappen."
       },
       {
         "pos": 10,
-        "driver": "riley-mockup",
-        "grid": 6,
+        "driver": "charles-leclerc",
+        "grid": 10,
         "status": "Finished",
-        "gap": "+34.500s (+5s penalty)",
+        "gap": "—",
         "points": 1,
-        "penalty": "5-second time penalty: exceeding track limits repeatedly",
-        "story": "Crossed the line eighth, but a five-second penalty for repeated track-limits offences dropped Riley to tenth. Still a point."
+        "penalty": "10-second time penalty for causing the collision with Hamilton",
+        "story": "Crossed the line sixth, but the 10-second penalty for the clash with his teammate dropped him to tenth. Leclerc accepted the blame afterwards."
       },
       {
         "pos": 11,
-        "driver": "dani-specimen",
+        "driver": "nico-hulkenberg",
         "grid": 12,
-        "status": "+1 lap",
-        "gap": "+1 lap",
+        "status": "Finished",
+        "gap": "+22.720s",
         "points": 0,
         "penalty": null,
-        "story": "Lapped late on, but brought the new team's car home. Finishing is progress."
+        "story": "Just missed the points in eleventh."
+      },
+      {
+        "pos": 12,
+        "driver": "gabriel-bortoleto",
+        "grid": 13,
+        "status": "Finished",
+        "gap": "—",
+        "points": 0,
+        "penalty": null,
+        "story": "Twelfth, right behind his Audi teammate."
+      },
+      {
+        "pos": 13,
+        "driver": "oliver-bearman",
+        "grid": 22,
+        "status": "Finished",
+        "gap": "—",
+        "points": 0,
+        "penalty": null,
+        "story": "Started from the back after a 35-place grid penalty and finished thirteenth."
+      },
+      {
+        "pos": 14,
+        "driver": "liam-lawson",
+        "grid": 7,
+        "status": "Finished",
+        "gap": "—",
+        "points": 0,
+        "penalty": null,
+        "story": "Fourteenth, promoted by Hadjar's penalty."
+      },
+      {
+        "pos": 15,
+        "driver": "isack-hadjar",
+        "grid": 4,
+        "status": "Finished",
+        "gap": "—",
+        "points": 0,
+        "penalty": "10-second time penalty for driving too slowly under Safety Car conditions",
+        "story": "Crossed the line fourteenth, then dropped to fifteenth with his penalty. Sources differ on this order, so Sarah should check the final FIA classification."
+      },
+      {
+        "pos": 16,
+        "driver": "rafael-camara",
+        "grid": 15,
+        "status": "Finished",
+        "gap": "+47.814s",
+        "points": 0,
+        "penalty": null,
+        "story": "Was spun by Sergio Pérez but carried on to sixteenth in the Haas."
+      },
+      {
+        "pos": 17,
+        "driver": "lance-stroll",
+        "grid": 21,
+        "status": "Finished",
+        "gap": "—",
+        "points": 0,
+        "penalty": null,
+        "story": "Seventeenth after starting near the back with a grid penalty."
+      },
+      {
+        "pos": 18,
+        "driver": "valtteri-bottas",
+        "grid": 19,
+        "status": "Finished",
+        "gap": "—",
+        "points": 0,
+        "penalty": null,
+        "story": "Eighteenth for Cadillac."
+      },
+      {
+        "pos": 19,
+        "driver": "fernando-alonso",
+        "grid": 18,
+        "status": "Classified",
+        "gap": "Retired · lap 49",
+        "points": 0,
+        "penalty": null,
+        "story": "Engine trouble one lap from the end, but he'd done enough laps to be classified nineteenth."
       },
       {
         "pos": null,
-        "driver": "rowan-tempest",
-        "grid": 11,
+        "driver": "arvid-lindblad",
+        "grid": 5,
         "status": "DNF",
-        "gap": "Retired · lap 30",
+        "gap": "Retired · lap 19",
         "points": 0,
         "penalty": null,
-        "story": "Stopped at turn 9 with a suspected hydraulics problem. That's what brought out the Safety Car that reshaped the race."
+        "story": "Had been fighting near the top five, then spun out behind the Safety Car."
+      },
+      {
+        "pos": null,
+        "driver": "sergio-perez",
+        "grid": 16,
+        "status": "DNF",
+        "gap": "Retired",
+        "points": 0,
+        "penalty": null,
+        "story": "Retired after the contact that spun Rafael Câmara."
+      },
+      {
+        "pos": null,
+        "driver": "alexander-albon",
+        "grid": 14,
+        "status": "DNS",
+        "gap": "Did not start",
+        "points": 0,
+        "penalty": null,
+        "story": "Didn't take the start."
       }
     ]
   },
   "threeMoments": [
     {
-      "lap": "Lap 1",
-      "title": "The start",
-      "text": "Jo Sample led from pole, but Sam Example was squeezed at turn 1 and dropped two places. That cost Ivory a strategic option for the whole race."
+      "lap": "Saturday",
+      "title": "The penalty that set the grid",
+      "text": "Antonelli was fastest in qualifying, but power unit penalties reshuffled the grid: Verstappen started on pole, Piastri from 17th and Bearman from the very back."
     },
     {
-      "lap": "Lap 24",
-      "title": "The tyres turn",
-      "text": "Jo's softs began fading sooner than Noir expected. Alex, on more durable mediums, closed in and passed into Stowe."
+      "lap": "Mid-race",
+      "title": "Ferrari vs Ferrari",
+      "text": "Leclerc dived up the inside of Hamilton at Turn 7 and the teammates collided. Leclerc got a 10-second penalty that cost him four places, and team boss Fred Vasseur called it unacceptable."
     },
     {
-      "lap": "Lap 31",
-      "title": "The Safety Car call",
-      "text": "Rowan Tempest stopped at turn 9. Rosé pitted Charlie instantly and Max a lap later. Both stops cost roughly half the usual time, and both drivers jumped Jo. That's the podium nobody predicted."
+      "lap": "Final laps",
+      "title": "Hold your nerve",
+      "text": "Russell made a late mistake while fighting Antonelli, and Verstappen held off Norris by 0.639 seconds. Meanwhile Piastri completed a charge from 17th to the podium."
     }
   ],
   "championship": {
     "afterRound": 21,
-    "remainingRaces": 3,
+    "remainingRaces": 2,
     "remainingSprints": 0,
     "status": "provisional",
-    "updated": "2026-11-22T16:30:00Z",
+    "updated": "2026-11-23T12:00:00Z",
+    "champions": {
+      "drivers": {
+        "id": "kimi-antonelli",
+        "note": "Kimi Antonelli is the 2026 World Champion, crowned before Las Vegas."
+      },
+      "constructors": {
+        "id": "mercedes",
+        "note": "Mercedes have already secured the 2026 Constructors' Championship."
+      }
+    },
     "drivers": {
       "before": {
-        "alex-placeholder": 301,
-        "jo-sample": 296,
-        "charlie-standin": 240,
-        "sam-example": 236,
-        "robin-draft": 180,
-        "max-template": 171,
-        "noor-dummy": 120,
-        "riley-mockup": 118,
-        "ellis-proxy": 60,
-        "kit-fillin": 41,
-        "dani-specimen": 12,
-        "rowan-tempest": 9
+        "kimi-antonelli": 390,
+        "max-verstappen": 279,
+        "lewis-hamilton": 261,
+        "george-russell": 262,
+        "lando-norris": 246,
+        "charles-leclerc": 249,
+        "oscar-piastri": 152,
+        "isack-hadjar": 136
       },
       "after": {
-        "alex-placeholder": 326,
-        "jo-sample": 308,
-        "charlie-standin": 258,
-        "sam-example": 244,
-        "robin-draft": 190,
-        "max-template": 186,
-        "noor-dummy": 126,
-        "riley-mockup": 119,
-        "ellis-proxy": 64,
-        "kit-fillin": 43,
-        "dani-specimen": 12,
-        "rowan-tempest": 9
+        "kimi-antonelli": 402,
+        "max-verstappen": 304,
+        "lewis-hamilton": 267,
+        "george-russell": 264,
+        "lando-norris": 264,
+        "charles-leclerc": 250,
+        "oscar-piastri": 167,
+        "isack-hadjar": 136
       }
     },
     "constructors": {
       "before": {
-        "ivory": 537,
-        "noir": 476,
-        "rose": 411,
-        "azure": 238,
-        "amber": 101,
-        "cerise": 21
+        "mercedes": 652,
+        "ferrari": 510,
+        "red-bull": 415,
+        "mclaren": 398
       },
       "after": {
-        "ivory": 570,
-        "noir": 498,
-        "rose": 444,
-        "azure": 245,
-        "amber": 107,
-        "cerise": 21
+        "mercedes": 666,
+        "ferrari": 517,
+        "red-bull": 440,
+        "mclaren": 431
       }
     },
     "battles": [
       {
         "type": "drivers",
-        "title": "The title fight",
+        "title": "Runner-up",
         "ids": [
-          "alex-placeholder",
-          "jo-sample"
-        ],
-        "for": "P1",
-        "sarahNote": "Eighteen points with three races left. It's not over, but Jo needs help now."
-      },
-      {
-        "type": "drivers",
-        "title": "Best of the rest: third",
-        "ids": [
-          "charlie-standin",
-          "sam-example"
-        ],
-        "for": "P3",
-        "sarahNote": "Charlie's podium made this a lot more comfortable."
-      },
-      {
-        "type": "drivers",
-        "title": "The fight for fifth",
-        "ids": [
-          "robin-draft",
-          "max-template"
-        ],
-        "for": "P5",
-        "spotlight": true,
-        "sarahNote": "My favourite battle right now. Two very different drivers, separated by four points. Watch this one."
-      },
-      {
-        "type": "drivers",
-        "title": "Seventh, quietly",
-        "ids": [
-          "noor-dummy",
-          "riley-mockup"
-        ],
-        "for": "P7",
-        "sarahNote": "Teammates fighting each other. Awkward debriefs ahead."
-      },
-      {
-        "type": "constructors",
-        "title": "The constructors' title",
-        "ids": [
-          "ivory",
-          "noir"
-        ],
-        "for": "P1",
-        "sarahNote": "Ivory are close to wrapping this up."
-      },
-      {
-        "type": "constructors",
-        "title": "Second place (and the prize money)",
-        "ids": [
-          "noir",
-          "rose"
+          "max-verstappen",
+          "lewis-hamilton"
         ],
         "for": "P2",
+        "sarahNote": "[Sarah's take placeholder] The title's gone, but second place is still very much worth having."
+      },
+      {
+        "type": "drivers",
+        "title": "The scramble for fourth",
+        "ids": [
+          "george-russell",
+          "lando-norris",
+          "charles-leclerc"
+        ],
+        "for": "P4",
         "spotlight": true,
-        "sarahNote": "Rosé's double podium cut the gap by 11. This is the one to watch."
+        "sarahNote": "[Sarah's take placeholder] Russell and Norris are level on points, with Leclerc lurking just behind. This is the one to watch in the last two races."
+      },
+      {
+        "type": "constructors",
+        "title": "Third place: McLaren vs Red Bull",
+        "ids": [
+          "red-bull",
+          "mclaren"
+        ],
+        "for": "P3",
+        "spotlight": true,
+        "sarahNote": "Fun fact: if Red Bull finish fourth, Max will be the first driver in history to win four races in a car that finished fourth in the Constructors' Championship."
+      },
+      {
+        "type": "constructors",
+        "title": "Ferrari's cushion",
+        "ids": [
+          "ferrari",
+          "red-bull"
+        ],
+        "for": "P2",
+        "sarahNote": "[Sarah's take placeholder] Ferrari look comfortable for second, though Las Vegas didn't help."
       }
     ]
   },
   "conversation": [
     {
       "label": "official",
-      "title": "Riley Mockup given five-second penalty for track limits",
+      "title": "Leclerc penalised after colliding with Hamilton",
       "date": "2026-11-22",
-      "text": "The stewards issued a five-second time penalty after repeated track-limits offences at turns 9 and 15. It dropped Riley from eighth to tenth.",
+      "text": "The stewards gave Charles Leclerc a 10-second penalty for the Turn 7 collision with his Ferrari teammate, dropping him from sixth to tenth. Hamilton recovered to seventh despite a penalty of his own.",
       "source": {
-        "label": "Stewards' decision (sample)",
-        "url": "#"
+        "label": "Sky Sports",
+        "url": "https://www.skysports.com/f1/news/13615083/las-vegas-gp-max-verstappen-wins-wild-race-as-ferraris-lewis-hamilton-and-charles-leclerc-collide-again"
       },
+      "sarah": "[Placeholder: Sarah's take on the Ferrari clash.]",
       "context": {
-        "previously": "Track limits have been a talking point all season, with several drivers penalised at this circuit's final corners.",
-        "matters": "Two places is a lot in the fight for seventh in the championship, which is between Riley and their own teammate.",
-        "unresolved": "Azure say they are reviewing the data. There is no indication of an appeal."
+        "previously": "This wasn't the first time the Ferrari teammates had made contact this season. Sky Sports described them as colliding 'again'.",
+        "matters": "Team boss Fred Vasseur called the collision 'unacceptable' and said it showed a lack of respect for the team. Leclerc said he'd 'accept the blame' and felt embarrassed for Ferrari, while Hamilton called his own penalty 'really harsh'.",
+        "unresolved": "Whether Ferrari will set firmer rules for how its drivers race each other in the last two rounds."
       }
     },
     {
       "label": "reported",
-      "title": "Cerise Racing reportedly close to an engineering hire",
+      "title": "Verstappen and Russell's war of words",
       "date": "2026-11-23",
-      "text": "Several outlets report that Cerise are close to signing a senior engineer from a rival team. Neither team has commented.",
+      "text": "The pair clashed over track position in final practice, Russell criticised Verstappen after qualifying, and after winning the race Verstappen called Russell's season a 'complete joke'. Russell has since called the jab 'amusing' but said the row is 'avoidable' and 'unnecessary'.",
       "source": {
-        "label": "Sample report (placeholder)",
-        "url": "#"
+        "label": "ESPN",
+        "url": "https://www.espn.com/racing/f1/story/_/id/50562576/verstappen-russell-feud-f1-las-vegas"
       },
-      "sarah": "[Placeholder] If true, this is a big deal for the newest team. I'm not getting excited until there's an announcement.",
+      "sarah": "[Placeholder: Sarah's take on the Max and George drama.]",
       "context": {
-        "previously": "Cerise joined the grid this season and have struggled with car consistency.",
-        "matters": "Experienced engineering leadership is often what turns a new team into a points-scoring one.",
-        "unresolved": "Nothing is confirmed. Contracts and gardening leave could delay any move by months."
+        "previously": "The rivalry goes back to 2024, when their feud escalated after an incident in qualifying.",
+        "matters": "Mercedes boss Toto Wolff calls the rivalry 'a good factor' for F1 entertainment, and it now rolls straight into the Qatar weekend.",
+        "unresolved": "Whether it stays a war of words, or spills onto the track in the final two races."
+      }
+    },
+    {
+      "label": "official",
+      "title": "Champions already decided",
+      "date": "2026-11-21",
+      "text": "Kimi Antonelli arrived in Las Vegas as the newly crowned 2026 World Champion, and Mercedes have secured the Constructors' title. The remaining fights are for the places behind.",
+      "context": {
+        "previously": "Antonelli built his title lead over the season with Mercedes, the strongest car of 2026.",
+        "matters": "With the titles settled, attention turns to battles further down the order, which still mean prize money and bragging rights.",
+        "unresolved": "Who finishes second to fourth in both championships."
       }
     },
     {
       "label": "opinion",
-      "title": "Was Noir's strategy too passive under the Safety Car?",
-      "date": "2026-11-23",
-      "text": "Noir kept Jo out under the Safety Car to protect track position, and lost two places to cars that pitted. Here's why it looked wrong in hindsight, and why it might not have been.",
-      "sarah": "[Placeholder] Honestly? I'd have pitted. But they were leading, and leaders usually play it safe. Hindsight is a very good strategist.",
-      "context": {
-        "previously": "Noir have been criticised twice this season for conservative calls in changing conditions.",
-        "matters": "Four places of points swing in a tight title fight could decide the championship.",
-        "unresolved": "Noir say they'll review the call. We may never know exactly what information they had."
-      }
-    },
-    {
-      "label": "unconfirmed",
-      "title": "Talk of a calendar change for next season",
+      "title": "McLaren vs Red Bull: who takes third?",
       "date": "2026-11-24",
-      "text": "Paddock chatter suggests one event could move dates next year. There's no official word yet, so treat this as noise for now.",
+      "text": "Red Bull lead McLaren by nine points with two races left. McLaren's double podium in Las Vegas closed the gap from seventeen.",
+      "sarah": "Fun fact: if Red Bull finish fourth, Max will be the first driver in history to win four races in a car that finished fourth in the Constructors' Championship.",
       "context": {
-        "previously": "Calendar dates have shifted several times in recent seasons for logistics and weather.",
-        "matters": "Date changes can affect weather, and therefore strategy and tyre choices.",
-        "unresolved": "Everything. Wait for the official calendar."
+        "previously": "Red Bull came into Las Vegas 17 points ahead of McLaren.",
+        "matters": "Constructors' positions decide prize money, and a lot of pride.",
+        "unresolved": "Two races left. Anything can happen."
       }
     }
   ],
   "briefing": [
     {
       "title": "Qualifying",
-      "text": "Jo Sample took pole by 0.086s. Robin Draft qualified fourth but started ninth because of an engine-related grid penalty.",
+      "text": "Antonelli was fastest, but a five-place penalty put Verstappen on pole alongside Russell. Piastri started 17th after an engine penalty.",
       "link": "#qualifying"
     },
     {
       "title": "The race",
-      "text": "Alex Placeholder won after passing Jo on lap 24. A Safety Car on lap 31 handed Rosé a double podium.",
+      "text": "Verstappen won from Norris and Piastri. Ferrari's drivers collided and Leclerc took a penalty that dropped him to tenth.",
       "link": "#race"
     },
     {
       "title": "Championship changes",
-      "text": "Alex now leads Jo by 18 points with three races left. The fight for fifth between Robin and Max has closed to four points.",
+      "text": "The titles are already decided (Antonelli and Mercedes), but Red Bull now lead McLaren by just nine points in the fight for third.",
       "link": "#championship"
     },
     {
-      "title": "The big talking point",
-      "text": "Should Noir have pitted Jo under the Safety Car? Everyone has an opinion, including Sarah.",
+      "title": "The big talking points",
+      "text": "The Ferrari clash, and Verstappen calling Russell's season a 'complete joke'.",
       "link": "#conversation"
     }
   ]

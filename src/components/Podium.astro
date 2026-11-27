@@ -1,0 +1,111 @@
+---
+/** Illustrated podium: three little drivers celebrating, champagne, confetti. */
+interface Entry { name: string; code: string; color: string; team: string }
+interface Props { first: Entry; second: Entry; third: Entry }
+const { first, second, third } = Astro.props;
+
+// Lighten very dark team colours so they read on the night background.
+const lift = (hex: string) => {
+  const n = parseInt(hex.slice(1), 16);
+  const r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  if (lum > 70) return hex;
+  const mix = (c: number) => Math.round(c + (255 - c) * 0.35);
+  return `rgb(${mix(r)}, ${mix(g)}, ${mix(b)})`;
+};
+const steps = [
+  { e: second, x: 70, top: 150, n: 2, face: 'url(#pd-silver)', cap: '#E9DDE1' },
+  { e: first, x: 190, top: 112, n: 1, face: 'url(#pd-cherry)', cap: '#E5576A' },
+  { e: third, x: 310, top: 176, n: 3, face: 'url(#pd-blush)', cap: '#F6E4E8' },
+];
+const confetti = Array.from({ length: 34 }, (_, i) => {
+  const x = 30 + ((i * 97) % 420), y = 14 + ((i * 53) % 120);
+  const col = ['#F1DCE0', '#E5576A', '#F1C75B', '#FFFFFF', '#C83347'][i % 5];
+  return { x, y, col, r: (i * 37) % 180, shape: i % 3 };
+});
+---
+<svg class="podium-art" viewBox="0 0 480 300" role="img" aria-label={`Podium: 1st ${first.name}, 2nd ${second.name}, 3rd ${third.name}`}>
+  <defs>
+    <radialGradient id="pd-glow" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#E5576A" stop-opacity=".35" /><stop offset=".6" stop-color="#F1DCE0" stop-opacity=".08" /><stop offset="1" stop-color="#F1DCE0" stop-opacity="0" /></radialGradient>
+    <linearGradient id="pd-cherry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D2394D" /><stop offset="1" stop-color="#8E2331" /></linearGradient>
+    <linearGradient id="pd-silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9CDD1" /><stop offset="1" stop-color="#9C8E94" /></linearGradient>
+    <linearGradient id="pd-blush" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1DCE0" /><stop offset="1" stop-color="#C9A5AD" /></linearGradient>
+    <linearGradient id="pd-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7A3" /><stop offset="1" stop-color="#D9A93B" /></linearGradient>
+  </defs>
+  <ellipse cx="240" cy="150" rx="250" ry="160" fill="url(#pd-glow)" />
+  {[[40, 40], [430, 60], [90, 120], [400, 150], [250, 24]].map(([x, y]) => (
+    <path d={`M${x} ${y - 6}L${x + 1.6} ${y - 1.6}L${x + 6} ${y}L${x + 1.6} ${y + 1.6}L${x} ${y + 6}L${x - 1.6} ${y + 1.6}L${x - 6} ${y}L${x - 1.6} ${y - 1.6}Z`} fill="#FFE7A3" opacity=".8" />
+  ))}
+  {confetti.map((c) => c.shape === 0
+    ? <rect x={c.x} y={c.y} width="7" height="3.2" rx="1.2" fill={c.col} transform={`rotate(${c.r} ${c.x} ${c.y})`} opacity=".9" />
+    : c.shape === 1 ? <circle cx={c.x} cy={c.y} r="2.2" fill={c.col} opacity=".85" />
+    : <path d={`M${c.x} ${c.y}q4 -4 8 0`} fill="none" stroke={c.col} stroke-width="2" stroke-linecap="round" transform={`rotate(${c.r} ${c.x} ${c.y})`} />)}
+
+  <!-- champagne spray from the winner -->
+  <g fill="none" stroke="#FFE7A3" stroke-linecap="round" opacity=".9">
+    <path d="M207 50 C184 18 148 12 122 28" stroke-width="3" stroke-dasharray="1 7" />
+    <path d="M207 50 C178 30 144 32 124 52" stroke-width="2.4" stroke-dasharray="1 6" />
+    <path d="M207 50 C186 10 158 -2 134 6" stroke-width="2" stroke-dasharray="1 8" />
+  </g>
+
+  {steps.map(({ e, x, top, n, face, cap }) => {
+    const cx = x + 50;
+    const suit = lift(e.color);
+    const base = top - 2;
+    return (
+      <g>
+        <!-- step: top cap and front face -->
+        <path d={`M${x} ${top + 10} Q${x} ${top} ${x + 10} ${top} H${x + 90} Q${x + 100} ${top} ${x + 100} ${top + 10} V300 H${x} Z`} fill={face} />
+        <path d={`M${x + 10} ${top} H${x + 90} Q${x + 100} ${top} ${x + 100} ${top + 10} H${x} Q${x} ${top} ${x + 10} ${top} Z`} fill={cap} opacity=".9" />
+        <!-- laurel + number -->
+        <g transform={`translate(${cx} ${top + 52})`}>
+          {[-1, 1].map((s) => [0, 1, 2, 3].map((k) => (
+            <ellipse cx={s * (16 + k * 1.5)} cy={10 - k * 9} rx="3.2" ry="6.5" fill={n === 1 ? '#FFE7A3' : '#FFFFFF'} opacity={n === 1 ? 0.9 : 0.55} transform={`rotate(${s * (25 + k * 12)} ${s * (16 + k * 1.5)} ${10 - k * 9})`} />
+          )))}
+          <text y="9" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="30" fill={n === 1 ? '#FFF4F6' : '#2A1E23'}>{n}</text>
+        </g>
+        <text x={cx} y={top + 92} text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" letter-spacing="1.5" fill={n === 1 ? '#FFF4F6' : '#2A1E23'}>{e.code}</text>
+
+        <!-- little driver: suit, arms, helmet -->
+        <g>
+          {n === 1 ? (
+            <g stroke={suit} stroke-width="7" stroke-linecap="round" fill="none">
+              <path d={`M${cx - 13} ${base - 16} L${cx - 26} ${base - 44}`} />
+              <path d={`M${cx + 13} ${base - 16} L${cx + 26} ${base - 44}`} />
+            </g>
+          ) : (
+            <g stroke={suit} stroke-width="7" stroke-linecap="round" fill="none">
+              <path d={`M${cx - 13} ${base - 14} L${cx - 20} ${base - 2}`} />
+              <path d={`M${cx + 13} ${base - 16} L${cx + 24} ${base - 38}`} />
+            </g>
+          )}
+          <path d={`M${cx - 17} ${base} C${cx - 17} ${base - 26} ${cx + 17} ${base - 26} ${cx + 17} ${base} Z`} fill={suit} />
+          <path d={`M${cx - 3} ${base - 20} V${base}`} stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2" />
+          <circle cx={cx} cy={base - 36} r="16" fill={suit} />
+          <path d={`M${cx - 16} ${base - 34} Q${cx} ${base - 54} ${cx + 16} ${base - 34}`} fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="2.5" />
+          <rect x={cx - 12} y={base - 39} width="24" height="10" rx="5" fill="#17121A" />
+          <rect x={cx - 8} y={base - 37} width="7" height="2.4" rx="1.2" fill="#FFFFFF" opacity=".7" />
+          <circle cx={cx - 13} cy={base - 30} r="1.8" fill="#F1DCE0" opacity=".9" />
+          {n === 1 && (
+            <g transform={`translate(${cx + 26} ${base - 58})`}>
+              <path d="M-9 -10h18v8a9 9 0 0 1-18 0z" fill="url(#pd-gold)" />
+              <path d="M-9 -7h-5a5 5 0 0 0 5 6M9 -7h5a5 5 0 0 1-5 6" fill="none" stroke="#F1C75B" stroke-width="2" />
+              <rect x="-2.5" y="6" width="5" height="6" fill="#D9A93B" />
+              <rect x="-7" y="11" width="14" height="4" rx="1.5" fill="url(#pd-gold)" />
+            </g>
+          )}
+          {n === 1 && (
+            <g transform={`translate(${cx - 26} ${base - 52}) rotate(-35)`}>
+              <rect x="-4" y="-2" width="8" height="20" rx="3" fill="#2E5A3A" />
+              <rect x="-2" y="-9" width="4" height="8" rx="1.5" fill="#2E5A3A" />
+              <rect x="-4" y="4" width="8" height="7" fill="#FFE7A3" />
+            </g>
+          )}
+        </g>
+      </g>
+    );
+  })}
+</svg>
+<style>
+  .podium-art { width: 100%; max-width: 520px; height: auto; display: block; }
+</style>

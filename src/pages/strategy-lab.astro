@@ -59,15 +59,15 @@ const track = 'M320 340 L500 340 C580 340 604 292 592 242 C580 194 522 192 502 1
         </div>
         <div class="lab__stagebody">
           <svg viewBox="0 0 640 400" class="lab__svg" role="img" aria-label="Fictional circuit showing the six cars. Your car is cherry red.">
-            <path d="M40 120 C40 30 160 18 320 20 C500 22 630 60 626 200 C622 330 600 392 330 392 C120 392 30 360 40 260 Z" fill="#F1DCE0" opacity=".45" />
-            <path d={track} fill="none" stroke="#E6E3DF" stroke-width="30" stroke-linejoin="round" />
-            <path d={track} fill="none" stroke="#2C2B2A" stroke-width="18" stroke-linejoin="round" />
-            <path data-pitlane fill="none" stroke="#CFCCC8" stroke-width="9" stroke-linecap="round" />
+            <path d="M40 120 C40 30 160 18 320 20 C500 22 630 60 626 200 C622 330 600 392 330 392 C120 392 30 360 40 260 Z" fill="#2A1B22" opacity="1" />
+            <path d={track} fill="none" stroke="#3A2C33" stroke-width="30" stroke-linejoin="round" />
+            <path d={track} fill="none" stroke="#0D090B" stroke-width="18" stroke-linejoin="round" />
+            <path data-pitlane fill="none" stroke="#6B5961" stroke-width="9" stroke-linecap="round" />
             <g data-garages></g>
             <path data-track d={track} fill="none" stroke="none" />
             <g transform="translate(316 329)">{Array.from({ length: 8 }).map((_, i) => <rect x={(i % 2) * 4} y={Math.floor(i / 2) * 5.5} width="4" height="5.5" fill={(i + Math.floor(i / 2)) % 2 ? '#242424' : '#FAF7F2'} />)}</g>
-            <text x="300" y="322" font-family="JetBrains Mono, monospace" font-size="10" fill="#A52D39">S/F</text>
-            <text data-pit-label font-family="JetBrains Mono, monospace" font-size="9" fill="#5A5655">PIT LANE</text>
+            <text x="300" y="322" font-family="JetBrains Mono, monospace" font-size="10" fill="#D6405A">S/F</text>
+            <text data-pit-label font-family="JetBrains Mono, monospace" font-size="9" fill="#BBA8B0">PIT LANE</text>
             <g data-cars></g>
           </svg>
           <ol class="tower mono" data-tower aria-label="Timing tower"></ol>
@@ -158,7 +158,7 @@ const track = 'M320 340 L500 340 C580 340 604 292 592 242 C580 194 522 192 502 1
   .stints :global(.stint__head) { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
   .stints :global(.stint__tyres) { display: flex; gap: 6px; }
   .stints :global(.tyre-btn) { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--silver); background: var(--white); border-radius: 8px; padding: 8px 6px; font: 500 .85rem var(--font-sans); cursor: pointer; }
-  .stints :global(.tyre-btn[aria-pressed="true"]) { border-color: var(--ink); background: var(--ink); color: var(--ivory); }
+  .stints :global(.tyre-btn[aria-pressed="true"]) { border-color: var(--board); background: var(--board); color: var(--on-board); }
   .stints :global(.pit-lap) { display: flex; align-items: center; gap: 8px; font-size: .9rem; }
   .stints :global(.pit-lap input) { width: 64px; padding: 6px 8px; border: 1px solid var(--silver); border-radius: 6px; font: 500 .95rem var(--font-mono); background: var(--white); }
   .stints :global(.stint__remove) { font-size: .75rem; }
@@ -170,12 +170,12 @@ const track = 'M320 340 L500 340 C580 340 604 292 592 242 C580 194 522 192 502 1
   .lab__go { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
   .lab__stage { padding: 0; overflow: hidden; }
-  .lab__stagehead { display: flex; justify-content: space-between; padding: 10px 16px; background: var(--ink); color: var(--ivory); text-transform: uppercase; }
+  .lab__stagehead { display: flex; justify-content: space-between; padding: 10px 16px; background: var(--board); color: var(--on-board); text-transform: uppercase; }
   .lab__stagehead [data-lap] { color: var(--pink); }
   .lab__stagebody { display: grid; grid-template-columns: 1fr 170px; }
   @media (max-width: 600px) { .lab__stagebody { grid-template-columns: 1fr; } }
   .lab__svg { width: 100%; height: auto; display: block; }
-  .tower { list-style: none; margin: 0; padding: 10px; background: #1d1d1d; color: var(--ivory); font-size: .75rem; display: flex; flex-direction: column; gap: 3px; }
+  .tower { list-style: none; margin: 0; padding: 10px; background: #1d1d1d; color: var(--on-board); font-size: .75rem; display: flex; flex-direction: column; gap: 3px; }
   .tower :global(li) { display: grid; grid-template-columns: 20px 8px 1fr auto; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 4px; transition: background .3s; }
   .tower :global(li.is-you) { background: var(--cherry); }
   .tower :global(.t-pos) { opacity: .7; }
@@ -195,7 +195,7 @@ const track = 'M320 340 L500 340 C580 340 604 292 592 242 C580 194 522 192 502 1
   .pitwall-sec { background: var(--ivory-deep); margin-top: 64px; scroll-margin-top: 70px; }
   .pw-scen { margin-top: 28px; }
   .pw-card { margin-top: 18px; background: var(--white); border: 1px solid var(--silver-light); border-radius: var(--radius); padding: clamp(18px, 3vw, 32px); }
-  .pw-radio { background: var(--ink); color: var(--ivory); border-radius: 10px; padding: 16px 18px; }
+  .pw-radio { background: var(--board); color: var(--on-board); border-radius: 10px; padding: 16px 18px; }
   .pw-radio__head { color: var(--pink); font-size: .7rem; letter-spacing: .12em; }
   .pw-radio p { margin: .5em 0 0; font-size: 1.05rem; }
   .pw-teaches { opacity: .7; }
@@ -205,7 +205,7 @@ const track = 'M320 340 L500 340 C580 340 604 292 592 242 C580 194 522 192 502 1
   .pw-opt:hover:not([disabled]) { border-color: var(--cherry); transform: translateY(-1px); }
   .pw-opt[disabled] { cursor: default; opacity: .55; }
   .pw-opt.is-chosen { opacity: 1; border-color: var(--cherry); background: var(--pink-soft); }
-  .pw-opt__n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: var(--ink); color: var(--ivory); flex: none; }
+  .pw-opt__n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; background: var(--board); color: var(--on-board); flex: none; }
   .pw-wait { display: flex; align-items: center; gap: 18px; margin-top: 20px; }
   .pw-board { animation: boardSwing .8s var(--ease) both; transform-origin: 50% 0; }
   @keyframes boardSwing { 0% { transform: translateY(-14px) rotate(-6deg); opacity: 0; } 60% { transform: rotate(3deg); opacity: 1; } 100% { transform: none; } }
@@ -294,7 +294,7 @@ const track = 'M320 340 L500 340 C580 340 604 292 592 242 C580 194 522 192 502 1
   const carEls: Record<string, { g: SVGGElement; ring: SVGCircleElement }> = {};
   cars.forEach((c: any) => {
     const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    g.innerHTML = `${carGroup(c.color, '#111', c.player ? 1.25 : 1.05)}<circle r="3.4" cx="${c.player ? -9 : -7}" cy="0" fill="#111" stroke-width="2.2" data-ring/>${c.player ? '<circle r="15" fill="none" stroke="#A52D39" stroke-width="1" opacity=".5"/>' : ''}`;
+    g.innerHTML = `${carGroup(c.color, '#111', c.player ? 1.25 : 1.05)}<circle r="3.4" cx="${c.player ? -9 : -7}" cy="0" fill="#111" stroke-width="2.2" data-ring/>${c.player ? '<circle r="15" fill="none" stroke="#D6405A" stroke-width="1" opacity=".5"/>' : ''}`;
     carsG.appendChild(g);
     carEls[c.id] = { g, ring: g.querySelector('[data-ring]') as SVGCircleElement };
   });
@@ -391,11 +391,11 @@ const track = 'M320 340 L500 340 C580 340 604 292 592 242 C580 194 522 192 502 1
   const y = (pos: number) => PTOP + ((pos - 1) / (cars.length - 1)) * (CH - PTOP - PB);
   function chartFrame() {
     let s = '';
-    for (let p = 1; p <= cars.length; p++) s += `<line x1="${PL}" x2="${CW - PR}" y1="${y(p)}" y2="${y(p)}" stroke="#E6E3DF"/><text x="${PL - 10}" y="${y(p) + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#5A5655">P${p}</text>`;
-    for (let l = 0; l <= N; l += 4) s += `<text x="${x(l)}" y="${CH - 6}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#5A5655">${l === 0 ? 'START' : 'L' + l}</text>`;
+    for (let p = 1; p <= cars.length; p++) s += `<line x1="${PL}" x2="${CW - PR}" y1="${y(p)}" y2="${y(p)}" stroke="#3A2C33"/><text x="${PL - 10}" y="${y(p) + 4}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#BBA8B0">P${p}</text>`;
+    for (let l = 0; l <= N; l += 4) s += `<text x="${x(l)}" y="${CH - 6}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#BBA8B0">${l === 0 ? 'START' : 'L' + l}</text>`;
     return s;
   }
-  chart.innerHTML = chartFrame() + `<text x="${CW / 2}" y="${CH / 2}" text-anchor="middle" font-size="13" fill="#5A5655" font-family="DM Sans, sans-serif">Positions will appear lap by lap.</text>`;
+  chart.innerHTML = chartFrame() + `<text x="${CW / 2}" y="${CH / 2}" text-anchor="middle" font-size="13" fill="#BBA8B0" font-family="DM Sans, sans-serif">Positions will appear lap by lap.</text>`;
   let lastChart = -1;
   function drawChart(upto: number) {
     if (!sim || upto === lastChart) return;
@@ -460,7 +460,7 @@ const track = 'M320 340 L500 340 C580 340 604 292 592 242 C580 194 522 192 502 1
   sim = simulate(cfg, tyres, cars, stints);
   drawAt(0);
   lastChart = -1;
-  chart.innerHTML = chartFrame() + `<text x="${CW / 2}" y="${CH / 2}" text-anchor="middle" font-size="13" fill="#5A5655" font-family="DM Sans, sans-serif">Positions will appear lap by lap.</text>`;
+  chart.innerHTML = chartFrame() + `<text x="${CW / 2}" y="${CH / 2}" text-anchor="middle" font-size="13" fill="#BBA8B0" font-family="DM Sans, sans-serif">Positions will appear lap by lap.</text>`;
   sim = null;
 
   /* ---------------- You're on the pit wall ---------------- */

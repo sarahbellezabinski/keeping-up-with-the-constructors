@@ -24,7 +24,7 @@ const team = Object.fromEntries(data.teams.map((t) => [t.slug, t]));
         {data.drivers.map((d) => (
           <li><a class="person" href={`/people/${d.slug}`} style={`--accent:${team[d.team].accent}`}>
             <Portrait src={d.portrait} name={d.name} accent={team[d.team].accent} number={d.number} />
-            <span class="person__num mono">#{d.number}</span>
+            <span class="person__num mono">{d.number ? `#${d.number}` : "No. tbc"}</span>
             <span class="person__name">{d.name}</span>
             <span class="person__team mono">{team[d.team].name}</span>
           </a></li>

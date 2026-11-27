@@ -11,32 +11,16 @@ export const sleep = (ms: number) =>
 export const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 export const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
-/** Tiny top-down car, pointing right, 26×14. */
-export function carSVG(color = '#A52D39', tyre = '#242424', extra = ''): string {
-  return `<svg viewBox="0 0 26 14" width="26" height="14" aria-hidden="true" ${extra}>
-    <rect x="3" y="0.5" width="5" height="3" rx="1" fill="${tyre}"/>
-    <rect x="3" y="10.5" width="5" height="3" rx="1" fill="${tyre}"/>
-    <rect x="17" y="1" width="4.5" height="2.6" rx="1" fill="${tyre}"/>
-    <rect x="17" y="10.4" width="4.5" height="2.6" rx="1" fill="${tyre}"/>
-    <path d="M1 4.5h3l3-1.5h9l6 2.5h3v3h-3l-6 2.5h-9l-3-1.5h-3z" fill="${color}"/>
-    <rect x="0.5" y="3" width="2" height="8" rx="0.6" fill="${color}"/>
-    <rect x="24" y="3.6" width="1.6" height="6.8" rx="0.6" fill="${color}"/>
-    <ellipse cx="12" cy="7" rx="2.6" ry="1.7" fill="#242424" opacity=".85"/>
-  </svg>`;
+import { carMarkup } from '../lib/car';
+
+/** Tiny standalone car SVG (used by the reading-progress line). */
+export function carSVG(color = '#C83347'): string {
+  return `<svg viewBox="-16 -8.5 32 17" width="30" height="16" aria-hidden="true">${carMarkup(color)}</svg>`;
 }
 
-/** Same car as SVG <g> markup, for drawing inside a larger SVG. Centered on 0,0. */
-export function carGroup(color = '#A52D39', tyre = '#242424', scale = 1): string {
-  return `<g transform="scale(${scale}) translate(-13 -7)">
-    <rect x="3" y="0.5" width="5" height="3" rx="1" fill="${tyre}"/>
-    <rect x="3" y="10.5" width="5" height="3" rx="1" fill="${tyre}"/>
-    <rect x="17" y="1" width="4.5" height="2.6" rx="1" fill="${tyre}"/>
-    <rect x="17" y="10.4" width="4.5" height="2.6" rx="1" fill="${tyre}"/>
-    <path d="M1 4.5h3l3-1.5h9l6 2.5h3v3h-3l-6 2.5h-9l-3-1.5h-3z" fill="${color}"/>
-    <rect x="0.5" y="3" width="2" height="8" rx="0.6" fill="${color}"/>
-    <rect x="24" y="3.6" width="1.6" height="6.8" rx="0.6" fill="${color}"/>
-    <ellipse cx="12" cy="7" rx="2.6" ry="1.7" fill="#242424" opacity=".85"/>
-  </g>`;
+/** The car as SVG <g> markup, centred on 0,0, for drawing inside a larger SVG. */
+export function carGroup(color = '#C83347', _tyre = '', scale = 1): string {
+  return carMarkup(color, scale * 0.9);
 }
 
 /** Place an SVG element on a path at a given length, rotated to the tangent. */
@@ -101,7 +85,7 @@ export function chequeredFlourish(message = 'Chequered flag!') {
   wrap.setAttribute('aria-hidden', 'true');
   let squares = '';
   for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) if ((r + c) % 2 === 0) squares += `<rect x="${8 + c * 20}" y="${r * 18}" width="20" height="18" fill="#242424"/>`;
-  wrap.innerHTML = `<svg class="chequer-flourish__flag" viewBox="0 0 160 110"><rect x="0" y="0" width="5" height="110" rx="2" fill="#A52D39"/><rect x="8" y="0" width="140" height="90" fill="#FAF7F2" stroke="#242424"/>${squares}</svg><div class="chequer-flourish__msg">${message}</div>`;
+  wrap.innerHTML = `<svg class="chequer-flourish__flag" viewBox="0 0 160 110"><rect x="0" y="0" width="5" height="110" rx="2" fill="#D6405A"/><rect x="8" y="0" width="140" height="90" fill="#FAF7F2" stroke="#242424"/>${squares}</svg><div class="chequer-flourish__msg">${message}</div>`;
   document.body.appendChild(wrap);
   setTimeout(() => wrap.remove(), 2100);
 }

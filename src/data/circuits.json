@@ -407,6 +407,65 @@
       "research": "Suzuka is one of very few figure-of-eight circuits, and many drivers name it among their favourites. [Placeholder: Sarah to add sources.]",
       "experience": null,
       "sources": []
+    },
+    {
+      "slug": "las-vegas",
+      "name": "Las Vegas Strip Circuit",
+      "place": "Las Vegas, USA",
+      "tags": [
+        "street",
+        "night",
+        "high-speed"
+      ],
+      "overtaking": 1,
+      "lengthKm": 6.201,
+      "laps": 50,
+      "lastChecked": "Placeholder: Sarah to verify",
+      "hook": "A late-night race down the actual Las Vegas Strip. It's cold, fast and slippery, and it looks spectacular.",
+      "path": "M110 320 L330 320 C350 320 360 300 380 300 L500 300 C530 300 540 270 520 250 L500 230 C490 220 500 200 515 195 C535 188 535 160 510 150 L330 92 C300 82 280 100 260 100 L150 100 C110 100 100 140 120 165 C135 185 130 205 112 220 C90 240 84 300 110 320 Z",
+      "points": [
+        {
+          "at": 0.05,
+          "kind": "braking",
+          "title": "Turn 1",
+          "text": "A tight left at the end of the start straight. The field is bunched up, the tyres are cold, and lap one is always lively."
+        },
+        {
+          "at": 0.35,
+          "kind": "corner",
+          "title": "Around the Sphere",
+          "text": "A twisty section that loops around the giant glowing Sphere. It's the most technical part of the lap."
+        },
+        {
+          "at": 0.62,
+          "kind": "strategy",
+          "title": "The Strip",
+          "text": "A very long flat-out run down Las Vegas Boulevard. Slipstreaming and overtaking aids make it the best place to pass."
+        },
+        {
+          "at": 0.7,
+          "kind": "braking",
+          "title": "End of the Strip",
+          "text": "Heavy braking from top speed. Expect lunges, and lock-ups on cold tyres."
+        },
+        {
+          "at": 0.9,
+          "kind": "strategy",
+          "title": "Cold tyres",
+          "text": "Night-time desert temperatures make it hard to keep the tyres warm. Out-laps after pit stops and Safety Car restarts are treacherous."
+        }
+      ],
+      "sections": [
+        {
+          "label": "Down the Strip",
+          "from": 0.55,
+          "to": 0.72,
+          "text": "The long flat-out blast and the big stop at the end."
+        }
+      ],
+      "research": "The race runs late at night on public roads, including the famous Strip. Low temperatures make tyre warm-up a constant theme. [Placeholder: Sarah to add sources.]",
+      "experience": null,
+      "sources": []
     }
   ]
 }

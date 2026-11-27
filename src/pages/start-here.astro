@@ -1,4 +1,5 @@
 ---
+import { carMarkup } from "../lib/car";
 import Base from '../layouts/Base.astro';
 import RaceStart from '../components/RaceStart.astro';
 import SaveButton from '../components/SaveButton.astro';
@@ -29,16 +30,12 @@ const track = 'M24 22 C24 10 38 6 60 6 L530 6 C566 6 584 12 584 22 C584 32 566 3
   <div class="circuit-progress" data-circuit-progress aria-hidden="true">
     <div class="wrap circuit-progress__inner">
       <svg viewBox="0 0 608 44" preserveAspectRatio="xMidYMid meet">
-        <path d={track} fill="none" stroke="#CFCCC8" stroke-width="2" />
-        <path data-cp-done d={track} fill="none" stroke="#A52D39" stroke-width="2" stroke-dasharray="0 9999" />
+        <path d={track} fill="none" stroke="#6B5961" stroke-width="2" />
+        <path data-cp-done d={track} fill="none" stroke="#D6405A" stroke-width="2" stroke-dasharray="0 9999" />
         <path data-cp-path d={track} fill="none" stroke="none" />
         <g data-cp-checkpoints font-family="JetBrains Mono, monospace" font-size="8.5"></g>
         <g data-cp-car>
-          <g transform="translate(-13 -7)">
-            <path d="M1 4.5h3l3-1.5h9l6 2.5h3v3h-3l-6 2.5h-9l-3-1.5h-3z" fill="#A52D39" />
-            <rect x="3" y="1" width="5" height="2.5" rx="1" fill="#242424" /><rect x="3" y="10.5" width="5" height="2.5" rx="1" fill="#242424" />
-            <rect x="17" y="1.5" width="4" height="2.2" rx="1" fill="#242424" /><rect x="17" y="10.3" width="4" height="2.2" rx="1" fill="#242424" />
-          </g>
+          <g set:html={carMarkup("#C83347", 1)} />
         </g>
       </svg>
     </div>
@@ -64,7 +61,7 @@ const track = 'M24 22 C24 10 38 6 60 6 L530 6 C566 6 584 12 584 22 C584 32 566 3
       ))}
       <section class="guide-finish" data-finish data-checkpoint={guide.sections.length}>
         <svg viewBox="0 0 60 40" width="60" height="40" aria-hidden="true">
-          <rect x="0" y="0" width="3" height="40" fill="#A52D39" />
+          <rect x="0" y="0" width="3" height="40" fill="#D6405A" />
           {Array.from({ length: 12 }).map((_, n) => ((Math.floor(n / 4) + (n % 4)) % 2 === 0 ? <rect x={4 + (n % 4) * 12} y={Math.floor(n / 4) * 9} width="12" height="9" fill="#242424" /> : <rect x={4 + (n % 4) * 12} y={Math.floor(n / 4) * 9} width="12" height="9" fill="#FAF7F2" stroke="#242424" stroke-width=".3" />))}
         </svg>
         <h2>{guide.finish.title}</h2>
@@ -81,7 +78,7 @@ const track = 'M24 22 C24 10 38 6 60 6 L530 6 C566 6 584 12 584 22 C584 32 566 3
   .level-pick { margin: 28px 0 20px; }
   .level-pick .tabs { margin-top: .4em; }
   .level-blurb { margin-top: .7em; }
-  .circuit-progress { position: sticky; top: var(--header-h, 64px); z-index: 20; background: rgba(250, 247, 242, .94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--silver-light); padding: 6px 0; }
+  .circuit-progress { position: sticky; top: var(--header-h, 64px); z-index: 20; background: rgba(18, 13, 16, .9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--silver-light); padding: 6px 0; }
   .circuit-progress__inner svg { display: block; width: 100%; max-width: 640px; height: 46px; margin: 0 auto; overflow: visible; }
   .guide { padding: 24px 0 40px; }
   .guide-toc ol { list-style: none; padding: 0; margin: 24px 0 8px; border-top: 1px solid var(--ink); }
@@ -160,7 +157,7 @@ const track = 'M24 22 C24 10 38 6 60 6 L530 6 C566 6 584 12 584 22 C584 32 566 3
   stops.forEach((len, i) => {
     const p = path.getPointAtLength(len % total);
     const isFinish = i === stops.length - 1;
-    cpG.insertAdjacentHTML('beforeend', `<g transform="translate(${p.x} ${p.y})"><circle r="${isFinish ? 5 : 4}" fill="${isFinish ? '#242424' : '#FAF7F2'}" stroke="#242424" stroke-width="1.2" data-cp-dot="${i}"/>${p.y < 22 ? `<text y="-9" text-anchor="middle" fill="#5A5655">${isFinish ? 'FLAG' : names[i] ?? ''}</text>` : `<text y="17" text-anchor="middle" fill="#5A5655">${isFinish ? 'FLAG' : (names[i] ?? '').toUpperCase()}</text>`}</g>`);
+    cpG.insertAdjacentHTML('beforeend', `<g transform="translate(${p.x} ${p.y})"><circle r="${isFinish ? 5 : 4}" fill="${isFinish ? '#F7EEF1' : '#120D10'}" stroke="#BBA8B0" stroke-width="1.2" data-cp-dot="${i}"/>${p.y < 22 ? `<text y="-9" text-anchor="middle" fill="#BBA8B0">${isFinish ? 'FLAG' : names[i] ?? ''}</text>` : `<text y="17" text-anchor="middle" fill="#BBA8B0">${isFinish ? 'FLAG' : (names[i] ?? '').toUpperCase()}</text>`}</g>`);
   });
   let current = startLen, target = startLen, anim = 0;
   placeOnPath(car, path, current, total);
@@ -188,7 +185,7 @@ const track = 'M24 22 C24 10 38 6 60 6 L530 6 C566 6 584 12 584 22 C584 32 566 3
     goTo(idx < 0 ? startLen : stops[idx]);
     cpG.querySelectorAll<SVGCircleElement>('[data-cp-dot]').forEach((d) => {
       const n = Number(d.dataset.cpDot);
-      if (n < stops.length - 1) d.setAttribute('fill', n <= idx ? '#A52D39' : '#FAF7F2');
+      if (n < stops.length - 1) d.setAttribute('fill', n <= idx ? '#D6405A' : '#120D10');
     });
     if (idx === sections.length - 1 && !finished) {
       finished = true;

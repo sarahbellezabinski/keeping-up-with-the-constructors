@@ -9,16 +9,16 @@ const initials = name.split(' ').map((w) => w[0]).join('').slice(0, 2);
     <img src={src} alt={`Portrait of ${name}`} loading="lazy" />
   ) : (
     <svg viewBox="0 0 200 220" role="img" aria-label={`Illustrated placeholder for ${name}. Licensed photo to come.`}>
-      <rect width="200" height="220" fill="#F3EEE6" />
+      <rect width="200" height="220" fill="#1A1317" />
       <circle cx="100" cy="100" r="78" fill="#F1DCE0" />
       <path d="M40 120c0-44 28-74 66-74 40 0 60 30 60 64v18c0 8-6 14-14 14H74c-18 0-34-8-34-22z" fill={accent} />
       <path d="M96 92h68c4 0 6 4 4 8l-6 18c-2 4-4 6-8 6H96c-6 0-10-4-10-10v-12c0-6 4-10 10-10z" fill="#242424" />
       <path d="M100 98h58" stroke="#FAF7F2" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" />
       <path d="M44 132h96" stroke="#FAF7F2" stroke-width="4" />
-      <path d="M44 140h96" stroke="#A52D39" stroke-width="2" />
+      <path d="M44 140h96" stroke="#D6405A" stroke-width="2" />
       <text x="72" y="84" font-family="JetBrains Mono, monospace" font-size="18" font-weight="600" fill="#FAF7F2" text-anchor="middle">{number ?? initials}</text>
-      <rect x="60" y="168" width="80" height="22" rx="4" fill="#FAF7F2" stroke="#CFCCC8" />
-      <text x="100" y="183" font-family="JetBrains Mono, monospace" font-size="9" fill="#5A5655" text-anchor="middle">PHOTO TO COME</text>
+      <rect x="60" y="168" width="80" height="22" rx="4" fill="#FAF7F2" stroke="#6B5961" />
+      <text x="100" y="183" font-family="JetBrains Mono, monospace" font-size="9" fill="#BBA8B0" text-anchor="middle">PHOTO TO COME</text>
     </svg>
   )}
   {src && credit && <figcaption class="mono">Photo: {credit}</figcaption>}

@@ -91,8 +91,8 @@ import home from '../data/home.json';
   .topic-card::after { content: ""; position: absolute; left: 22px; right: 22px; top: 0; height: 3px; border-top: 1px solid var(--cherry); border-bottom: 1px solid var(--cherry); transform: scaleX(0); transform-origin: left; transition: transform .35s var(--ease); }
   .topic-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--silver); color: var(--ink); }
   .topic-card:hover::after { transform: scaleX(1); }
-  .topic-card__art { display: grid; place-items: center; background: var(--ivory); border-radius: 10px; padding: 14px; margin-bottom: 16px; }
-  .topic-card:nth-child(3n+2) .topic-card__art { background: var(--pink-soft); }
+  .topic-card__art { display: grid; place-items: center; background: #F7E9EC; border-radius: 10px; padding: 14px; margin-bottom: 16px; }
+  li:nth-child(3n+2) .topic-card__art { background: #EED3D9; }
   .topic-card__meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
   .topic-card__num { color: var(--silver); font-size: .9rem; }
   .topic-card__q { font-size: 1.45rem; margin: 0 0 .6em; flex: 1; }

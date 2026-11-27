@@ -1,0 +1,6 @@
+---
+import { carMarkup } from '../lib/car';
+interface Props { color?: string; scale?: number; x?: number; y?: number; rotate?: number; attrs?: Record<string, string> }
+const { color = '#C83347', scale = 1, x = 0, y = 0, rotate = 0, attrs = {} } = Astro.props;
+---
+<g transform={`translate(${x} ${y}) rotate(${rotate})`} {...attrs} set:html={carMarkup(color, scale)} />

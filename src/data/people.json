@@ -565,6 +565,25 @@
         "wins": "—",
         "podiums": "—"
       }
+    },
+    {
+      "slug": "rafael-camara",
+      "name": "Rafael Câmara",
+      "number": null,
+      "team": "haas",
+      "nationality": "BRA",
+      "portrait": null,
+      "portraitCredit": null,
+      "background": "Drove the Haas at the 2026 Las Vegas Grand Prix. [Sarah: confirm his role and car number, and whether Esteban Ocon is back for the final races.]",
+      "driving": "[Sarah: describe how he drives.]",
+      "sarah": "[Placeholder: Sarah's personal commentary.]",
+      "watch": "How he measures up against teammate Oliver Bearman in an unfamiliar car. [Sarah can replace this.]",
+      "stats": {
+        "starts": "—",
+        "wins": "—",
+        "podiums": "—"
+      },
+      "guest": true
     }
   ]
 }
