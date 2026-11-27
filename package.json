@@ -8,7 +8,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "start": "node ./dist/server/entry.mjs",
-    "build:preview": "PREVIEW_EXPORT=1 astro build && node scripts/export-preview.mjs"
+    "build:preview": "PREVIEW_EXPORT=1 astro build && node scripts/export-preview.mjs",
+    "placeholders": "node scripts/find-placeholders.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

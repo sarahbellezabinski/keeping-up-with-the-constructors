@@ -64,6 +64,9 @@ body {
 }
 
 img, svg { max-width: 100%; }
+/* Form controls don't inherit text colour by default; some browsers draw them black. */
+button, input, select, textarea { color: inherit; }
+input, select, textarea { background-color: var(--white); }
 a { color: var(--cherry); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { color: var(--cherry-dark); }
 :focus-visible { outline: 2px solid var(--cherry); outline-offset: 3px; border-radius: 4px; }

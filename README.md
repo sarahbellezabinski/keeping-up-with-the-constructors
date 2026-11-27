@@ -37,7 +37,7 @@ Each JSON file starts with a `_readme` note explaining its fields.
 ### Writing tips for Sarah
 - **Glossary popovers:** in any article or guide, link a word to `/glossary#slug` (e.g. `[undercut](/glossary#undercut)`). Readers get a small pop-up definition without leaving the page.
 - **Opinion vs fact:** wrap opinions in `<aside class="my-take">…</aside>` in Markdown (leave blank lines inside, as in the sample notes). It renders as a labelled "My take" box.
-- **Placeholder content** is marked with `[Placeholder…]` text or a striped "placeholder" label. Search for `Placeholder` to find everything still to replace.
+- **Placeholder content** is marked with `[Placeholder…]` or `[Sarah…]` text. `PLACEHOLDERS.md` is a checklist of every one, grouped by page; run `npm run placeholders -- --md` to refresh it as you fill things in.
 - **People** uses the real 2026 grid (11 teams, 22 drivers) with placeholders for Sarah's text. **The Paddock, Right Now** still shows a fictional sample weekend with its own fictional roster (`src/data/now/sample-roster.json`), so no made-up results are pinned on real drivers. Enter a verified weekend using real driver slugs from `people.json` and set `isSample` to `false`.
 - **Updating a race weekend:** edit `src/data/now/weekend.json` after each session. Set `status` to `provisional`/`final`, update `updated`, and list `sources`. Times are ISO with a time zone; readers see their own local time.
 - Preview the "This weekend" panel at any moment with `/now?now=2026-11-21T10:00:00Z`.
