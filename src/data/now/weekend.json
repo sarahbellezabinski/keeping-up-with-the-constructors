@@ -83,6 +83,10 @@
     {
       "label": "Sky Sports: McLaren lose third to Red Bull",
       "url": "https://www.skysports.com/f1/news/13620687/mclaren-lose-third-in-2026-f1-constructors-championship-to-red-bull-after-lando-norris-given-post-abu-dhabi-gp-time-penalty"
+    },
+    {
+      "label": "Formula1.com: Qatar race result",
+      "url": "https://www.formula1.com/en/results/2026/races/1301/qatar/race-result"
     }
   ],
   "qualifying": {
@@ -729,6 +733,22 @@
         "previously": "Red Bull and McLaren arrived in Abu Dhabi level on points in the fight for third, after McLaren's double podium in Las Vegas had closed the gap.",
         "matters": "Constructors' positions decide each team's share of prize money. ESPN reports the drop to fourth cost McLaren around $9m.",
         "unresolved": "McLaren have submitted a 'right of review' to the stewards. For it to succeed, they must show a significant and relevant new element of evidence. No decision had been reported at the time of writing."
+      },
+      "sarah": "Rough way to lose third by one point. Personally think the penalty was a bit harsh, which is saying a lot coming from me!"
+    },
+    {
+      "label": "official",
+      "title": "Oscar heads into 2027 on a three-race podium streak",
+      "date": "2026-12-06",
+      "text": "Oscar Piastri finished the season with three podiums in a row: third in Las Vegas (from 17th on the grid), third in Qatar and second in Abu Dhabi. No other driver has a longer active streak going into the new season.",
+      "source": {
+        "label": "Formula1.com: Qatar race result",
+        "url": "https://www.formula1.com/en/results/2026/races/1301/qatar/race-result"
+      },
+      "context": {
+        "previously": "In Las Vegas he started 17th after an engine penalty and still climbed to the podium.",
+        "matters": "The next-longest active streak belongs to champion Kimi Antonelli, with two (Qatar winner, Abu Dhabi third). Verstappen's run ended when he finished fourth in Qatar.",
+        "unresolved": "Whether he can keep it going at the first race of 2027."
       }
     },
     {
@@ -857,7 +877,7 @@
     },
     {
       "title": "The big talking points",
-      "text": "McLaren's review of that penalty, Abu Dhabi staying until 2040, and Mike Krack leaving Aston Martin.",
+      "text": "McLaren's review of Norris's penalty, Oscar's podium streak, Abu Dhabi staying until 2040, and Mike Krack leaving Aston Martin.",
       "link": "#conversation"
     }
   ]
