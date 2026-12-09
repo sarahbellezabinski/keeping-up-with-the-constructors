@@ -111,6 +111,10 @@ const pitwallContext = { page, title: title ?? 'Home', path, season: site.season
   .site-nav__saved a { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--silver); margin-left: 6px; }
   .saved-count { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; border-radius: 4px; background: var(--pink); color: var(--cherry-dark); font-size: .7rem; }
   .nav-toggle { display: none; }
+  @media (max-width: 520px) {
+    .brand { flex: 1 1 auto; min-width: 0; margin-right: 8px; }
+    .brand__name { white-space: normal; font-size: 1.05rem; line-height: 1.15; }
+  }
 
   @media (max-width: 1320px) {
     .nav-toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--silver); border-radius: 10px; background: var(--white); cursor: pointer; }

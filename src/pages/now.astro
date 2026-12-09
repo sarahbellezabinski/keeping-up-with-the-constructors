@@ -193,7 +193,7 @@ const clientData = { w, people: { drivers: people.drivers, teams: people.teams }
   <section class="section now-sec" id="championship" data-pw-section="championship">
     <div class="wrap">
       <div class="sec-head">
-        <div><p class="kicker">After round {w.championship.afterRound} · {w.championship.remainingRaces} races left</p><h2>Who's fighting for what?</h2></div>
+        <div><p class="kicker">{w.championship.remainingRaces > 0 ? `After round ${w.championship.afterRound} · ${w.championship.remainingRaces} races left` : `Final standings · ${w.event.season} season`}</p><h2>{w.championship.remainingRaces > 0 ? "Who's fighting for what?" : "How the fights finished"}</h2></div>
         <p class="stamp mono"><span class="label label--outline-cherry">{statusLabel(w.championship.status)}</span> Updated <time datetime={w.championship.updated} data-local>{w.championship.updated}</time></p>
       </div>
       <p class="muted" style="max-width:60ch">Not one giant table: the individual battles worth following, chosen by Sarah. The title fight matters, but so does the fight for sixth.</p>
@@ -615,23 +615,23 @@ const clientData = { w, people: { drivers: people.drivers, teams: people.teams }
       <p class="battle__note" data-gap-note>${note}</p>
       <div class="battle__facts">
         <div><span>Recent movement (this weekend)</span>${moves}</div>
-        <div><span>Next position within reach</span>${reach}</div>
-        <div><span>Still available</span>${remaining} races · up to ${remaining * perEntity} pts each</div>
+        ${remaining > 0 ? `<div><span>Next position within reach</span>${reach}</div><div><span>Still available</span>${remaining} races · up to ${remaining * perEntity} pts each</div>` : `<div><span>Final</span>${nameOf(type, leader)} finished P${leaderPos}, ${nameOf(type, sorted[1])} P${posIn(type, 'after', sorted[1])}.</div>`}
       </div>
-      ${b.sarahNote ? `<aside class="sarahs-take"><p>${b.sarahNote}</p></aside>` : ''}
-      <details class="calc">
+      ${b.sarahNote ? `<aside class="sarahs-take"><p>${b.sarahNote}</p></aside>` : ''}${b.note ? `<p class="small muted">${b.note}</p>` : ''}
+      ${remaining > 0 ? `<details class="calc">
         <summary>How could this change? <span class="label" style="margin-left:6px">Scenario</span></summary>
         <p class="small">Pick hypothetical finishing positions at the next race and watch the points recalculate.</p>
         <div class="calc__grid">${calcRows}</div>
         <div class="calc__out" data-calc-out aria-live="polite"></div>
         <div class="calc__rules"><strong>Scoring used:</strong> ${pts.join(', ')} for P1–P10.<ul>${scoring.assumptions.map((a: string) => `<li>${a}</li>`).join('')}</ul></div>
-      </details>
+      </details>` : ''}
     </article>`;
   }
 
   function wireCalc(el: HTMLElement, b: any) {
     const { type, ids } = b;
-    const out = el.querySelector<HTMLElement>('[data-calc-out]')!;
+    const out = el.querySelector<HTMLElement>('[data-calc-out]');
+    if (!out) return;
     const selects = [...el.querySelectorAll<HTMLSelectElement>('[data-calc]')];
     // sensible defaults: keep current order
     selects.forEach((s, i) => (s.value = String(Math.min(10, i + 1))));

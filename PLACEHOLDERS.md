@@ -1,6 +1,6 @@
 # Placeholders to fill in
 
-64 items across 31 pages. Regenerate this list any time with `npm run placeholders -- --md`; anything you've filled in disappears from it.
+70 items across 31 pages. Regenerate this list any time with `npm run placeholders -- --md`; anything you've filled in disappears from it.
 
 Items marked *(optional)* can stay as they are: the page still works.
 
@@ -213,13 +213,19 @@ Page: `/notes` · File: `src/content/notes/sample-gp-moment.md`
 
 Page: `/now` · File: `src/data/now/weekend.json`
 
-- [ ] **verifyNote: check the results against the official FIA classification, then delete this note** — currently: "Compiled from news and results sites on 27 Nov 2026 (formula1.com couldn't be opened directly). Sources disagr"
+- [ ] **verifyNote: check the results against the official FIA classification, then delete this note** — currently: "Compiled from results and news sites on 9 Dec 2026. Sources disagree on Bortoleto's qualifying position and on"
 - [ ] **session start times: check them, then delete scheduleNote** — currently: "Session start times: Sarah to verify against the official timetable."
-- [ ] **grid.note: check the official starting grid** — currently: "Worked out from qualifying plus the reported penalties. Sources disagree on a few places (including 5th/6th), "
+- [ ] **grid.note: check the official starting grid** — currently: "No grid penalties were reported, so the grid matches qualifying. One source mentioned pending penalties, so ch"
 - [ ] **Practice 1 summary** — currently: "Practice results not entered."
 - [ ] **Practice 2 summary** — currently: "Practice results not entered."
-- [ ] **race gaps: 13 finishers still show "—"**
-- [ ] **qualifying times: 6 drivers still show "—"**
-- [ ] **next.firstSession: start time of the Qatar Grand Prix**
-- [ ] **"Champions already decided": Sarah's take (optional)**
+- [ ] **Practice 3 summary** — currently: "Practice results not entered."
+- [ ] **race gaps: 11 finishers still show "—"**
+- [ ] **qualifying times: 4 drivers still show "—"**
+- [ ] **next.firstSession: start time of the the 2027 season**
+- [ ] **"Norris penalty hands Red Bull third in the constructors'": Sarah's take (optional)**
+- [ ] **"Antonelli signs off as F1's youngest ever champion": Sarah's take (optional)**
+- [ ] **"Verstappen wins the finale with a late pass": Sarah's take (optional)**
+- [ ] **"Abu Dhabi stays on the calendar until 2040": Sarah's take (optional)**
+- [ ] **"Mike Krack leaves Aston Martin": Sarah's take (optional)**
+- [ ] **"Drivers say goodbye to the 2026 cars, happily": Sarah's take (optional)**
 

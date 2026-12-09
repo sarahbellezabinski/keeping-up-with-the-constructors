@@ -1,708 +1,712 @@
 {
   "_readme": "The Paddock, Right Now. Manually updated weekend briefing. Sarah updates this file after each session with verified results and sources. 'status' is provisional or final. Times are ISO 8601 in UTC; readers see their local time. Values shown as '—' weren't confirmed from sources yet. Points in championship.after should match the official standings: the page doesn't recalculate them, and 'before' = after minus this race's points.",
   "isSample": false,
-  "verifyNote": "Compiled from news and results sites on 27 Nov 2026 (formula1.com couldn't be opened directly). Sources disagree on parts of the grid and on 14th/15th; check against the official FIA documents and mark sections 'final'.",
+  "verifyNote": "Compiled from results and news sites on 9 Dec 2026. Sources disagree on Bortoleto's qualifying position and on how Lindblad's and Bottas's races ended, and most gaps below second weren't published in what we could reach. McLaren's review of Norris's penalty was still pending. Check against the official FIA classification.",
   "event": {
-    "name": "Las Vegas Grand Prix",
-    "round": 21,
+    "name": "Abu Dhabi Grand Prix",
+    "round": 23,
     "of": 23,
     "season": 2026,
-    "circuit": "las-vegas",
-    "circuitName": "Las Vegas Strip Circuit",
-    "sampleGridNote": "Qualifying times are shown where published; '—' means we haven't confirmed the time yet."
+    "circuit": "yas-marina",
+    "circuitName": "Yas Marina Circuit",
+    "sampleGridNote": "Qualifying times are shown where published; '—' means the time isn't confirmed yet."
   },
   "sessions": [
     {
       "id": "fp1",
       "name": "Practice 1",
-      "start": "2026-11-20T00:30:00Z",
+      "start": "2026-12-04T09:30:00Z",
       "status": "final",
-      "updated": "2026-11-20T02:00:00Z",
+      "updated": "2026-12-04T11:00:00Z",
       "summary": "Practice results not entered."
     },
     {
       "id": "fp2",
       "name": "Practice 2",
-      "start": "2026-11-20T04:00:00Z",
+      "start": "2026-12-04T13:00:00Z",
       "status": "final",
-      "updated": "2026-11-20T05:30:00Z",
+      "updated": "2026-12-04T14:30:00Z",
       "summary": "Practice results not entered."
     },
     {
       "id": "fp3",
       "name": "Practice 3",
-      "start": "2026-11-21T00:30:00Z",
+      "start": "2026-12-05T10:30:00Z",
       "status": "final",
-      "updated": "2026-11-21T02:00:00Z",
-      "summary": "Verstappen and Russell clashed over track position, which kicked off the weekend's war of words."
+      "updated": "2026-12-05T12:00:00Z",
+      "summary": "Practice results not entered."
     },
     {
       "id": "quali",
       "name": "Qualifying",
-      "start": "2026-11-21T04:00:00Z",
+      "start": "2026-12-05T14:00:00Z",
       "status": "final",
-      "updated": "2026-11-21T06:00:00Z",
-      "summary": "Antonelli was fastest, but a five-place penalty handed pole to Verstappen."
+      "updated": "2026-12-05T16:00:00Z",
+      "summary": "Isack Hadjar took his first pole position, 0.117s ahead of Antonelli."
     },
     {
       "id": "race",
       "name": "Race",
-      "start": "2026-11-22T04:00:00Z",
+      "start": "2026-12-06T13:00:00Z",
       "status": "provisional",
-      "updated": "2026-11-23T12:00:00Z",
-      "summary": "Verstappen won from Norris and Piastri, on a night dominated by the Ferrari clash."
+      "updated": "2026-12-08T12:00:00Z",
+      "summary": "Verstappen won the finale from Piastri and Antonelli. Norris's post-race penalty handed Red Bull third in the constructors' by one point."
     }
   ],
   "scheduleNote": "Session start times: Sarah to verify against the official timetable.",
   "next": {
-    "name": "Qatar Grand Prix",
+    "name": "the 2027 season",
     "firstSession": null,
     "race": null
   },
   "sources": [
     {
       "label": "Formula1.com race result",
-      "url": "https://www.formula1.com/en/results/2026/races/1300/las-vegas/race-result"
+      "url": "https://www.formula1.com/en/results/2026/races/1302/abu-dhabi/race-result"
     },
     {
       "label": "Formula1.com qualifying",
-      "url": "https://www.formula1.com/en/results/2026/races/1300/las-vegas/qualifying"
+      "url": "https://www.formula1.com/en/results/2026/races/1302/abu-dhabi/qualifying"
     },
     {
-      "label": "Wikipedia: 2026 Las Vegas Grand Prix",
-      "url": "https://en.wikipedia.org/wiki/2026_Las_Vegas_Grand_Prix"
+      "label": "Wikipedia: 2026 Abu Dhabi Grand Prix",
+      "url": "https://en.wikipedia.org/wiki/2026_Abu_Dhabi_Grand_Prix"
     },
     {
-      "label": "PlanetF1 results",
-      "url": "https://www.planetf1.com/results/las-vegas-grand-prix"
+      "label": "Autosport race report",
+      "url": "https://www.autosport.com/f1/news/f1-abu-dhabi-gp-race-report/10880977/"
     },
     {
-      "label": "Crash.net standings after Las Vegas",
-      "url": "https://www.crash.net/f1/results/1110733/1/new-f1-championship-standings-after-las-vegas-grand-prix"
+      "label": "RaceFans: final championship points",
+      "url": "https://www.racefans.net/2026/12/06/2026-abu-dhabi-grand-prix-race-result-and-final-championship-points/"
+    },
+    {
+      "label": "Sky Sports: McLaren lose third to Red Bull",
+      "url": "https://www.skysports.com/f1/news/13620687/mclaren-lose-third-in-2026-f1-constructors-championship-to-red-bull-after-lando-norris-given-post-abu-dhabi-gp-time-penalty"
     }
   ],
   "qualifying": {
     "status": "final",
-    "updated": "2026-11-21T06:00:00Z",
+    "updated": "2026-12-05T16:00:00Z",
     "results": [
       {
         "pos": 1,
-        "driver": "kimi-antonelli",
-        "time": "1:33.893",
+        "driver": "isack-hadjar",
+        "time": "1:23.956",
         "out": null
       },
       {
         "pos": 2,
-        "driver": "max-verstappen",
-        "time": "1:34.151",
+        "driver": "kimi-antonelli",
+        "time": "1:24.073",
         "out": null
       },
       {
         "pos": 3,
         "driver": "george-russell",
-        "time": "1:34.224",
+        "time": "1:24.160",
         "out": null
       },
       {
         "pos": 4,
-        "driver": "lando-norris",
-        "time": "1:34.244",
+        "driver": "max-verstappen",
+        "time": "1:24.164",
         "out": null
       },
       {
         "pos": 5,
-        "driver": "isack-hadjar",
-        "time": "1:34.592",
+        "driver": "oscar-piastri",
+        "time": "1:24.222",
         "out": null
       },
       {
         "pos": 6,
-        "driver": "arvid-lindblad",
-        "time": "1:34.668",
+        "driver": "lewis-hamilton",
+        "time": "1:24.225",
         "out": null
       },
       {
         "pos": 7,
-        "driver": "oscar-piastri",
-        "time": "1:34.899",
+        "driver": "lando-norris",
+        "time": "1:24.309",
         "out": null
       },
       {
         "pos": 8,
-        "driver": "liam-lawson",
-        "time": "1:35.090",
+        "driver": "charles-leclerc",
+        "time": "1:24.390",
         "out": null
       },
       {
         "pos": 9,
-        "driver": "pierre-gasly",
-        "time": "1:35.105",
+        "driver": "arvid-lindblad",
+        "time": "1:24.966",
         "out": null
       },
       {
         "pos": 10,
-        "driver": "franco-colapinto",
-        "time": "1:35.314",
+        "driver": "liam-lawson",
+        "time": "1:25.219",
         "out": null
       },
       {
         "pos": 11,
-        "driver": "charles-leclerc",
-        "time": "1:35.197",
+        "driver": "pierre-gasly",
+        "time": "1:25.169",
         "out": "Q2"
       },
       {
         "pos": 12,
-        "driver": "lewis-hamilton",
-        "time": null,
-        "out": "Q2"
-      },
-      {
-        "pos": 13,
         "driver": "nico-hulkenberg",
         "time": null,
         "out": "Q2"
       },
       {
+        "pos": 13,
+        "driver": "franco-colapinto",
+        "time": null,
+        "out": "Q2"
+      },
+      {
         "pos": 14,
-        "driver": "carlos-sainz",
+        "driver": "oliver-bearman",
         "time": null,
         "out": "Q2"
       },
       {
         "pos": 15,
+        "driver": "carlos-sainz",
+        "time": "1:25.801",
+        "out": "Q2"
+      },
+      {
+        "pos": 16,
         "driver": "gabriel-bortoleto",
         "time": null,
         "out": "Q2"
       },
       {
-        "pos": 16,
-        "driver": "alexander-albon",
-        "time": null,
-        "out": "Q1"
-      },
-      {
         "pos": 17,
-        "driver": "rafael-camara",
-        "time": "1:36.220",
+        "driver": "alexander-albon",
+        "time": "1:26.102",
         "out": "Q1"
       },
       {
         "pos": 18,
-        "driver": "sergio-perez",
-        "time": "1:37.383",
+        "driver": "rafael-camara",
+        "time": "1:26.458",
         "out": "Q1"
       },
       {
         "pos": 19,
         "driver": "fernando-alonso",
-        "time": "1:37.400",
+        "time": "1:26.513",
         "out": "Q1"
       },
       {
         "pos": 20,
         "driver": "lance-stroll",
-        "time": "1:37.550",
+        "time": "1:26.810",
         "out": "Q1"
       },
       {
         "pos": 21,
         "driver": "valtteri-bottas",
-        "time": "1:37.601",
+        "time": "1:26.851",
         "out": "Q1"
       },
       {
         "pos": 22,
-        "driver": "oliver-bearman",
-        "time": null,
+        "driver": "sergio-perez",
+        "time": "1:26.994",
         "out": "Q1"
       }
     ],
     "stages": [
       {
         "id": "Q1",
-        "summary": "Out in Q1: Albon, Câmara, Pérez, Alonso, Stroll and Bottas. Bearman didn't set a representative time."
+        "summary": "Out in Q1: Albon, Câmara, Alonso, Stroll, Bottas and Pérez."
       },
       {
         "id": "Q2",
-        "summary": "Both Ferraris were knocked out: Leclerc 11th and Hamilton 12th, ahead of Hülkenberg, Sainz and Bortoleto."
+        "summary": "Out in Q2: Gasly, Hülkenberg, Colapinto, Bearman, Sainz and Bortoleto, whose session was ended by a differential failure."
       },
       {
         "id": "Q3",
-        "summary": "Antonelli topped Q3 with a 1:33.893, 0.258s clear of Verstappen. His five-place power unit penalty handed pole to Verstappen, with Russell alongside."
+        "summary": "Isack Hadjar took his first F1 pole with a 1:23.956, 0.117s ahead of Antonelli. Russell pipped Verstappen to third by just 0.004s."
       }
     ]
   },
   "grid": {
     "status": "provisional",
-    "updated": "2026-11-21T08:00:00Z",
-    "note": "Worked out from qualifying plus the reported penalties. Sources disagree on a few places (including 5th/6th), so Sarah should check the official starting grid.",
+    "updated": "2026-12-05T18:00:00Z",
+    "note": "No grid penalties were reported, so the grid matches qualifying. One source mentioned pending penalties, so check the official starting grid.",
     "entries": [
       {
         "pos": 1,
-        "driver": "max-verstappen",
-        "qualified": 2,
+        "driver": "isack-hadjar",
+        "qualified": 1,
         "note": null
       },
       {
         "pos": 2,
+        "driver": "kimi-antonelli",
+        "qualified": 2,
+        "note": null
+      },
+      {
+        "pos": 3,
         "driver": "george-russell",
         "qualified": 3,
         "note": null
       },
       {
-        "pos": 3,
-        "driver": "lando-norris",
+        "pos": 4,
+        "driver": "max-verstappen",
         "qualified": 4,
         "note": null
       },
       {
-        "pos": 4,
-        "driver": "isack-hadjar",
+        "pos": 5,
+        "driver": "oscar-piastri",
         "qualified": 5,
         "note": null
       },
       {
-        "pos": 5,
-        "driver": "arvid-lindblad",
+        "pos": 6,
+        "driver": "lewis-hamilton",
         "qualified": 6,
         "note": null
       },
       {
-        "pos": 6,
-        "driver": "kimi-antonelli",
-        "qualified": 1,
-        "note": "5-place grid penalty for power unit changes"
-      },
-      {
         "pos": 7,
-        "driver": "liam-lawson",
-        "qualified": 8,
+        "driver": "lando-norris",
+        "qualified": 7,
         "note": null
       },
       {
         "pos": 8,
-        "driver": "pierre-gasly",
-        "qualified": 9,
+        "driver": "charles-leclerc",
+        "qualified": 8,
         "note": null
       },
       {
         "pos": 9,
-        "driver": "franco-colapinto",
-        "qualified": 10,
+        "driver": "arvid-lindblad",
+        "qualified": 9,
         "note": null
       },
       {
         "pos": 10,
-        "driver": "charles-leclerc",
-        "qualified": 11,
+        "driver": "liam-lawson",
+        "qualified": 10,
         "note": null
       },
       {
         "pos": 11,
-        "driver": "lewis-hamilton",
-        "qualified": 12,
+        "driver": "pierre-gasly",
+        "qualified": 11,
         "note": null
       },
       {
         "pos": 12,
         "driver": "nico-hulkenberg",
-        "qualified": 13,
+        "qualified": 12,
         "note": null
       },
       {
         "pos": 13,
-        "driver": "gabriel-bortoleto",
-        "qualified": 15,
+        "driver": "franco-colapinto",
+        "qualified": 13,
         "note": null
       },
       {
         "pos": 14,
-        "driver": "alexander-albon",
-        "qualified": 16,
+        "driver": "oliver-bearman",
+        "qualified": 14,
         "note": null
       },
       {
         "pos": 15,
-        "driver": "rafael-camara",
-        "qualified": 17,
+        "driver": "carlos-sainz",
+        "qualified": 15,
         "note": null
       },
       {
         "pos": 16,
-        "driver": "sergio-perez",
-        "qualified": 18,
+        "driver": "gabriel-bortoleto",
+        "qualified": 16,
         "note": null
       },
       {
         "pos": 17,
-        "driver": "oscar-piastri",
-        "qualified": 7,
-        "note": "10-place grid penalty for exceeding his engine allocation"
+        "driver": "alexander-albon",
+        "qualified": 17,
+        "note": null
       },
       {
         "pos": 18,
+        "driver": "rafael-camara",
+        "qualified": 18,
+        "note": null
+      },
+      {
+        "pos": 19,
         "driver": "fernando-alonso",
         "qualified": 19,
         "note": null
       },
       {
-        "pos": 19,
+        "pos": 20,
+        "driver": "lance-stroll",
+        "qualified": 20,
+        "note": null
+      },
+      {
+        "pos": 21,
         "driver": "valtteri-bottas",
         "qualified": 21,
         "note": null
       },
       {
-        "pos": 20,
-        "driver": "carlos-sainz",
-        "qualified": 14,
-        "note": "10-place grid penalty"
-      },
-      {
-        "pos": 21,
-        "driver": "lance-stroll",
-        "qualified": 20,
-        "note": "10-place grid penalty"
-      },
-      {
         "pos": 22,
-        "driver": "oliver-bearman",
+        "driver": "sergio-perez",
         "qualified": 22,
-        "note": "35-place grid penalty (back of the grid)"
+        "note": null
       }
     ]
   },
   "race": {
     "status": "provisional",
-    "updated": "2026-11-23T12:00:00Z",
-    "laps": 50,
+    "updated": "2026-12-08T12:00:00Z",
+    "laps": 58,
     "results": [
       {
         "pos": 1,
         "driver": "max-verstappen",
-        "grid": 1,
+        "grid": 4,
         "status": "Finished",
-        "gap": "1:27:39.624",
+        "gap": "Winner",
         "points": 25,
         "penalty": null,
-        "story": "Inherited pole when Antonelli's penalty kicked in, then held off Norris by just over half a second at the flag. It was his fourth win of the season."
+        "story": "Started fourth, jumped Russell at the start, then passed Piastri at Turn 9 on the penultimate lap to win by 1.672 seconds. His fifth win of 2026."
       },
       {
         "pos": 2,
-        "driver": "lando-norris",
-        "grid": 3,
+        "driver": "oscar-piastri",
+        "grid": 5,
         "status": "Finished",
-        "gap": "+0.639s",
+        "gap": "+1.672s",
         "points": 18,
         "penalty": null,
-        "story": "Started third and finished a whisker behind Verstappen. Every point matters in McLaren's fight with Red Bull for third in the constructors'."
+        "story": "Led late in the race and held off the new World Champion, but couldn't keep Verstappen behind with two laps to go."
       },
       {
         "pos": 3,
-        "driver": "oscar-piastri",
-        "grid": 17,
+        "driver": "kimi-antonelli",
+        "grid": 2,
         "status": "Finished",
-        "gap": "+1.529s",
+        "gap": "—",
         "points": 15,
         "penalty": null,
-        "story": "Started 17th after a 10-place engine penalty and climbed all the way to the podium. Plus fourteen places, and the comeback drive of the night."
+        "story": "Passed pole-sitter Hadjar into Turn 1 and signed off his title-winning season with a podium."
       },
       {
         "pos": 4,
-        "driver": "kimi-antonelli",
-        "grid": 6,
+        "driver": "george-russell",
+        "grid": 3,
         "status": "Finished",
         "gap": "—",
         "points": 12,
         "penalty": null,
-        "story": "The newly crowned World Champion was fastest in qualifying but started sixth because of a power unit penalty. He held off his teammate in the late laps."
+        "story": "Lost a place to Verstappen at the start. Crossed the line fifth, then was promoted to fourth by Norris's penalty, which also secured him third in the championship."
       },
       {
         "pos": 5,
-        "driver": "pierre-gasly",
-        "grid": 8,
+        "driver": "lando-norris",
+        "grid": 7,
         "status": "Finished",
         "gap": "—",
         "points": 10,
-        "penalty": null,
-        "story": "A strong night for Alpine: from eighth on the grid to fifth."
+        "penalty": "5-second time penalty for leaving the track and gaining an advantage while fighting Russell",
+        "story": "Finished fourth on the road, but the post-race penalty dropped him to fifth. That cost McLaren third in the Constructors' Championship by a single point, and McLaren have asked the stewards to review it."
       },
       {
         "pos": 6,
-        "driver": "franco-colapinto",
-        "grid": 9,
+        "driver": "lewis-hamilton",
+        "grid": 6,
         "status": "Finished",
         "gap": "—",
         "points": 8,
         "penalty": null,
-        "story": "Gave Alpine a double points finish in sixth."
+        "story": "A quiet, solid sixth, enough to pip Leclerc in the championship."
       },
       {
         "pos": 7,
-        "driver": "lewis-hamilton",
-        "grid": 11,
+        "driver": "charles-leclerc",
+        "grid": 8,
         "status": "Finished",
         "gap": "—",
         "points": 6,
-        "penalty": "10-second time penalty (Hamilton called it 'really harsh')",
-        "story": "Collided with teammate Leclerc at Turn 7, picked up a penalty of his own, and still recovered to seventh."
+        "penalty": null,
+        "story": "Seventh, right behind his teammate."
       },
       {
         "pos": 8,
-        "driver": "carlos-sainz",
-        "grid": 20,
+        "driver": "isack-hadjar",
+        "grid": 1,
         "status": "Finished",
         "gap": "—",
         "points": 4,
         "penalty": null,
-        "story": "Started near the back after a 10-place grid penalty and fought up to eighth."
+        "story": "Took his first ever pole position, but lost the lead to Antonelli into Turn 1 and slipped back to eighth by the flag. Still scored points that helped Red Bull clinch third."
       },
       {
         "pos": 9,
-        "driver": "george-russell",
-        "grid": 2,
+        "driver": "pierre-gasly",
+        "grid": 11,
         "status": "Finished",
         "gap": "—",
         "points": 2,
         "penalty": null,
-        "story": "Started second, but a late mistake while trying to pass teammate Antonelli dropped him to ninth. It came on a weekend already full of tension with Verstappen."
+        "story": "Ninth, after starting eleventh."
       },
       {
         "pos": 10,
-        "driver": "charles-leclerc",
-        "grid": 10,
+        "driver": "oliver-bearman",
+        "grid": 14,
         "status": "Finished",
         "gap": "—",
         "points": 1,
-        "penalty": "10-second time penalty for causing the collision with Hamilton",
-        "story": "Crossed the line sixth, but the 10-second penalty for the clash with his teammate dropped him to tenth. Leclerc accepted the blame afterwards."
+        "penalty": null,
+        "story": "Grabbed the final point and held off Bortoleto's late lunge."
       },
       {
         "pos": 11,
-        "driver": "nico-hulkenberg",
-        "grid": 12,
+        "driver": "franco-colapinto",
+        "grid": 13,
         "status": "Finished",
-        "gap": "+22.720s",
+        "gap": "—",
         "points": 0,
         "penalty": null,
         "story": "Just missed the points in eleventh."
       },
       {
         "pos": 12,
-        "driver": "gabriel-bortoleto",
-        "grid": 13,
+        "driver": "nico-hulkenberg",
+        "grid": 12,
         "status": "Finished",
         "gap": "—",
         "points": 0,
         "penalty": null,
-        "story": "Twelfth, right behind his Audi teammate."
+        "story": "Twelfth."
       },
       {
         "pos": 13,
-        "driver": "oliver-bearman",
-        "grid": 22,
+        "driver": "liam-lawson",
+        "grid": 10,
         "status": "Finished",
         "gap": "—",
         "points": 0,
         "penalty": null,
-        "story": "Started from the back after a 35-place grid penalty and finished thirteenth."
+        "story": "Thirteenth after starting tenth."
       },
       {
         "pos": 14,
-        "driver": "liam-lawson",
-        "grid": 7,
+        "driver": "carlos-sainz",
+        "grid": 15,
         "status": "Finished",
-        "gap": "—",
+        "gap": "+1 lap",
         "points": 0,
         "penalty": null,
-        "story": "Fourteenth, promoted by Hadjar's penalty."
+        "story": "Fourteenth."
       },
       {
         "pos": 15,
-        "driver": "isack-hadjar",
-        "grid": 4,
+        "driver": "rafael-camara",
+        "grid": 18,
         "status": "Finished",
-        "gap": "—",
+        "gap": "+1 lap",
         "points": 0,
-        "penalty": "10-second time penalty for driving too slowly under Safety Car conditions",
-        "story": "Crossed the line fourteenth, then dropped to fifteenth with his penalty. Sources differ on this order, so Sarah should check the final FIA classification."
+        "penalty": null,
+        "story": "Fifteenth, finishing his first stint in F1."
       },
       {
         "pos": 16,
-        "driver": "rafael-camara",
-        "grid": 15,
+        "driver": "fernando-alonso",
+        "grid": 19,
         "status": "Finished",
-        "gap": "+47.814s",
+        "gap": "+1 lap",
         "points": 0,
         "penalty": null,
-        "story": "Was spun by Sergio Pérez but carried on to sixteenth in the Haas."
+        "story": "Sixteenth."
       },
       {
         "pos": 17,
-        "driver": "lance-stroll",
-        "grid": 21,
+        "driver": "alexander-albon",
+        "grid": 17,
         "status": "Finished",
-        "gap": "—",
+        "gap": "+1 lap",
         "points": 0,
         "penalty": null,
-        "story": "Seventeenth after starting near the back with a grid penalty."
+        "story": "Seventeenth."
       },
       {
         "pos": 18,
-        "driver": "valtteri-bottas",
-        "grid": 19,
+        "driver": "lance-stroll",
+        "grid": 20,
         "status": "Finished",
-        "gap": "—",
+        "gap": "+1 lap",
         "points": 0,
         "penalty": null,
-        "story": "Eighteenth for Cadillac."
+        "story": "Eighteenth."
       },
       {
         "pos": 19,
-        "driver": "fernando-alonso",
-        "grid": 18,
-        "status": "Classified",
-        "gap": "Retired · lap 49",
+        "driver": "sergio-perez",
+        "grid": 22,
+        "status": "Finished",
+        "gap": "+1 lap",
         "points": 0,
         "penalty": null,
-        "story": "Engine trouble one lap from the end, but he'd done enough laps to be classified nineteenth."
+        "story": "Nineteenth."
+      },
+      {
+        "pos": null,
+        "driver": "gabriel-bortoleto",
+        "grid": 16,
+        "status": "DNF",
+        "gap": "Not classified",
+        "points": 0,
+        "penalty": null,
+        "story": "A differential failure ruined his qualifying, and he locked up trying to pass Bearman for the last point late on. He wasn't classified."
       },
       {
         "pos": null,
         "driver": "arvid-lindblad",
-        "grid": 5,
-        "status": "DNF",
-        "gap": "Retired · lap 19",
-        "points": 0,
-        "penalty": null,
-        "story": "Had been fighting near the top five, then spun out behind the Safety Car."
-      },
-      {
-        "pos": null,
-        "driver": "sergio-perez",
-        "grid": 16,
+        "grid": 9,
         "status": "DNF",
         "gap": "Retired",
         "points": 0,
         "penalty": null,
-        "story": "Retired after the contact that spun Rafael Câmara."
+        "story": "Retired from the race. Sources differ on the details, so check the official classification."
       },
       {
         "pos": null,
-        "driver": "alexander-albon",
-        "grid": 14,
-        "status": "DNS",
-        "gap": "Did not start",
+        "driver": "valtteri-bottas",
+        "grid": 21,
+        "status": "DNF",
+        "gap": "Retired",
         "points": 0,
         "penalty": null,
-        "story": "Didn't take the start."
+        "story": "Retired from the race. Sources differ on the details, so check the official classification."
       }
     ]
   },
   "threeMoments": [
     {
-      "lap": "Saturday",
-      "title": "The penalty that set the grid",
-      "text": "Antonelli was fastest in qualifying, but power unit penalties reshuffled the grid: Verstappen started on pole, Piastri from 17th and Bearman from the very back."
+      "lap": "Lap 1",
+      "title": "The new champion strikes first",
+      "text": "Antonelli got past pole-sitter Hadjar into Turn 1, while Verstappen went around the outside of Russell to take third."
     },
     {
-      "lap": "Mid-race",
-      "title": "Ferrari vs Ferrari",
-      "text": "Leclerc dived up the inside of Hamilton at Turn 7 and the teammates collided. Leclerc got a 10-second penalty that cost him four places, and team boss Fred Vasseur called it unacceptable."
+      "lap": "Lap 57",
+      "title": "The winning move",
+      "text": "Verstappen hunted down Piastri and passed him into Turn 9 on the penultimate lap, winning the finale by 1.672 seconds."
     },
     {
-      "lap": "Final laps",
-      "title": "Hold your nerve",
-      "text": "Russell made a late mistake while fighting Antonelli, and Verstappen held off Norris by 0.639 seconds. Meanwhile Piastri completed a charge from 17th to the podium."
+      "lap": "After the flag",
+      "title": "One point, one penalty",
+      "text": "Norris got a five-second penalty for gaining an advantage off track while fighting Russell. Dropping from fourth to fifth swung third in the constructors' from McLaren to Red Bull, by a single point."
     }
   ],
   "championship": {
-    "afterRound": 21,
-    "remainingRaces": 2,
+    "afterRound": 23,
+    "remainingRaces": 0,
     "remainingSprints": 0,
     "status": "provisional",
-    "updated": "2026-11-23T12:00:00Z",
+    "updated": "2026-12-08T12:00:00Z",
     "champions": {
       "drivers": {
         "id": "kimi-antonelli",
-        "note": "Kimi Antonelli is the 2026 World Champion, crowned before Las Vegas."
+        "note": "Kimi Antonelli is the 2026 World Champion, the youngest in F1 history. He finished 101 points clear."
       },
       "constructors": {
         "id": "mercedes",
-        "note": "Mercedes have already secured the 2026 Constructors' Championship."
+        "note": "Mercedes are the 2026 Constructors' Champions, with 736 points."
       }
     },
     "drivers": {
       "before": {
-        "kimi-antonelli": 390,
-        "max-verstappen": 279,
-        "lewis-hamilton": 261,
-        "george-russell": 262,
-        "lando-norris": 246,
-        "charles-leclerc": 249,
-        "oscar-piastri": 152,
-        "isack-hadjar": 136
+        "kimi-antonelli": 427,
+        "max-verstappen": 316,
+        "george-russell": 282,
+        "lando-norris": 274,
+        "lewis-hamilton": 275,
+        "charles-leclerc": 256,
+        "oscar-piastri": 182,
+        "isack-hadjar": 140
       },
       "after": {
-        "kimi-antonelli": 402,
-        "max-verstappen": 304,
-        "lewis-hamilton": 267,
-        "george-russell": 264,
-        "lando-norris": 264,
-        "charles-leclerc": 250,
-        "oscar-piastri": 167,
-        "isack-hadjar": 136
+        "kimi-antonelli": 442,
+        "max-verstappen": 341,
+        "george-russell": 294,
+        "lando-norris": 284,
+        "lewis-hamilton": 283,
+        "charles-leclerc": 262,
+        "oscar-piastri": 200,
+        "isack-hadjar": 144
       }
     },
     "constructors": {
       "before": {
-        "mercedes": 652,
-        "ferrari": 510,
-        "red-bull": 415,
-        "mclaren": 398
+        "mercedes": 709,
+        "ferrari": 531,
+        "red-bull": 456,
+        "mclaren": 456
       },
       "after": {
-        "mercedes": 666,
-        "ferrari": 517,
-        "red-bull": 440,
-        "mclaren": 431
+        "mercedes": 736,
+        "ferrari": 545,
+        "red-bull": 485,
+        "mclaren": 484
       }
     },
     "battles": [
       {
-        "type": "drivers",
-        "title": "Runner-up",
-        "ids": [
-          "max-verstappen",
-          "lewis-hamilton"
-        ],
-        "for": "P2"
-      },
-      {
-        "type": "drivers",
-        "title": "The scramble for fourth",
-        "ids": [
-          "george-russell",
-          "lando-norris",
-          "charles-leclerc"
-        ],
-        "for": "P4",
-        "spotlight": true
-      },
-      {
         "type": "constructors",
-        "title": "Third place: McLaren vs Red Bull",
+        "title": "Third place: Red Bull vs McLaren",
         "ids": [
           "red-bull",
           "mclaren"
         ],
         "for": "P3",
         "spotlight": true,
-        "sarahNote": "Fun fact: if Red Bull finish fourth, Max will be the first driver in history to win four races in a car that finished fourth in the Constructors' Championship."
+        "note": "Final order depends on McLaren's request for a review of Norris's penalty. Without the penalty, McLaren would have finished third by one point."
+      },
+      {
+        "type": "drivers",
+        "title": "Third to fifth",
+        "ids": [
+          "george-russell",
+          "lando-norris",
+          "lewis-hamilton"
+        ],
+        "for": "P3",
+        "spotlight": true
+      },
+      {
+        "type": "drivers",
+        "title": "Runner-up",
+        "ids": [
+          "max-verstappen",
+          "george-russell"
+        ],
+        "for": "P2"
       },
       {
         "type": "constructors",
-        "title": "Ferrari's cushion",
+        "title": "Second place",
         "ids": [
           "ferrari",
           "red-bull"
@@ -714,7 +718,97 @@
   "conversation": [
     {
       "label": "official",
-      "title": "Leclerc penalised after colliding with Hamilton",
+      "title": "Norris penalty hands Red Bull third in the constructors'",
+      "date": "2026-12-06",
+      "text": "The stewards gave Lando Norris a five-second penalty for leaving the track and gaining an advantage while fighting George Russell. It dropped him from fourth to fifth, and Red Bull finished third in the Constructors' Championship, one point ahead of McLaren. The difference is reported to be worth millions in prize money.",
+      "source": {
+        "label": "Sky Sports",
+        "url": "https://www.skysports.com/f1/news/13620687/mclaren-lose-third-in-2026-f1-constructors-championship-to-red-bull-after-lando-norris-given-post-abu-dhabi-gp-time-penalty"
+      },
+      "context": {
+        "previously": "Red Bull and McLaren arrived in Abu Dhabi level on points in the fight for third, after McLaren's double podium in Las Vegas had closed the gap.",
+        "matters": "Constructors' positions decide each team's share of prize money. ESPN reports the drop to fourth cost McLaren around $9m.",
+        "unresolved": "McLaren have submitted a 'right of review' to the stewards. For it to succeed, they must show a significant and relevant new element of evidence. No decision had been reported at the time of writing."
+      }
+    },
+    {
+      "label": "official",
+      "title": "Antonelli signs off as F1's youngest ever champion",
+      "date": "2026-12-06",
+      "text": "Kimi Antonelli finished on the podium in Abu Dhabi to end a season he'd already won. He clinched the title in Mexico at 20 years and 68 days old, the youngest champion in F1 history and Italy's first since Alberto Ascari in 1953.",
+      "source": {
+        "label": "Yahoo Sports",
+        "url": "https://sports.yahoo.com/articles/grateful-antonelli-becomes-youngest-formula-234547115.html"
+      },
+      "context": {
+        "previously": "Antonelli joined Mercedes in 2025 straight from the junior categories.",
+        "matters": "He beat Sebastian Vettel's record as the youngest champion by more than three years.",
+        "unresolved": "Whether Mercedes can keep their advantage into 2027."
+      }
+    },
+    {
+      "label": "official",
+      "title": "Verstappen wins the finale with a late pass",
+      "date": "2026-12-06",
+      "text": "Max Verstappen passed Oscar Piastri at Turn 9 on the penultimate lap to win the season finale, his fifth win of 2026, and finished runner-up in the championship.",
+      "source": {
+        "label": "Autosport",
+        "url": "https://www.autosport.com/f1/news/f1-abu-dhabi-gp-race-report/10880977/"
+      },
+      "context": {
+        "previously": "Verstappen started fourth, behind teammate Isack Hadjar's first pole position.",
+        "matters": "The win, plus Hadjar's points, gave Red Bull the edge over McLaren for third.",
+        "unresolved": "Nothing about the result itself, apart from McLaren's review of the Norris penalty."
+      }
+    },
+    {
+      "label": "official",
+      "title": "Abu Dhabi stays on the calendar until 2040",
+      "date": "2026-12-06",
+      "text": "Formula 1 and Abu Dhabi agreed a 10-year extension, keeping Yas Marina on the calendar until the end of 2040, on top of a contract that already ran to 2030.",
+      "source": {
+        "label": "Formula1.com",
+        "url": "https://formula1.com/en/latest/article/formula-1-to-race-in-abu-dhabi-through-2040.4G9wt2dpguhRnQFW63Tn47"
+      },
+      "context": {
+        "previously": "Yas Marina has hosted the season finale since 2014.",
+        "matters": "It locks in the finale venue for well over a decade.",
+        "unresolved": "One report says Abu Dhabi will also host a sprint race from 2027. That isn't confirmed by other sources yet."
+      }
+    },
+    {
+      "label": "official",
+      "title": "Mike Krack leaves Aston Martin",
+      "date": "2026-12-07",
+      "text": "Aston Martin confirmed that Mike Krack, its former team principal and most recently chief trackside officer, is leaving after five years. The team said he has \"made the decision to move on to new challenges\".",
+      "source": {
+        "label": "Formula1.com",
+        "url": "https://formula1.com/en/latest/article/krack-confirms-departure-from-aston-martin-ahead-of-2027.5rqSfD73TUARjk6nlUFepT"
+      },
+      "context": {
+        "previously": "Krack led the team as team principal before moving into a trackside role during a restructure.",
+        "matters": "Aston Martin is reshaping its leadership ahead of 2027.",
+        "unresolved": "Several outlets report Jonathan Wheatley is expected to join in a senior role, but the team hasn't announced it."
+      }
+    },
+    {
+      "label": "reported",
+      "title": "Drivers say goodbye to the 2026 cars, happily",
+      "date": "2026-12-07",
+      "text": "Several drivers made clear they won't miss the first generation of 2026-rules cars. Verstappen was among those glad to see them go, while Piastri expects the cars to get \"a step better\" next year.",
+      "source": {
+        "label": "The Washington Post",
+        "url": "https://www.washingtonpost.com/sports/auto-racing/2026/12/07/f1-cars-regulations-verstappen/ec8de42e-f205-11f1-86fa-1c77a3d526b5_story.html"
+      },
+      "context": {
+        "previously": "2026 brought the biggest rules change in years: new power units, movable aerodynamics, and the end of DRS.",
+        "matters": "Driver feedback shapes how the rules get tweaked for 2027 and beyond.",
+        "unresolved": "How much the cars will change for next season."
+      }
+    },
+    {
+      "label": "official",
+      "title": "From Las Vegas: Leclerc penalised after colliding with Hamilton",
       "date": "2026-11-22",
       "text": "The stewards gave Charles Leclerc a 10-second penalty for the Turn 7 collision with his Ferrari teammate, dropping him from sixth to tenth. Hamilton recovered to seventh despite a penalty of his own.",
       "source": {
@@ -730,7 +824,7 @@
     },
     {
       "label": "reported",
-      "title": "Verstappen and Russell's war of words",
+      "title": "From Las Vegas: Verstappen and Russell's war of words",
       "date": "2026-11-23",
       "text": "The pair clashed over track position in final practice, Russell criticised Verstappen after qualifying, and after winning the race Verstappen called Russell's season a 'complete joke'. Russell has since called the jab 'amusing' but said the row is 'avoidable' and 'unnecessary'.",
       "source": {
@@ -743,50 +837,27 @@
         "matters": "Mercedes boss Toto Wolff calls the rivalry 'a good factor' for F1 entertainment, and it now rolls straight into the Qatar weekend.",
         "unresolved": "Whether it stays a war of words, or spills onto the track in the final two races."
       }
-    },
-    {
-      "label": "official",
-      "title": "Champions already decided",
-      "date": "2026-11-21",
-      "text": "Kimi Antonelli arrived in Las Vegas as the newly crowned 2026 World Champion, and Mercedes have secured the Constructors' title. The remaining fights are for the places behind.",
-      "context": {
-        "previously": "Antonelli built his title lead over the season with Mercedes, the strongest car of 2026.",
-        "matters": "With the titles settled, attention turns to battles further down the order, which still mean prize money and bragging rights.",
-        "unresolved": "Who finishes second to fourth in both championships."
-      }
-    },
-    {
-      "label": "opinion",
-      "title": "McLaren vs Red Bull: who takes third?",
-      "date": "2026-11-24",
-      "text": "Red Bull lead McLaren by nine points with two races left. McLaren's double podium in Las Vegas closed the gap from seventeen.",
-      "sarah": "Fun fact: if Red Bull finish fourth, Max will be the first driver in history to win four races in a car that finished fourth in the Constructors' Championship.",
-      "context": {
-        "previously": "Red Bull came into Las Vegas 17 points ahead of McLaren.",
-        "matters": "Constructors' positions decide prize money, and a lot of pride.",
-        "unresolved": "Two races left. Anything can happen."
-      }
     }
   ],
   "briefing": [
     {
       "title": "Qualifying",
-      "text": "Antonelli was fastest, but a five-place penalty put Verstappen on pole alongside Russell. Piastri started 17th after an engine penalty.",
+      "text": "Isack Hadjar took his first pole, ahead of Antonelli and Russell. Verstappen started fourth.",
       "link": "#qualifying"
     },
     {
       "title": "The race",
-      "text": "Verstappen won from Norris and Piastri. Ferrari's drivers collided and Leclerc took a penalty that dropped him to tenth.",
+      "text": "Verstappen passed Piastri on the penultimate lap to win the finale. Antonelli completed the podium.",
       "link": "#race"
     },
     {
-      "title": "Championship changes",
-      "text": "The titles are already decided (Antonelli and Mercedes), but Red Bull now lead McLaren by just nine points in the fight for third.",
+      "title": "Final standings",
+      "text": "Antonelli is champion, and Mercedes are constructors' champions. Red Bull took third from McLaren by one point after Norris's penalty.",
       "link": "#championship"
     },
     {
       "title": "The big talking points",
-      "text": "The Ferrari clash, and Verstappen calling Russell's season a 'complete joke'.",
+      "text": "McLaren's review of that penalty, Abu Dhabi staying until 2040, and Mike Krack leaving Aston Martin.",
       "link": "#conversation"
     }
   ]

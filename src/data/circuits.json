@@ -459,6 +459,68 @@
       ],
       "research": "The race runs late at night on public roads, including the famous Strip. Low temperatures make tyre warm-up a constant theme.",
       "sources": []
+    },
+    {
+      "slug": "yas-marina",
+      "name": "Yas Marina Circuit",
+      "place": "Abu Dhabi, UAE",
+      "tags": [
+        "high-speed",
+        "night"
+      ],
+      "overtaking": 1,
+      "lengthKm": 5.281,
+      "laps": 58,
+      "lastChecked": "December 2026",
+      "hook": "The season finale: it starts in daylight, finishes under floodlights, and has hosted more than one title decider.",
+      "path": "M130 330 L300 330 C330 330 340 310 330 290 L310 250 C300 230 320 215 340 225 L360 235 C380 245 400 230 396 210 L380 120 C376 96 396 80 420 84 L500 96 C530 100 540 130 520 150 L470 200 C455 215 470 240 490 245 L520 252 C545 258 548 290 525 300 L480 318 C460 326 470 350 450 352 L160 360 C120 362 100 340 130 330 Z",
+      "points": [
+        {
+          "at": 0.06,
+          "kind": "braking",
+          "title": "Turn 1",
+          "text": "A left-hander right after the start. Lap one is always busy as everyone fights for the inside line."
+        },
+        {
+          "at": 0.3,
+          "kind": "braking",
+          "title": "Turn 5 hairpin",
+          "text": "A tight hairpin at the end of a fast section, with heavy braking and a classic spot to try a move."
+        },
+        {
+          "at": 0.45,
+          "kind": "strategy",
+          "title": "The long back straight",
+          "text": "The longest flat-out run of the lap, ending in the Turn 9 braking zone. This is where most overtakes happen, including Verstappen's winning pass on Piastri in 2026."
+        },
+        {
+          "at": 0.7,
+          "kind": "corner",
+          "title": "The hotel section",
+          "text": "A slower, twisty sequence that runs underneath the famous colour-changing hotel. Precision matters more than bravery here."
+        },
+        {
+          "at": 0.9,
+          "kind": "strategy",
+          "title": "Day to night",
+          "text": "The race starts in daylight and finishes in the dark. As the track cools, grip and tyre behaviour change, which keeps strategists on their toes."
+        }
+      ],
+      "sections": [
+        {
+          "label": "Hairpin to Turn 9",
+          "from": 0.3,
+          "to": 0.5,
+          "text": "The hairpin, the long straight and the big stop where races are won."
+        }
+      ],
+      "research": "Yas Marina has hosted the season finale since 2014, and the race runs from daylight into darkness. In December 2026 it agreed a deal to stay on the calendar until 2040.",
+      "sources": [
+        {
+          "label": "Formula1.com: Formula 1 to race in Abu Dhabi through 2040",
+          "url": "https://formula1.com/en/latest/article/formula-1-to-race-in-abu-dhabi-through-2040.4G9wt2dpguhRnQFW63Tn47"
+        }
+      ]
     }
   ]
 }
